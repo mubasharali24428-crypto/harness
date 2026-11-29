@@ -286,7 +286,7 @@ export default function Meeting() {
           </Button>
         </p>
       )}
-      <div className="grid">
+      <div className="card-grid">
         {/* M16-X4: Card(as="div") wraps the chat column — .chat flex layout
             kept via className, title renders the legacy .card h2 face. */}
         <Card as="div" className="card chat" title="Discussion (AI muted until you @ai)">

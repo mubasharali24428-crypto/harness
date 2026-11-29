@@ -125,11 +125,11 @@
   --on-accent: #ffffff;
   --accent-rgb: 31, 79, 216;
   --green: #156338;
-  --red: #b33a3a;
+  --red: #a33030; /* E1: #b33a3a was 4.38:1 as pill ink on its tint over the page */
   --yellow: #7a5700;
   --blue: #135fa3;
   --success-rgb: 26, 122, 69;
-  --danger-rgb: 179, 58, 58;
+  --danger-rgb: 163, 48, 48;
   --warn-rgb: 134, 96, 0;
   --info-rgb: 19, 95, 163;
   --violet: #5636b8;

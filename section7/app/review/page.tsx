@@ -232,11 +232,11 @@ export default function Review() {
       </h1>
       {!prId && <PrEmptyState />}
       {liveReview && (
-        <div className="grid">
+        <div className="card-grid">
           {/* U3: the verdict card comes before the diff and the summary. */}
           <VerdictCard facts={verdict} />
 
-          {/* M16-X4: Card(as="div") keeps the .grid child semantics of the old
+          {/* M16-X4: Card(as="div") keeps the .card-grid child semantics of the old
               div.card shells; title renders the legacy .card h2 face. */}
           <Card as="div" style={{ gridColumn: "1 / -1" }} title="AI-Written PR Summary">
             {liveReview.summary?.sections?.length ? (

@@ -213,7 +213,8 @@ describe("CSS breakpoint contract in app/globals.css", () => {
 
   it("stacks content grids to a single column ≤900px", () => {
     const mq = GLOBALS_CSS.slice(GLOBALS_CSS.indexOf("@media (max-width: 900px)"));
-    expect(mq).toMatch(/\.grid\s*{\s*grid-template-columns:\s*1fr;/);
+    // E1: the card grid class is .card-grid (a bare .grid shadowed Tailwind's utility).
+    expect(mq).toMatch(/\.card-grid\s*{\s*grid-template-columns:\s*1fr;/);
   });
 
   it("keeps horizontal scroll inside .table-scroll and pins column one", () => {

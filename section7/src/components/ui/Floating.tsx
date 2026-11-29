@@ -248,7 +248,9 @@ export function DropdownMenu({ label, trigger, items, align = "start", triggerCl
         aria-label={label}
         onToggle={onToggle}
         onKeyDown={onMenuKey}
-        className={cx(floatingClass, "grid min-w-44 gap-0.5 p-1")}
+        // Display only while open: an author `display` would beat the browser's
+        // [popover]:not(:popover-open){display:none} and leave a closed menu showing.
+        className={cx(floatingClass, "min-w-44 gap-0.5 p-1 [&:popover-open]:grid")}
       >
         {items.map((item, i) => (
           <button

@@ -66,4 +66,13 @@ describe("tokens.css is the single source", () => {
   it("tokens.ts holds no raw colour", () => {
     expect(tokensTs).not.toMatch(/#[0-9a-f]{6}\b|rgba?\(/i);
   });
+
+  it("globals.css defines no class that shadows a Tailwind utility the primitives use", () => {
+    // Unlayered rules beat the utilities layer, so a legacy `.grid` silently
+    // replaced every primitive's `grid` (auto-fit 280-px columns). Never again.
+    const css = globalsCss.replace(/\/\*[\s\S]*?\*\//g, "");
+    for (const name of ["grid", "flex", "block", "hidden", "inline-flex", "fixed", "relative", "absolute", "border", "rounded", "shadow", "truncate", "transition", "contents", "table"]) {
+      expect(css, `.${name}`).not.toMatch(new RegExp(`\\.${name}(?![\\w-])`));
+    }
+  });
 });

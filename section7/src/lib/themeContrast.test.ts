@@ -106,6 +106,39 @@ for (const [theme, map] of [
   });
 }
 
+// E1: status pills and badges are ink on a 14% tint of the same colour, laid on
+// whatever surface holds them. Composite the tint and check every surface.
+function rgbHex([r, g, b]: number[]): string {
+  return `#${[r, g, b].map((v) => Math.round(v).toString(16).padStart(2, "0")).join("")}`;
+}
+function tint(rgbVar: string, alpha: number, surface: string): string {
+  const fg = rgbVar.split(",").map((v) => Number(v.trim()));
+  const bg = hexToRgb(surface);
+  return rgbHex(fg.map((v, i) => v * alpha + bg[i] * (1 - alpha)));
+}
+const TINTED: Array<[string, string, string]> = [
+  ["success", "--green", "--success-rgb"],
+  ["danger", "--red", "--danger-rgb"],
+  ["warning", "--yellow", "--warn-rgb"],
+  ["info", "--blue", "--info-rgb"],
+  ["accent on info tint", "--accent", "--info-rgb"],
+];
+for (const [theme, map] of [
+  ["dark", DARK],
+  ["light", LIGHT],
+] as const) {
+  describe(`${theme} theme tinted pills and badges`, () => {
+    for (const [name, ink, rgbVar] of TINTED) {
+      // --panel-3 is only the .btn:hover face; no pill or badge is drawn on it.
+      for (const surface of ["--bg", "--panel", "--panel-2"]) {
+        it(`${name} ink on its tint over ${surface} clears 4.5:1`, () => {
+          expect(contrast(map[ink], tint(map[rgbVar], 0.14, map[surface]))).toBeGreaterThanOrEqual(4.5);
+        });
+      }
+    }
+  });
+}
+
 describe("shared surfaces use tokens, not theme-specific literals", () => {
   it("status pills take their text colour from a variable", () => {
     const pillRules = css.slice(css.indexOf(".pill.green"), css.indexOf(".event-feed"));
