@@ -24,8 +24,9 @@ test("settings nav, palette, triage and checkpoints", async ({ page }) => {
   const runPath = new URL(page.url()).pathname;
 
   await page.goto("/settings/team");
-  await expect(page.locator('.settings-nav a[aria-current="page"]')).toHaveText("Team and invites");
-  await page.locator(".settings-nav a", { hasText: "Billing and plan" }).click();
+  const sections = page.getByRole("navigation", { name: "Settings sections" });
+  await expect(sections.locator('a[aria-current="page"]')).toHaveText("Team and invites");
+  await sections.getByRole("link", { name: "Billing and plan" }).click();
   await expect(page).toHaveURL(/\/settings\/billing/);
 
   await page.keyboard.press("ControlOrMeta+k");

@@ -3,7 +3,7 @@
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import AppShell from "@/components/AppShell";
 import { BreadcrumbTrail } from "@/components/Breadcrumbs";
-import { LoadingState } from "@/components/States";
+import { Button, Checkbox, Input, LoadingState, Notice, Select } from "@/components/ui";
 import { useHydrated } from "@/hooks/useHydrated";
 import { getToken, loadSession } from "@/lib/auth";
 import {
@@ -137,8 +137,8 @@ export default function IntegrationsSettingsPage() {
       {session && !isAdmin && (
         <p role="status">Only a team admin can view or change integration endpoints.</p>
       )}
-      {error && <p role="alert">{error}</p>}
-      {notice && <p role="status">{notice}</p>}
+      {error && <Notice tone="danger" role="alert">{error}</Notice>}
+      {notice && <Notice tone="success" role="status">{notice}</Notice>}
       {oneTimeSecret && (
         <section aria-label="New signing secret" className="card" style={{ maxWidth: 760 }}>
           <h2>Copy this signing secret</h2>
@@ -146,9 +146,9 @@ export default function IntegrationsSettingsPage() {
           <code data-testid="signing-secret" style={{ overflowWrap: "anywhere" }}>
             {oneTimeSecret}
           </code>
-          <button type="button" onClick={() => setOneTimeSecret(null)}>
-            Hide secret
-          </button>
+          <div className="mt-3">
+            <Button onClick={() => setOneTimeSecret(null)}>Hide secret</Button>
+          </div>
         </section>
       )}
 
@@ -161,47 +161,55 @@ export default function IntegrationsSettingsPage() {
               event IDs and resource identity only. Deliveries are signed and retried up to six
               times.
             </p>
-            <form onSubmit={onCreate}>
-              <label htmlFor="webhook-url">HTTPS endpoint URL</label>
-              <input
+            <form onSubmit={onCreate} className="grid gap-3">
+              <Input
                 id="webhook-url"
+                label="HTTPS endpoint URL"
                 type="url"
                 required
                 value={endpointUrl}
                 onChange={(event) => setEndpointUrl(event.target.value)}
                 autoComplete="url"
               />
-              <label htmlFor="webhook-format">Message format</label>
-              <select
+              <Select
                 id="webhook-format"
+                label="Message format"
                 value={payloadFormat}
                 onChange={(event) => setPayloadFormat(event.target.value as WebhookPayloadFormat)}
-              >
-                <option value="harness">Signed JSON event (for your own service)</option>
-                <option value="slack">Chat message (Slack incoming webhook)</option>
-              </select>
-              <fieldset>
+                options={[
+                  { value: "harness", label: "Signed JSON event (for your own service)" },
+                  { value: "slack", label: "Chat message (Slack incoming webhook)" },
+                ]}
+              />
+              <fieldset className="grid gap-2">
                 <legend>Events to send</legend>
                 {eventTypes.map((eventType) => (
-                  <label key={eventType} style={{ display: "block" }}>
-                    <input
-                      type="checkbox"
-                      checked={selectedEvents.includes(eventType)}
-                      onChange={(event) =>
-                        setSelectedEvents((current) =>
-                          event.target.checked
-                            ? [...current, eventType]
-                            : current.filter((item) => item !== eventType),
-                        )
-                      }
-                    />
-                    {eventType}
-                  </label>
+                  <Checkbox
+                    key={eventType}
+                    label={eventType}
+                    checked={selectedEvents.includes(eventType)}
+                    onChange={(event) =>
+                      setSelectedEvents((current) =>
+                        event.target.checked
+                          ? [...current, eventType]
+                          : current.filter((item) => item !== eventType),
+                      )
+                    }
+                  />
                 ))}
               </fieldset>
-              <button type="submit" disabled={busy || selectedEvents.length === 0}>
-                {busy ? "Creating…" : "Create webhook"}
-              </button>
+              <div>
+                <Button
+                  type="submit"
+                  variant="primary"
+                  loading={busy}
+                  loadingText="Creating…"
+                  disabled={selectedEvents.length === 0}
+                  title={selectedEvents.length === 0 ? "Choose at least one event to send." : undefined}
+                >
+                  Create webhook
+                </Button>
+              </div>
             </form>
           </section>
 
@@ -218,18 +226,14 @@ export default function IntegrationsSettingsPage() {
                 <p>
                   Format: {webhook.payloadFormat === "slack" ? "Chat message (Slack)" : "Signed JSON event"}
                 </p>
-                <button type="button" onClick={() => onToggle(webhook)}>
-                  {webhook.active ? "Pause" : "Resume"}
-                </button>{" "}
-                <button type="button" onClick={() => onRotate(webhook.id)}>
-                  Rotate signing secret
-                </button>{" "}
-                <button type="button" onClick={() => onShowDeliveries(webhook.id)}>
-                  Refresh delivery health
-                </button>{" "}
-                <button type="button" onClick={() => onDelete(webhook.id)}>
-                  Delete
-                </button>
+                <div className="flex flex-wrap gap-2">
+                  <Button onClick={() => onToggle(webhook)}>{webhook.active ? "Pause" : "Resume"}</Button>
+                  <Button onClick={() => onRotate(webhook.id)}>Rotate signing secret</Button>
+                  <Button onClick={() => onShowDeliveries(webhook.id)}>Refresh delivery health</Button>
+                  <Button variant="danger" onClick={() => onDelete(webhook.id)}>
+                    Delete
+                  </Button>
+                </div>
                 {deliveries[webhook.id] && (
                   <ul aria-label={`Recent deliveries for ${webhook.endpointUrl}`}>
                     {deliveries[webhook.id].length === 0 && <li>No deliveries yet.</li>}

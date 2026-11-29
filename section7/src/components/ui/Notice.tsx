@@ -14,10 +14,9 @@
 //   • default: a <p> whose ink comes from the semantic tone map — exactly the
 //     legacy `style={{ color: "var(--red)" }}` error/note lines. No box, no
 //     padding: the surrounding page supplies rhythm.
-//   • boxed: the login session-expired banner face — fixed top-center strip,
-//     amber panel (#3b2f0b / #f5d76e / #8a7500). Those hexes are NOT yet in
-//     tokens.ts (token gap flagged for the DS lane; raw here so the banner
-//     stays pixel-identical until tokens grow an amber trio).
+//   • boxed: the login session-expired banner face — fixed top-center strip
+//     on the warning tokens (E1 added the amber trio the old raw hexes were
+//     waiting for), so it now follows the light theme too.
 //
 // A11y: callers choose the live-region politeness — role="alert" for
 // interruptive failures, role="status" for polite notes — matching how the
@@ -51,17 +50,18 @@ const TONE_INK: Record<NoticeTone, string> = {
   danger: cssVar("red"),
 };
 
-/** The M12-E2 session-expired banner, verbatim (raw hexes pending a tokens.ts
- *  amber trio — see header note). */
+/** The M12-E2 session-expired banner on the warning tokens. */
 const BANNER_FACE: React.CSSProperties = {
   position: "fixed",
   top: 16,
   left: "50%",
   transform: "translateX(-50%)",
   zIndex: 10,
-  background: "#3b2f0b",
-  color: "#f5d76e",
-  border: "1px solid #8a7500",
+  // E1: tokens, not dark-only hexes, so the banner follows the light theme.
+  // Opaque: it floats over content. Yellow ink on its tint clears AA in both.
+  background: "color-mix(in srgb, var(--yellow) 14%, var(--panel))",
+  color: cssVar("yellow"),
+  border: "1px solid var(--warning-border)",
   borderRadius: radius.md,
   padding: `${space.lg}px ${space.block}px`, // 10px 18px
   fontSize: 14,

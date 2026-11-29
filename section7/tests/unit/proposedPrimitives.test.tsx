@@ -36,7 +36,10 @@ describe("Notice (proposed primitive)", () => {
     );
     expect(html.startsWith("<div")).toBe(true);
     expect(html).toContain('role="alert"');
-    expect(html).toContain("background:#3b2f0b"); // amber panel, pixel-parity
+    // E1: warning tokens, no raw hex, so the banner follows the light theme.
+    expect(html).toContain("var(--yellow)");
+    expect(html).toContain("var(--warning-border)");
+    expect(html).not.toMatch(/#[0-9a-f]{6}/i);
     expect(html).toContain("position:fixed");
     expect(html).toContain("Session expired — sign in again.");
   });

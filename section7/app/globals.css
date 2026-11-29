@@ -99,7 +99,6 @@ samp,
   background: var(--accent-strong);
 }
 
-.switcher .label,
 .nav-group-label {
   color: var(--faint);
   font-family: var(--font-mono);
@@ -109,21 +108,6 @@ samp,
   text-transform: uppercase;
   margin: 10px 0 5px;
   padding-left: 2px;
-}
-
-.switcher select {
-  width: 100%;
-  background: var(--panel);
-  color: var(--text);
-  border: 1px solid var(--border-soft);
-  border-radius: 8px;
-  padding: 8px 9px;
-  font: inherit;
-  font-size: 13px;
-}
-
-.switcher select:hover {
-  border-color: var(--border);
 }
 
 /* Read-only sidebar value (the team line): same box as a select, none of its
@@ -192,17 +176,6 @@ samp,
   margin-top: auto;
   border-top: 1px solid var(--border-soft);
   padding-top: 14px;
-}
-
-.role-badge {
-  display: inline-block;
-  padding: 3px 10px;
-  border: 1px solid rgba(var(--accent-rgb), 0.3);
-  background: var(--accent-soft);
-  color: var(--accent);
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 500;
 }
 
 .content {
@@ -717,7 +690,7 @@ ul {
   /* --- Touch tap targets -------------------------------------------------
      Drawer mode = touch mode: every interactive element gets the 44px
      minimum hit area (WCAG 2.5.5 / Apple HIG) at tablet AND phone widths.
-     Compact non-interactive badges (.pill, .role-badge) are exempt. */
+     Compact non-interactive badges (.pill, Badge) are exempt. */
   .nav-item {
     display: flex;
     align-items: center;
@@ -727,7 +700,7 @@ ul {
   .btn,
   .chat-input input,
   .text-input,
-  .switcher select {
+  select {
     min-height: 44px;
   }
 }
@@ -746,7 +719,7 @@ ul {
   .btn,
   .chat-input input,
   .text-input,
-  .switcher select {
+  select {
     min-height: 44px;
   }
 
@@ -1529,15 +1502,6 @@ a[href] {
    with one closable right pane.
    ========================================================================== */
 
-.ws-link-btn {
-  background: none;
-  border: 0;
-  padding: 0;
-  color: var(--accent);
-  font: inherit;
-  cursor: pointer;
-  text-decoration: underline;
-}
 
 .ws-menu summary {
   cursor: pointer;
@@ -1546,13 +1510,6 @@ a[href] {
   padding: 8px 2px;
 }
 
-.ws-foot-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin: 8px 0;
-}
 
 .ws-run {
   display: grid;
@@ -1786,9 +1743,6 @@ a[href] {
 .ws-step-line { min-height: 24px; }
 
 /* Settings: one row of section links on every settings page. */
-.settings-nav { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin-bottom: var(--space-4); padding-bottom: var(--space-2); border-bottom: 1px solid var(--border-soft); font-size: var(--text-sm); }
-.settings-nav a { color: var(--text-2); min-height: 24px; display: inline-flex; align-items: center; }
-.settings-nav a[aria-current="page"] { color: var(--text); font-weight: 600; text-decoration: underline; }
 
 /* Cost page: one headline number, detail in the line under it. */
 .cost-headline { margin: 0 0 var(--space-4); display: flex; flex-direction: column; gap: 4px; font-size: var(--text-sm); color: var(--text-2); }

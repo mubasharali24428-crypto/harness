@@ -20,6 +20,8 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import CommandPalette from "@/components/CommandPalette";
 import { KeyTour } from "@/components/KeyTour";
 import { MENU, SETTINGS_PAGES } from "@/lib/commands";
+// E1: shell controls come from the design system (one face, one Toast region).
+import { Badge, Button, Select, TabNav, Toaster } from "@/components/ui";
 
 // R2: the sidebar is the run list. Everything that used to be a nav
 // destination lives in this footer menu and in the command palette.
@@ -131,23 +133,15 @@ export default function AppShell({
           globals.css). */}
       <aside id="app-sidebar" className={`sidebar${sidebarOpen ? " open" : ""}`}>
         <div className="brand">HARNESS</div>
-        <div className="switcher">
-          <div className="label" id="project-select-label">
-            PROJECT
-          </div>
-          <select
-            aria-labelledby="project-select-label"
-            value={selected ?? ""}
-            onChange={(e) => list.selectProject(e.target.value)}
-          >
-            {projects.length === 0 && <option value="">(no projects yet)</option>}
-            {projects.map((prj) => (
-              <option key={prj.id} value={prj.id}>
-                {prj.name}
-              </option>
-            ))}
-          </select>
-        </div>
+        <Select
+          id="project-select"
+          label="Project"
+          className="mt-3 mb-2"
+          value={selected ?? ""}
+          onChange={(e) => list.selectProject(e.target.value)}
+          placeholder={projects.length === 0 ? "(no projects yet)" : undefined}
+          options={projects.map((prj) => ({ value: prj.id, label: prj.name }))}
+        />
         <Link href="/" className={`nav-item${active === "/" ? " active" : ""}`}>
           New run
         </Link>
@@ -155,9 +149,7 @@ export default function AppShell({
           {list.error ? (
             <p className="ws-group-empty" role="alert">
               The run list didn’t load: {list.error}{" "}
-              <button type="button" className="ws-link-btn" onClick={list.retry}>
-                Try again
-              </button>
+              <Button onClick={list.retry}>Try again</Button>
             </p>
           ) : !list.loaded ? (
             <p className="ws-group-empty" role="status">
@@ -233,12 +225,11 @@ export default function AppShell({
               ))}
             </nav>
           </details>
-          <div className="ws-foot-row">
-            <div className="role-badge">{role}</div>
+          <div className="my-2 flex items-center justify-between gap-2">
+            <Badge tone="accent">{role}</Badge>
             <ThemeToggle compact />
           </div>
-          <button
-            className="btn"
+          <Button
             style={{ width: "100%" }}
             onClick={() => {
               clearSession();
@@ -246,7 +237,7 @@ export default function AppShell({
             }}
           >
             Sign out
-          </button>
+          </Button>
         </div>
       </aside>
       {/* M14-F1b: the skip-link target. tabindex="-1" lets the region take
@@ -254,16 +245,16 @@ export default function AppShell({
           putting it in the Tab order. */}
       <main id={MAIN_CONTENT_ID} tabIndex={-1} className="content">
         {active === "/settings" && (
-          <nav className="settings-nav" aria-label="Settings sections">
-            {[{ id: "settings", label: "Overview", href: "/settings" }, ...SETTINGS_PAGES].map((p) => (
-              <Link key={p.id} href={p.href} aria-current={pathname === p.href ? "page" : undefined}>
-                {p.label}
-              </Link>
-            ))}
-          </nav>
+          <TabNav
+            label="Settings sections"
+            className="mb-4"
+            current={pathname}
+            links={[{ href: "/settings", label: "Overview" }, ...SETTINGS_PAGES]}
+          />
         )}
         {children}
       </main>
+      <Toaster />
 
     </div>
   );

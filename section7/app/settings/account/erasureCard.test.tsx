@@ -36,8 +36,10 @@ describe("ErasureCard", () => {
   it("shows a problem as an alert tied to the field", () => {
     const html = card({ typed: "x@y.io", problem: "That is not the email address of this account. Nothing was changed." });
     expect(html).toMatch(/role="alert"[^>]*>[^<]*That is not the email address/);
-    expect(html).toContain('aria-describedby="erase-problem"');
-    expect(html).toContain('id="erase-problem"');
+    // E1: the error is the field's own description (Input primitive), announced as an alert.
+    expect(html).toContain('aria-describedby="erase-email-error"');
+    expect(html).toContain('id="erase-email-error"');
+    expect(html).toContain('aria-invalid="true"');
     expect(card()).not.toContain('role="alert"');
   });
 

@@ -53,7 +53,9 @@ function FieldFrame({ id, label, hideLabel, hint, error, required, className, ch
         </p>
       ) : null}
       {error ? (
-        <p id={errorId} className="m-0 text-xs text-danger">
+        // role="alert": errors here arrive after a submit, and an alert is
+        // announced when it is inserted (a plain description is only read on focus).
+        <p id={errorId} role="alert" className="m-0 text-xs text-danger">
           {error}
         </p>
       ) : null}

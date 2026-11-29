@@ -3,6 +3,7 @@
 // Task 13: X-D1 self-service preference — a small, display-only control. The three
 // labels are the X-D1 renderings; nothing here changes permissions or the risk tier.
 import * as React from "react";
+import { Button } from "@/components/ui";
 import { RENDERINGS, type Rendering } from "./renderingApi";
 
 const LABELS: Record<Rendering, string> = {
@@ -39,9 +40,9 @@ export function RenderingCard(props: {
           </label>
         ))}
       </fieldset>
-      <button type="button" className="btn" disabled={busy} onClick={onSave}>
-        {busy ? "Saving…" : "Save rendering"}
-      </button>
+      <Button loading={busy} loadingText="Saving…" onClick={onSave}>
+        Save rendering
+      </Button>
       {notice && <p role="status">{notice}</p>}
       {error && <p role="alert">{error}</p>}
     </section>

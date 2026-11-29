@@ -1,8 +1,7 @@
 // Parts 31/58: the "erase my account" card. Presentational (the page owns state and the request),
 // so it renders in the node test env like the other settings cells.
 import * as React from "react";
-import { Button, Card } from "@/components/ui";
-import { Notice } from "@/components/ui/Notice";
+import { Button, Card, Input } from "@/components/ui";
 
 export function ErasureCard(p: {
   typed: string;
@@ -37,18 +36,15 @@ export function ErasureCard(p: {
         or took part in a run under a retention hold.
       </p>
       <form onSubmit={(e) => { e.preventDefault(); p.onSubmit(); }}>
-        <label htmlFor="erase-email">Type your email address to confirm</label>
-        <br />
-        <input
+        <Input
           id="erase-email"
-          className="text-input"
+          label="Type your email address to confirm"
           type="email"
           autoComplete="off"
           value={p.typed}
           onChange={(e) => p.onType(e.target.value)}
-          aria-describedby={p.problem ? "erase-problem" : undefined}
+          error={p.problem}
         />
-        {p.problem && <Notice id="erase-problem" tone="danger" role="alert">{p.problem}</Notice>}
         <div style={{ marginTop: 12 }}>
           <Button type="submit" variant="danger" disabled={p.busy || p.typed.trim() === ""} testId="erase-submit">
             Erase my account

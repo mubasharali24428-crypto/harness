@@ -8,6 +8,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import AppShell from "@/components/AppShell";
+import { Badge, Button, Input, Notice } from "@/components/ui";
 // M13-G5b (raw-14): visible way back — Command Center → Settings → Provider keys.
 import { BreadcrumbTrail, settingsCrumbs } from "@/components/Breadcrumbs";
 import { loadSession } from "@/lib/auth";
@@ -45,11 +46,6 @@ const selectStyle = {
   padding: "6px 8px",
 } as const;
 
-const providerPillClass: Record<string, string> = {
-  openai: "pill green",
-  anthropic: "pill yellow",
-  deepseek: "pill blue",
-};
 
 function fmtDate(iso: string): string {
   const d = new Date(iso);
@@ -203,56 +199,50 @@ export default function KeysSettingsPage() {
       <h1>Provider keys</h1>
 
       {!canWrite && (
-        <p style={{ color: "var(--muted)", fontSize: 12 }}>
+        <p className="text-sm text-muted">
           Your role is read-only — you can view keys but not add or revoke them.
         </p>
       )}
 
       {error && (
-        <div role="alert" className="pill red" style={{ padding: "8px 12px", marginBottom: 16 }}>
+        <Notice tone="danger" role="alert" style={{ marginBottom: 16 }}>
           {error}
-        </div>
+        </Notice>
       )}
       {!error && notice && (
-        <div role="status" style={{ color: "var(--green)", marginBottom: 16 }}>
+        <Notice tone="success" role="status" style={{ marginBottom: 16 }}>
           {notice}
-        </div>
+        </Notice>
       )}
 
       {canWrite && (
         <section className="card" style={cardStyle}>
           <h2>Add a provider key</h2>
-          <form onSubmit={onAddSubmit} style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-            <label htmlFor="key-label" style={{ alignSelf: "center" }}>
-              Label
-            </label>
-            <input
+          <form onSubmit={onAddSubmit} className="flex flex-wrap items-end gap-3">
+            <Input
               id="key-label"
+              label="Label"
+              className="w-44"
               type="text"
               required
               value={label}
               onChange={(e) => setLabel(e.target.value)}
               placeholder="prod openai"
-              className="text-input"
-              style={{ width: 180 }}
             />
-            <label htmlFor="key-provider" style={{ alignSelf: "center" }}>
-              Provider
-            </label>
             {/* A datalist, not a select: the registry holds 50+ providers and
                 the mint endpoint accepts any provider string, so a closed list
                 would be a policy the backend never set. */}
-            <input
+            <Input
               id="key-provider"
+              label="Provider"
+              className="w-52"
               type="text"
               required
               list="provider-registry"
               value={provider}
               onChange={(e) => setProvider(e.target.value.trim())}
               placeholder="openai"
-              className="text-input"
               data-testid="key-provider"
-              style={{ width: 200 }}
               autoComplete="off"
               spellCheck={false}
             />
@@ -263,33 +253,28 @@ export default function KeysSettingsPage() {
                 </option>
               ))}
             </datalist>
-            <label htmlFor="key-input" style={{ alignSelf: "center" }}>
-              Key
-            </label>
-            <input
+            <Input
               id="key-input"
+              label="Key"
+              className="min-w-52 flex-1"
               type={showKey ? "text" : "password"}
               required
               value={keyInput}
               onChange={(e) => setKeyInput(e.target.value)}
               placeholder="sk-…"
-              className="text-input"
-              style={{ flex: 1, minWidth: 200 }}
               autoComplete="off"
             />
-            <button
-              type="button"
-              className="btn"
+            <Button
               disabled={busy}
               onClick={() => setShowKey((v) => !v)}
               aria-pressed={showKey}
               aria-label={showKey ? "Hide key" : "Show key"}
             >
               {showKey ? "Hide" : "Show"}
-            </button>
-            <button type="submit" className="btn primary" disabled={busy}>
+            </Button>
+            <Button type="submit" variant="primary" disabled={busy}>
               Add key
-            </button>
+            </Button>
           </form>
 
           {mintedHint !== null && (
@@ -334,20 +319,15 @@ export default function KeysSettingsPage() {
                 <tr key={k.id}>
                   <td style={thTdStyle}>{k.label}</td>
                   <td style={thTdStyle}>
-                    <span className={providerPillClass[k.provider] ?? "pill blue"}>
-                      {k.provider}
-                    </span>
+                    {/* A vendor is not a status: neutral badge, never a status colour. */}
+                    <Badge>{k.provider}</Badge>
                   </td>
                   <td style={thTdStyle}>
                     <code>{k.keyHint}</code>
                   </td>
                   <td style={thTdStyle}>{fmtDate(k.createdAt)}</td>
                   <td style={thTdStyle}>
-                    {revoked ? (
-                      <span className="pill red">revoked</span>
-                    ) : (
-                      <span className="pill green">active</span>
-                    )}
+                    {revoked ? <Badge tone="danger">revoked</Badge> : <Badge tone="success">active</Badge>}
                   </td>
                   {canWrite && (
                     <td style={thTdStyle}>
@@ -381,7 +361,7 @@ export default function KeysSettingsPage() {
           </tbody>
           </table>
         </div>
-        <p style={{ color: "var(--muted)", fontSize: 12 }}>
+        <p className="text-sm text-muted">
           Keys are encrypted at rest; only masked hints are listed. Revoking is soft — the row is
           kept for audit and stops being usable immediately. Confirming starts a{" "}
           {REVOKE_UNDO_SECONDS}-second grace period: “Keep key” cancels before anything is sent.

@@ -34,6 +34,7 @@ import { useCallback, useEffect, useState } from "react";
 import * as React from "react";
 import AppShell from "@/components/AppShell";
 import { ErrorState } from "@/components/States";
+import { Button, Input, Notice, Select } from "@/components/ui";
 // M13-G5b (raw-14): visible way back — Command Center → Settings → Team.
 import { BreadcrumbTrail, settingsCrumbs } from "@/components/Breadcrumbs";
 import { loadSession } from "@/lib/auth";
@@ -67,14 +68,6 @@ import {
 } from "./tables";
 
 const cardStyle = { maxWidth: 760, marginBottom: 20 } as const;
-
-const selectStyle = {
-  background: "var(--panel-2)",
-  border: "1px solid var(--border)",
-  color: "var(--text)",
-  borderRadius: 6,
-  padding: "6px 8px",
-} as const;
 
 const rolePillClass: Record<string, string> = {
   admin: "pill green",
@@ -356,20 +349,20 @@ export default function TeamSettingsPage() {
             }}
           />
         ) : (
-          <div role="alert" className="pill red" style={{ padding: "8px 12px", marginBottom: 16 }}>
+          <Notice tone="danger" role="alert" style={{ marginBottom: 16 }}>
             {error}
-          </div>
+          </Notice>
         ))}
       {!error && notice && (
-        <div role="status" id="team-notice" tabIndex={-1} style={{ color: "var(--green)", marginBottom: 16 }}>
+        <Notice tone="success" role="status" id="team-notice" tabIndex={-1} style={{ marginBottom: 16 }}>
           {notice}
-        </div>
+        </Notice>
       )}
 
       <section className="card" style={cardStyle}>
         <h2>Members</h2>
         {!isAdmin && (
-          <p style={{ color: "var(--muted)", fontSize: 12 }}>
+          <p className="text-sm text-muted">
             Roster management (remove / change roles) is restricted to team admins.
           </p>
         )}
@@ -385,38 +378,28 @@ export default function TeamSettingsPage() {
 
       <section className="card" style={cardStyle}>
         <h2>Invite a teammate</h2>
-        <form onSubmit={onInviteSubmit} style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-          <label htmlFor="invite-email" style={{ alignSelf: "center" }}>
-            Email
-          </label>
-          <input
+        <form onSubmit={onInviteSubmit} className="flex flex-wrap items-end gap-3">
+          <Input
             id="invite-email"
+            label="Email"
+            className="w-64"
             type="email"
             required
             value={inviteEmail}
             onChange={(e) => setInviteEmail(e.target.value)}
             placeholder="teammate@example.com"
-            className="text-input"
-            style={{ width: 260 }}
           />
-          <label htmlFor="invite-role" style={{ alignSelf: "center" }}>
-            Role
-          </label>
-          <select
+          <Select
             id="invite-role"
+            label="Role"
+            className="w-40"
             value={inviteRole}
             onChange={(e) => setInviteRole(e.target.value as TeamRole)}
-            style={selectStyle}
-          >
-            {TEAM_ROLES.map((role) => (
-              <option key={role} value={role}>
-                {role}
-              </option>
-            ))}
-          </select>
-          <button type="submit" className="btn primary" disabled={busy || !teamId}>
+            options={TEAM_ROLES.map((role) => ({ value: role, label: role }))}
+          />
+          <Button type="submit" variant="primary" disabled={busy || !teamId}>
             Create invite
-          </button>
+          </Button>
         </form>
 
         {mintedToken !== null && (
@@ -439,12 +422,12 @@ export default function TeamSettingsPage() {
 
         <h2 style={{ marginTop: 18 }}>Invites</h2>
         {inviteError && (
-          <p role="alert" style={{ color: "var(--red)" }}>
+          <Notice tone="danger" role="alert">
             {inviteError}
-          </p>
+          </Notice>
         )}
         {!isAdmin && (
-          <p style={{ color: "var(--muted)", fontSize: 12 }}>
+          <p className="text-sm text-muted">
             Invite management (resend / revoke) is restricted to team admins.
           </p>
         )}
@@ -459,46 +442,41 @@ export default function TeamSettingsPage() {
 
       <section className="card" style={cardStyle}>
         <h2>Join a team with an invite token</h2>
-        <form onSubmit={onRedeem} style={{ display: "flex", gap: 8 }}>
-          <label htmlFor="redeem-token" style={{ alignSelf: "center" }}>
-            Token
-          </label>
-          <input
+        <form onSubmit={onRedeem} className="flex flex-wrap items-end gap-3">
+          <Input
             id="redeem-token"
+            label="Token"
+            className="min-w-52 flex-1"
             value={redeemToken}
             onChange={(e) => setRedeemToken(e.target.value)}
             placeholder="paste the invite token"
-            className="text-input"
-            style={{ flex: 1 }}
             required
           />
-          <label htmlFor="redeem-email" style={{ alignSelf: "center" }}>
-            Invited email
-          </label>
-          <input
+          <Input
             id="redeem-email"
+            label="Invited email"
+            className="w-64"
             type="email"
             value={redeemEmail}
             onChange={(e) => setRedeemEmail(e.target.value)}
             placeholder="the address the invite was sent to"
-            className="text-input"
             required
           />
-          <button type="submit" className="btn" disabled={busy}>
+          <Button type="submit" disabled={busy}>
             Redeem
-          </button>
+          </Button>
         </form>
         {redeemErr && (
-          <p role="alert" style={{ color: "var(--red)" }}>
+          <Notice tone="danger" role="alert">
             {redeemErr}
-          </p>
+          </Notice>
         )}
         {redeemMsg && (
-          <p role="status" style={{ color: "var(--green)" }}>
+          <Notice tone="success" role="status">
             {redeemMsg}
-          </p>
+          </Notice>
         )}
-        <p style={{ color: "var(--muted)", fontSize: 12 }}>
+        <p className="text-sm text-muted">
           Tokens expire after 7 days and can be used once. Redeeming adds you to that team with
           the invited role.
         </p>

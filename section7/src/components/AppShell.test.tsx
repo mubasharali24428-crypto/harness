@@ -56,3 +56,24 @@ describe("AppShell skip link (M14-F1b)", () => {
     expect(html.slice(mainStart)).toContain("content-marker");
   });
 });
+
+describe("AppShell on the design system (E1)", () => {
+  const settings = renderToStaticMarkup(<AppShell active="/settings">x</AppShell>);
+  it("the project switcher is a labelled Select", () => {
+    expect(settings).toContain('<label for="project-select"');
+    expect(settings).toMatch(/<select[^>]*id="project-select"/);
+    expect(settings).toContain("(no projects yet)");
+  });
+  it("settings sections are navigation links, not a fake tablist", () => {
+    expect(settings).toContain('<nav aria-label="Settings sections"');
+    expect(settings).not.toContain('role="tablist"');
+    expect(settings).toContain('href="/settings/team"');
+  });
+  it("the role is a Badge and the page has exactly one polite toast region", () => {
+    expect(settings).toMatch(/<span class="inline-flex items-center rounded-pill[^"]*">viewer<\/span>/);
+    expect((settings.match(/data-testid="toaster"/g) ?? []).length).toBe(1);
+  });
+  it("other pages get no settings navigation", () => {
+    expect(renderToStaticMarkup(<AppShell active="/runs">x</AppShell>)).not.toContain("Settings sections");
+  });
+});
