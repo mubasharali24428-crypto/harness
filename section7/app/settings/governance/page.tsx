@@ -3,7 +3,7 @@
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import AppShell from "@/components/AppShell";
 import { BreadcrumbTrail } from "@/components/Breadcrumbs";
-import { LoadingState } from "@/components/States";
+import { Button, Checkbox, Input, LoadingState, Notice, Select, Textarea } from "@/components/ui";
 import { useHydrated } from "@/hooks/useHydrated";
 import { getToken, loadSession } from "@/lib/auth";
 import {
@@ -319,16 +319,18 @@ export default function GovernanceSettingsPage() {
       <h1>Organization governance</h1>
       {!hydrated && <LoadingState label="Loading your session" rows={2} />}
       {hydrated && !session && <p role="alert">Sign in to view organization governance.</p>}
-      {error && <p role="alert">{error}</p>}
-      {notice && <p role="status">{notice}</p>}
+      {error && <Notice tone="danger" role="alert">{error}</Notice>}
+      {notice && <Notice tone="success" role="status">{notice}</Notice>}
       {organizations.length === 0 && session && <p>No organizations are linked to this account.</p>}
       {organizations.length > 0 && (
-        <label htmlFor="organization-select">
-          Organization
-          <select id="organization-select" value={orgId} onChange={(event) => setOrgId(event.target.value)}>
-            {organizations.map((org) => <option key={org.id} value={org.id}>{org.name} ({org.role})</option>)}
-          </select>
-        </label>
+        <Select
+          id="organization-select"
+          label="Organization"
+          className="mb-4 max-w-[520px]"
+          value={orgId}
+          onChange={(event) => setOrgId(event.target.value)}
+          options={organizations.map((org) => ({ value: org.id, label: `${org.name} (${org.role})` }))}
+        />
       )}
       {selectedOrg && !mayAdminister && (
         <p role="status">This organization role can view basic membership only. An owner or admin can manage governance.</p>
@@ -342,21 +344,38 @@ export default function GovernanceSettingsPage() {
             <h2>Emergency execution control</h2>
             <p role="status">Agent execution is {selectedOrg.executionDisabled ? "stopped" : "enabled"} for this organization.</p>
             <form onSubmit={onExecutionControl} style={{ display: "grid", gap: 8, maxWidth: 520 }}>
-              <label>
-                Reason
-                <input value={executionReason} minLength={10} maxLength={500} required onChange={(event) => setExecutionReason(event.target.value)} />
-              </label>
-              <button type="submit" className={selectedOrg.executionDisabled ? "btn" : "btn danger"}>
-                {selectedOrg.executionDisabled ? "Re-enable execution" : "Stop organization execution"}
-              </button>
+              <Input
+                label="Reason"
+                hint="At least 10 characters. It is recorded in the audit history."
+                value={executionReason}
+                minLength={10}
+                maxLength={500}
+                required
+                onChange={(event) => setExecutionReason(event.target.value)}
+              />
+              <div>
+                <Button type="submit" variant={selectedOrg.executionDisabled ? "secondary" : "danger"}>
+                  {selectedOrg.executionDisabled ? "Re-enable execution" : "Stop organization execution"}
+                </Button>
+              </div>
             </form>
-            <form onSubmit={onVerifyStepup} style={{ display: "flex", gap: 8, marginTop: 12, maxWidth: 520 }}>
-              <button type="button" className="btn" onClick={onRequestStepup}>Send verification code</button>
-              <label>
-                Re-authentication code
-                <input value={stepupCode} maxLength={12} inputMode="numeric" onChange={(event) => setStepupCode(event.target.value)} />
-              </label>
-              <button type="submit" className="btn" disabled={stepupCode.trim().length < 4}>Verify</button>
+            <form onSubmit={onVerifyStepup} className="mt-3 flex max-w-[520px] flex-wrap items-end gap-3">
+              <Button onClick={onRequestStepup}>Send verification code</Button>
+              <Input
+                label="Re-authentication code"
+                className="w-48"
+                value={stepupCode}
+                maxLength={12}
+                inputMode="numeric"
+                onChange={(event) => setStepupCode(event.target.value)}
+              />
+              <Button
+                type="submit"
+                disabled={stepupCode.trim().length < 4}
+                title={stepupCode.trim().length < 4 ? "Enter the code from the email first." : undefined}
+              >
+                Verify
+              </Button>
             </form>
           </section>
 
@@ -364,28 +383,39 @@ export default function GovernanceSettingsPage() {
             <h2>Organization data retention</h2>
             <p>Set shorter retention windows than the deployment defaults. Blank fields inherit the defaults.</p>
             <form onSubmit={onSaveRetention} style={{ display: "grid", gap: 8, maxWidth: 520 }}>
-              <label>Agent event retention in days
-                <input type="number" min={1} max={3650} value={eventRetentionDraft} onChange={(event) => setEventRetentionDraft(event.target.value)} />
-              </label>
-              <label>Audit history retention in days
-                <input type="number" min={1} max={3650} value={auditRetentionDraft} onChange={(event) => setAuditRetentionDraft(event.target.value)} />
-              </label>
-              <button type="submit" className="btn" disabled={selectedOrg.role !== "owner"}>Save retention windows</button>
+              <Input label="Agent event retention in days" type="number" min={1} max={3650} value={eventRetentionDraft} onChange={(event) => setEventRetentionDraft(event.target.value)} />
+              <Input label="Audit history retention in days" type="number" min={1} max={3650} value={auditRetentionDraft} onChange={(event) => setAuditRetentionDraft(event.target.value)} />
+              <div>
+                <Button
+                  type="submit"
+                  disabled={selectedOrg.role !== "owner"}
+                  title={selectedOrg.role !== "owner" ? "Only an organization owner can change this." : undefined}
+                >
+                  Save retention windows
+                </Button>
+              </div>
             </form>
             <p>Retention changes are audited. Data residency is fixed by the deployment region; this single-region pilot cannot move or guarantee tenant-specific regional placement.</p>
           </section>
 
           <section className="card" style={{ maxWidth: 900, marginBottom: 16 }}>
             <h2>Membership</h2>
-            <form onSubmit={onInvite}>
-              <label htmlFor="invite-email">Invite email</label>
-              <input id="invite-email" type="email" required value={inviteEmail} onChange={(event) => setInviteEmail(event.target.value)} />
-              <label htmlFor="invite-role">Organization role</label>
-              <select id="invite-role" value={inviteRole} onChange={(event) => setInviteRole(event.target.value)}>
-                <option value="admin">Admin</option><option value="billing_admin">Billing admin</option>
-                <option value="member">Member</option><option value="guest">Guest</option>
-              </select>{" "}
-              <button type="submit">Create invitation</button>
+            <form onSubmit={onInvite} className="mb-3 flex flex-wrap items-end gap-3">
+              <Input id="invite-email" label="Invite email" className="w-64" type="email" required value={inviteEmail} onChange={(event) => setInviteEmail(event.target.value)} />
+              <Select
+                id="invite-role"
+                label="Organization role"
+                className="w-44"
+                value={inviteRole}
+                onChange={(event) => setInviteRole(event.target.value)}
+                options={[
+                  { value: "admin", label: "Admin" },
+                  { value: "billing_admin", label: "Billing admin" },
+                  { value: "member", label: "Member" },
+                  { value: "guest", label: "Guest" },
+                ]}
+              />
+              <Button type="submit" variant="primary">Create invitation</Button>
             </form>
             {inviteToken && <p role="status">One-time invite token: <code>{inviteToken}</code></p>}
             <div style={{ overflowX: "auto" }}>
@@ -410,25 +440,45 @@ export default function GovernanceSettingsPage() {
           <section className="card" style={{ maxWidth: 900, marginBottom: 16 }}>
             <h2>Organization policy</h2>
             <p>Simulate a draft before saving. High-risk deny rules and lower-scope grants require a different admin's approval when dual approval is enabled.</p>
-            <label style={{ display: "block" }}>
-              <input type="checkbox" checked={Boolean(selectedOrg.requireDualApproval)} disabled={selectedOrg.role !== "owner"} onChange={(event) => onDualApprovalChange(event.target.checked)} />
-              Require a second organization admin for high-risk policy changes
-            </label>
-            <label htmlFor="policy-target">Simulate for member</label>
-            <select id="policy-target" value={targetUserId} onChange={(event) => { setTargetUserId(event.target.value); setPreviewChanges(null); }}>
-              {members.map((member) => <option key={member.userId} value={member.userId}>{member.email}</option>)}
-            </select>
-            <label htmlFor="policy-json">Organization policy JSON</label>
-            <textarea
-              id="policy-json"
-              rows={14}
-              spellCheck={false}
-              value={policyText}
-              onChange={(event) => { setPolicyText(event.target.value); setPreviewChanges(null); }}
-              style={{ width: "100%", fontFamily: "monospace" }}
-            />
-            <button type="button" onClick={onPreview} disabled={!targetUserId}>Simulate draft</button>{" "}
-            <button type="button" onClick={onSavePolicy} disabled={previewChanges === null}>Save simulated policy</button>
+            <div className="grid gap-3">
+              <Checkbox
+                label="Require a second organization admin for high-risk policy changes"
+                description={selectedOrg.role !== "owner" ? "Only an organization owner can change this." : undefined}
+                checked={Boolean(selectedOrg.requireDualApproval)}
+                disabled={selectedOrg.role !== "owner"}
+                onChange={(event) => onDualApprovalChange(event.target.checked)}
+              />
+              <Select
+                id="policy-target"
+                label="Simulate for member"
+                className="max-w-[520px]"
+                value={targetUserId}
+                onChange={(event) => { setTargetUserId(event.target.value); setPreviewChanges(null); }}
+                options={members.map((member) => ({ value: member.userId, label: member.email }))}
+              />
+              <Textarea
+                id="policy-json"
+                label="Organization policy JSON"
+                rows={14}
+                spellCheck={false}
+                value={policyText}
+                onChange={(event) => { setPolicyText(event.target.value); setPreviewChanges(null); }}
+                style={{ fontFamily: "var(--font-mono)" }}
+              />
+              <div className="flex flex-wrap gap-2">
+                <Button onClick={onPreview} disabled={!targetUserId} title={!targetUserId ? "Choose a member to simulate for." : undefined}>
+                  Simulate draft
+                </Button>
+                <Button
+                  variant="primary"
+                  onClick={onSavePolicy}
+                  disabled={previewChanges === null}
+                  title={previewChanges === null ? "Simulate the draft first; only a simulated policy can be saved." : undefined}
+                >
+                  Save simulated policy
+                </Button>
+              </div>
+            </div>
             {previewChanges !== null && (
               <div role="status" aria-live="polite">
                 <h3>Simulation results</h3>
@@ -443,24 +493,27 @@ export default function GovernanceSettingsPage() {
               {policyChanges.map((change) => <article key={change.id} style={{ borderTop: "1px solid var(--border, #ccc)", padding: 8 }}>
                 <p>Requested by {members.find((member) => member.userId === change.requestedBy)?.email ?? change.requestedBy}; scope {change.level}:{change.scopeId}</p>
                 <pre style={{ whiteSpace: "pre-wrap", maxHeight: 180, overflow: "auto" }}>{JSON.stringify(change.proposedDoc, null, 2)}</pre>
-                <button type="button" className="btn" onClick={() => onPolicyDecision(change.id, "approve")}>Approve</button>{" "}
-                <button type="button" className="btn" onClick={() => onPolicyDecision(change.id, "reject")}>Reject</button>
+                <div className="flex gap-2">
+                  <Button onClick={() => onPolicyDecision(change.id, "approve")}>Approve</Button>
+                  <Button onClick={() => onPolicyDecision(change.id, "reject")}>Reject</Button>
+                </div>
               </article>)}
             </div>}
           </section>
 
           <section className="card" style={{ maxWidth: 900, marginBottom: 16 }}>
             <h2>Emergency access</h2>
-            <form onSubmit={onEmergencyRequest}>
-              <label htmlFor="emergency-reason">Reason for a 30-minute agent steering grant</label>
-              <textarea id="emergency-reason" minLength={10} required value={emergencyReason} onChange={(event) => setEmergencyReason(event.target.value)} />{" "}
-              <button type="submit">Request emergency access</button>
+            <form onSubmit={onEmergencyRequest} className="grid max-w-[520px] gap-3">
+              <Textarea id="emergency-reason" label="Reason for a 30-minute agent steering grant" minLength={10} required value={emergencyReason} onChange={(event) => setEmergencyReason(event.target.value)} />
+              <div>
+                <Button type="submit">Request emergency access</Button>
+              </div>
             </form>
             <ul>{grants.map((grant) => (
               <li key={String(grant.id)}>
                 {String(grant.status)} — {String(grant.reason)}; expires {String(grant.expiresAt ?? "when approved")}{" "}
-                {grant.status === "pending" && grant.requestedBy !== session?.principal.userId && <button type="button" onClick={() => onGrantDecision(String(grant.id), "approve")}>Approve</button>}{" "}
-                {(grant.status === "pending" || grant.status === "active") && <button type="button" onClick={() => onGrantDecision(String(grant.id), "revoke")}>Revoke</button>}
+                {grant.status === "pending" && grant.requestedBy !== session?.principal.userId && <Button size="sm" onClick={() => onGrantDecision(String(grant.id), "approve")}>Approve</Button>}{" "}
+                {(grant.status === "pending" || grant.status === "active") && <Button size="sm" variant="danger" onClick={() => onGrantDecision(String(grant.id), "revoke")}>Revoke</Button>}
               </li>
             ))}</ul>
           </section>

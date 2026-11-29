@@ -143,6 +143,14 @@ describe("G10 UI: RulesEditor", () => {
     expect(html).toContain("readOnly");
   });
 
+  it("the counter describes the textarea and is not a live region (no per-keystroke announcements)", () => {
+    const html = renderToStaticMarkup(<RulesEditor {...base} initial={null} />);
+    expect(html).toMatch(/<textarea[^>]*aria-describedby="rules-counter"/);
+    expect(html).toMatch(/<span id="rules-counter"[^>]*data-testid="rules-counter"/);
+    expect(html).not.toMatch(/data-testid="rules-counter"[^>]*role="status"|role="status"[^>]*data-testid="rules-counter"/);
+    expect(html).toContain('<label for="rules-text" class="sr-only">Project rules</label>');
+  });
+
   it("shows the advisory disclaimer about forbidden paths", () => {
     const html = renderToStaticMarkup(<RulesEditor {...base} initial={null} />);
     expect(html).toContain("forbidden paths");

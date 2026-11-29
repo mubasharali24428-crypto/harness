@@ -8,19 +8,17 @@
 // extension; Next's compiler accepts this import too, so one source fits both.
 import { useState } from "react";
 import * as React from "react";
+import { Button, Textarea } from "@/components/ui";
 import { MAX_RULES_BYTES, ProjectRulesDto, rulesByteLength } from "./projectRulesApi";
 
 const cardStyle = { maxWidth: 760 } as const;
+// Rules are code-like text: mono, 13 px, tall. Box, border and focus ring come
+// from the shared field look (Textarea primitive).
 const textareaStyle = {
-  width: "100%",
   minHeight: 220,
-  background: "var(--panel-2)",
-  border: "1px solid var(--border)",
-  color: "var(--text)",
-  borderRadius: 6,
-  padding: "8px 10px",
-  font: "13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace",
-  resize: "vertical",
+  fontFamily: "var(--font-mono)",
+  fontSize: 13,
+  lineHeight: 1.5,
 } as const;
 
 /** Pure presentational panel — exported for tests, SSR-safe. */
@@ -60,9 +58,12 @@ export function RulesEditor({
           Editing is restricted to team admins and engineers.
         </p>
       )}
-      <textarea
+      <Textarea
+        id="rules-text"
+        label="Project rules"
+        hideLabel
         data-testid="rules-textarea"
-        aria-label="Project rules"
+        aria-describedby="rules-counter"
         value={text}
         readOnly={!canEdit}
         disabled={busy && canEdit}
@@ -74,12 +75,14 @@ export function RulesEditor({
         style={{ ...textareaStyle, opacity: canEdit ? 1 : 0.75 }}
       />
       <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 8 }}>
-        {/* Char + byte counter; turns red over the server cap */}
+        {/* Char + byte counter; turns red over the server cap. E1: it is the
+            textarea's description (read on focus), not a live region, so it
+            is not announced on every keystroke; going over the cap alerts once. */}
         <span
+          id="rules-counter"
           data-testid="rules-counter"
-          role="status"
+          className="text-xs"
           style={{
-            fontSize: 12,
             color:
               bytes > MAX_RULES_BYTES
                 ? "var(--red)"
@@ -92,16 +95,15 @@ export function RulesEditor({
           {(MAX_RULES_BYTES / 1024).toFixed(0)} KB
         </span>
         {overCap && (
-          <span role="alert" style={{ fontSize: 12, color: "var(--red)" }}>
+          <span role="alert" className="text-xs" style={{ color: "var(--red)" }}>
             Over the {MAX_RULES_BYTES / 1024} KB limit.
           </span>
         )}
         {canEdit && (
           <span style={{ marginLeft: "auto", display: "inline-flex", gap: 8 }}>
-            <button
-              type="button"
-              className="btn danger"
-              data-testid="rules-clear"
+            <Button
+              variant="danger"
+              testId="rules-clear"
               disabled={busy || (!initial?.rulesText && !text)}
               onClick={() => {
                 setText("");
@@ -109,21 +111,23 @@ export function RulesEditor({
               }}
             >
               Clear
-            </button>
-            <button
-              type="button"
-              className="btn primary"
-              data-testid="rules-save"
-              disabled={busy || overCap}
+            </Button>
+            <Button
+              variant="primary"
+              testId="rules-save"
+              loading={busy}
+              loadingText="Saving…"
+              disabled={overCap}
+              title={overCap ? `Over the ${MAX_RULES_BYTES / 1024} KB limit.` : undefined}
               onClick={() => onSave()}
             >
-              {busy ? "Saving…" : "Save rules"}
-            </button>
+              Save rules
+            </Button>
           </span>
         )}
       </div>
       {initial?.updatedAt && (
-        <p style={{ color: "var(--muted)", fontSize: 11, marginTop: 6 }}>
+        <p className="mt-1.5 text-xs text-muted">
           Last updated {new Date(initial.updatedAt).toLocaleString()}
           {initial.updatedBy ? ` · by ${initial.updatedBy}` : ""}
         </p>

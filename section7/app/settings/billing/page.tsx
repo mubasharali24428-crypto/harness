@@ -8,6 +8,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import AppShell from "@/components/AppShell";
+import { Badge, Button, Input, LoadingState, Notice, Select } from "@/components/ui";
 import { loadSession } from "@/lib/auth";
 import {
   BILLING_PLANS,
@@ -27,14 +28,6 @@ const meterOuterStyle = {
   background: "var(--panel-2)",
   border: "1px solid var(--border)",
   overflow: "hidden",
-} as const;
-
-const selectStyle = {
-  background: "var(--panel-2)",
-  border: "1px solid var(--border)",
-  color: "var(--text)",
-  borderRadius: 6,
-  padding: "6px 8px",
 } as const;
 
 function pctLabel(pct: number): string {
@@ -124,19 +117,17 @@ export default function BillingSettingsPage() {
     <AppShell active="/settings">
       <h1>Billing</h1>
 
-      {state === null && !error && (
-        <p style={{ color: "var(--muted)" }}>Loading billing state…</p>
-      )}
+      {state === null && !error && <LoadingState label="Loading billing state…" rows={2} />}
 
       {error && (
-        <div role="alert" className="pill red" style={{ padding: "8px 12px", marginBottom: 16 }}>
+        <Notice tone="danger" role="alert" style={{ marginBottom: 16 }}>
           {error}
-        </div>
+        </Notice>
       )}
       {notice && (
-        <div role="status" style={{ color: "var(--green)", marginBottom: 16 }}>
+        <Notice tone="success" role="status" style={{ marginBottom: 16 }}>
           {notice}
-        </div>
+        </Notice>
       )}
 
       {!enabled && state !== null && (
@@ -161,10 +152,8 @@ export default function BillingSettingsPage() {
             provider spend. Set the alert to 0 to disable budget warnings.
           </p>
           <form onSubmit={onSaveLimits} style={{ display: "grid", gap: 12, maxWidth: 440 }}>
-            <label>
-              Monthly spend hard limit (USD)
-              <input
-                aria-label="Monthly spend hard limit in USD"
+            <Input
+                label="Monthly spend hard limit (USD)"
                 type="number"
                 min="0"
                 step="0.01"
@@ -172,12 +161,9 @@ export default function BillingSettingsPage() {
                 value={limits.monthlyBudgetUsd}
                 disabled={busy}
                 onChange={(event) => setLimits({ ...limits, monthlyBudgetUsd: Number(event.target.value) })}
-              />
-            </label>
-            <label>
-              Maximum concurrent runs
-              <input
-                aria-label="Maximum concurrent runs"
+            />
+            <Input
+                label="Maximum concurrent runs"
                 type="number"
                 min="1"
                 max="100"
@@ -186,12 +172,10 @@ export default function BillingSettingsPage() {
                 value={limits.maxConcurrentRuns}
                 disabled={busy}
                 onChange={(event) => setLimits({ ...limits, maxConcurrentRuns: Number(event.target.value) })}
-              />
-            </label>
-            <label>
-              Budget warning threshold (%)
-              <input
-                aria-label="Budget warning threshold percent"
+            />
+            <Input
+                label="Budget warning threshold (%)"
+                hint="Set to 0 to turn budget warnings off."
                 type="number"
                 min="0"
                 max="99.99"
@@ -200,9 +184,12 @@ export default function BillingSettingsPage() {
                 value={limits.budgetAlertPercent}
                 disabled={busy}
                 onChange={(event) => setLimits({ ...limits, budgetAlertPercent: Number(event.target.value) })}
-              />
-            </label>
-            <button type="submit" className="btn primary" disabled={busy}>Save usage limits</button>
+            />
+            <div>
+              <Button type="submit" variant="primary" disabled={busy}>
+                Save usage limits
+              </Button>
+            </div>
           </form>
         </section>
       )}
@@ -213,7 +200,7 @@ export default function BillingSettingsPage() {
             <h2>Current plan</h2>
             <p data-testid="billing-plan" style={{ fontSize: 16 }}>
               <strong>{state.plan ?? "unset"}</strong>{" "}
-              <span className="pill blue">{state.source}</span>
+              <Badge tone="info">{state.source}</Badge>
             </p>
           </section>
 
@@ -262,31 +249,29 @@ export default function BillingSettingsPage() {
           {canManageBilling ? (
             <section className="card" style={{ maxWidth: 760, marginBottom: 20 }}>
               <h2>Change plan</h2>
-              <form onSubmit={onChangePlan} style={{ display: "flex", gap: 8 }}>
-                <label htmlFor="billing-plan-select" style={{ alignSelf: "center" }}>
-                  Plan
-                </label>
-                <select
+              <form onSubmit={onChangePlan} className="flex flex-wrap items-end gap-3">
+                <Select
                   id="billing-plan-select"
+                  label="Plan"
+                  className="w-48"
                   value={selectedPlan}
                   onChange={(e) => setSelectedPlan(e.target.value)}
                   disabled={busy}
-                  style={selectStyle}
-                >
-                  <option value="">change…</option>
-                  {Array.from(new Set([state.plan ?? undefined, ...BILLING_PLANS]))
+                  placeholder="change…"
+                  options={Array.from(new Set([state.plan ?? undefined, ...BILLING_PLANS]))
                     .filter((p): p is string => typeof p === "string")
-                    .map((plan) => (
-                      <option key={plan} value={plan}>
-                        {plan}
-                      </option>
-                    ))}
-                </select>
-                <button type="submit" className="btn primary" disabled={busy || selectedPlan === ""}>
+                    .map((plan) => ({ value: plan, label: plan }))}
+                />
+                <Button
+                  type="submit"
+                  variant="primary"
+                  disabled={busy || selectedPlan === ""}
+                  title={selectedPlan === "" ? "Choose a plan first." : undefined}
+                >
                   Apply
-                </button>
+                </Button>
               </form>
-              <p style={{ color: "var(--muted)", fontSize: 12, marginTop: 8 }}>
+              <p className="mt-2 text-sm text-muted">
                 Plan changes apply to the whole team and take effect immediately.
               </p>
             </section>

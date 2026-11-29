@@ -70,11 +70,18 @@ function useFieldId(id?: string): string {
   return id ?? `f${auto.replace(/[^a-zA-Z0-9_-]/g, "")}`;
 }
 
-function wire(id: string, p: FieldProps, ariaDescribedBy?: string) {
+function wire(
+  id: string,
+  p: FieldProps,
+  ariaDescribedBy?: string,
+  ariaInvalid?: React.AriaAttributes["aria-invalid"],
+) {
   const { describedBy } = fieldIds(id, p.hint, p.error);
   return {
     id,
-    "aria-invalid": p.error ? true : undefined,
+    // A caller may mark a field invalid when the message lives elsewhere (one
+    // notice for two related fields); our own error always wins.
+    "aria-invalid": p.error ? true : ariaInvalid,
     "aria-describedby": [describedBy, ariaDescribedBy].filter(Boolean).join(" ") || undefined,
   } as const;
 }
@@ -88,7 +95,7 @@ export function Input({ label, hideLabel, hint, error, className, id, style, ...
     <FieldFrame id={fid} {...f} required={rest.required} className={className}>
       <input
         {...rest}
-        {...wire(fid, f, rest["aria-describedby"])}
+        {...wire(fid, f, rest["aria-describedby"], rest["aria-invalid"])}
         className="w-full"
         style={{ ...(error ? INVALID : undefined), ...style }}
       />
@@ -105,7 +112,7 @@ export function Textarea({ label, hideLabel, hint, error, className, id, style, 
     <FieldFrame id={fid} {...f} required={rest.required} className={className}>
       <textarea
         {...rest}
-        {...wire(fid, f, rest["aria-describedby"])}
+        {...wire(fid, f, rest["aria-describedby"], rest["aria-invalid"])}
         className="w-full"
         style={{ ...(error ? INVALID : undefined), ...style }}
       />
@@ -145,7 +152,7 @@ export function Select({
     <FieldFrame id={fid} {...f} required={rest.required} className={className}>
       <select
         {...rest}
-        {...wire(fid, f, rest["aria-describedby"])}
+        {...wire(fid, f, rest["aria-describedby"], rest["aria-invalid"])}
         className="w-full"
         style={{ ...(error ? INVALID : undefined), ...style }}
       >

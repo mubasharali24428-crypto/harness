@@ -18,6 +18,7 @@
 import { useCallback, useEffect, useState } from "react";
 import * as React from "react";
 import AppShell from "@/components/AppShell";
+import { Notice } from "@/components/ui";
 import { getProjectId, loadSession } from "@/lib/auth";
 import {
   MAX_RULES_BYTES,
@@ -119,14 +120,14 @@ export default function ProjectSettingsPage() {
       <h1>Project settings</h1>
 
       {error && (
-        <div role="alert" className="pill red" style={{ padding: "8px 12px", marginBottom: 16 }}>
+        <Notice tone="danger" role="alert" style={{ marginBottom: 16 }}>
           {error}
-        </div>
+        </Notice>
       )}
       {!error && notice && (
-        <div role="status" style={{ color: "var(--green)", marginBottom: 16 }}>
+        <Notice tone="success" role="status" style={{ marginBottom: 16 }}>
           {notice}
-        </div>
+        </Notice>
       )}
 
       {!projectId ? null : (

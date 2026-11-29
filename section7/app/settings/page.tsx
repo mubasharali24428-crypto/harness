@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import AppShell from "@/components/AppShell";
 import { connectGithub, getGithubConnection, type GithubConnection } from "@/lib/api";
 import { getToken } from "@/lib/auth";
+import { Badge, Button, LoadingState, Notice } from "@/components/ui";
 
 function SettingsInner() {
   const params = useSearchParams();
@@ -48,34 +49,26 @@ function SettingsInner() {
 
       {/* M12-G10: project rules editor (.cursorrules equivalent) lives here */}
       <p style={{ marginBottom: 16 }}>
-        <a href="/settings/project" style={{ color: "var(--accent)" }}>Project rules →</a>{" "}
-        <span style={{ color: "var(--muted)", fontSize: 12 }}>
+        <a href="/settings/project">Project rules →</a>{" "}
+        <span className="text-sm text-muted">
           conventions every agent plan must honor
         </span>
       </p>
 
-      {(params.get("connected") || error) && (
-        <div
-          role="status"
-          style={{
-            padding: "10px 14px",
-            borderRadius: 8,
-            marginBottom: 16,
-            background: params.get("connected")
-              ? "var(--accent-soft)"
-              : "rgba(var(--danger-rgb), 0.12)",
-            color: params.get("connected") ? "var(--accent)" : "var(--red)",
-          }}
-        >
-          {params.get("connected")
-            ? `GitHub connected as ${params.get("connected")}`
-            : error}
-        </div>
+      {params.get("connected") && !error && (
+        <Notice tone="success" role="status" style={{ marginBottom: 16 }}>
+          GitHub connected as {params.get("connected")}
+        </Notice>
+      )}
+      {error && (
+        <Notice tone="danger" role="alert" style={{ marginBottom: 16 }}>
+          {error}
+        </Notice>
       )}
 
       <section style={{ maxWidth: 520 }}>
         <h2 style={{ marginTop: 0 }}>Workspace</h2>
-        <ul style={{ color: "var(--muted)", fontSize: 14, lineHeight: 2, paddingLeft: 18 }}>
+        <ul className="text-sm text-muted" style={{ lineHeight: 2, paddingLeft: 18 }}>
           <li><a href="/settings/team">Team &amp; invites</a></li>
           <li><a href="/settings/governance">Organization governance</a></li>
           <li><a href="/settings/notifications">Notifications (inbox, email, quiet hours)</a></li>
@@ -90,14 +83,14 @@ function SettingsInner() {
 
       <section style={{ maxWidth: 520 }}>
         <h2 style={{ marginTop: 0 }}>GitHub connection</h2>
-        <p style={{ color: "var(--muted)", fontSize: 14 }}>
+        <p className="text-sm text-muted">
           Connect your GitHub account so agents can read repos, push branches and
           open draft pull requests on your behalf. Tokens are stored encrypted at
           rest and are never displayed again.
         </p>
 
         {conn === null ? (
-          <p style={{ color: "var(--muted)", fontSize: 14 }}>Loading…</p>
+          <LoadingState label="Loading the GitHub connection…" rows={1} />
         ) : conn.connected ? (
           <div
             style={{
@@ -109,9 +102,9 @@ function SettingsInner() {
               borderRadius: 8,
             }}
           >
-            <span style={{ color: "var(--accent)", fontWeight: 700 }}>Connected</span>
-            <span style={{ fontFamily: "ui-monospace, monospace" }}>@{conn.login}</span>
-            <span style={{ color: "var(--muted)", fontSize: 13 }}>
+            <Badge tone="success">Connected</Badge>
+            <span>@{conn.login}</span>
+            <span className="text-sm text-muted">
               scopes: {conn.scopes.join(", ") || "—"}
             </span>
           </div>
@@ -126,10 +119,10 @@ function SettingsInner() {
               borderRadius: 8,
             }}
           >
-            <span style={{ color: "var(--yellow)", fontWeight: 700 }}>Not connected</span>
-            <button className="btn" disabled={busy} onClick={onConnect}>
-              {busy ? "Redirecting…" : "Connect GitHub"}
-            </button>
+            <Badge tone="warning">Not connected</Badge>
+            <Button loading={busy} loadingText="Redirecting…" onClick={onConnect}>
+              Connect GitHub
+            </Button>
           </div>
         )}
       </section>

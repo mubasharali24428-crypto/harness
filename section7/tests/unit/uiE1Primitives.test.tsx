@@ -139,6 +139,10 @@ describe("Input / Textarea / Select", () => {
     expect(ids[0]).not.toBe(ids[1]);
     expect(attr(m, "id")).toEqual(expect.arrayContaining(ids));
   });
+  it("keeps a caller's aria-invalid when the message lives elsewhere; its own error wins", () => {
+    expect(html(<Input id="q1" label="From" aria-invalid />)).toContain('aria-invalid="true"');
+    expect(html(<Input id="q2" label="From" aria-invalid={false} error="Bad" />)).toContain('aria-invalid="true"');
+  });
   it("keeps a caller's own aria-describedby", () => {
     expect(html(<Input id="k" label="Key" hint="h" aria-describedby="other" />)).toContain('aria-describedby="k-hint other"');
   });

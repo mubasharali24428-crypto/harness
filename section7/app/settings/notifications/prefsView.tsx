@@ -3,8 +3,7 @@
 // Part 47 preferences, presentational half (hook-free): scope picker (global / workspace / session),
 // channels, per-event table with the effective result, quiet hours with time zone, digest, mutes.
 import * as React from "react";
-import { Button } from "@/components/ui";
-import { Notice } from "@/components/ui/Notice";
+import { Button, Checkbox, Input, Notice, Select } from "@/components/ui";
 import { formatDateTime, hourLabel } from "@/lib/intl";
 import { KINDS, type Mute, type Prefs } from "../../notifications/notificationsApi";
 import {
@@ -70,12 +69,16 @@ export function PrefsView(p: {
           ))}
         </div>
         {!global && (
-          <div style={{ marginTop: 6 }}>
-            <label>{p.scope.kind === "workspace" ? "Workspace" : "Session"} id{" "}
-              <input value={p.scope.id} onChange={(e) => a.setScope({ kind: p.scope.kind, id: e.target.value })} maxLength={80} aria-invalid={scopeBad !== null && p.scope.id.length > 0 || undefined} />
-            </label>{" "}
+          <div className="mt-2 flex flex-wrap items-end gap-3">
+            <Input
+              label={`${p.scope.kind === "workspace" ? "Workspace" : "Session"} id`}
+              className="w-64"
+              value={p.scope.id}
+              onChange={(e) => a.setScope({ kind: p.scope.kind, id: e.target.value })}
+              maxLength={80}
+              error={scopeBad !== null && p.scope.id.length > 0 ? scopeBad : null}
+            />
             <Button size="sm" disabled={p.busy || scopeBad !== null} onClick={a.loadScope}>Load these settings</Button>
-            {scopeBad && p.scope.id.length > 0 && <span role="status" style={{ ...muted, marginLeft: 8 }}>{scopeBad}</span>}
           </div>
         )}
       </fieldset>
@@ -112,29 +115,44 @@ export function PrefsView(p: {
               <fieldset style={{ border: "1px solid var(--border)", borderRadius: 6, margin: "8px 0" }}>
                 <legend style={legend}>Quiet hours</legend>
                 <p style={muted}>Quiet hours hold email only. Urgent items still get through. Your inbox is always silent.</p>
-                <label style={field}><input type="checkbox" checked={f.quietEnabled} onChange={(e) => a.change({ quietEnabled: e.target.checked })} /> Hold email during quiet hours</label>
-                <label style={field}>From{" "}<input type="time" value={f.quietStart} disabled={!f.quietEnabled} onChange={(e) => a.change({ quietStart: e.target.value })} aria-invalid={qProblem !== null || undefined} /></label>
-                <label style={field}>Until{" "}<input type="time" value={f.quietEnd} disabled={!f.quietEnabled} onChange={(e) => a.change({ quietEnd: e.target.value })} aria-invalid={qProblem !== null || undefined} /></label>
-                <label style={field}>Time zone{" "}
-                  <input list="tz-list" value={f.timezone} onChange={(e) => a.change({ timezone: e.target.value })} aria-describedby="tz-help" />
-                </label>
+                <div className="grid max-w-md gap-3">
+                  <Checkbox label="Hold email during quiet hours" checked={f.quietEnabled} onChange={(e) => a.change({ quietEnabled: e.target.checked })} />
+                  <div className="flex flex-wrap gap-3">
+                    <Input label="From" className="w-36" type="time" value={f.quietStart} disabled={!f.quietEnabled} onChange={(e) => a.change({ quietStart: e.target.value })} aria-invalid={qProblem !== null || undefined} />
+                    <Input label="Until" className="w-36" type="time" value={f.quietEnd} disabled={!f.quietEnabled} onChange={(e) => a.change({ quietEnd: e.target.value })} aria-invalid={qProblem !== null || undefined} />
+                  </div>
+                  <Input
+                    id="tz"
+                    label="Time zone"
+                    list="tz-list"
+                    value={f.timezone}
+                    onChange={(e) => a.change({ timezone: e.target.value })}
+                    hint="A name like Europe/London. Quiet hours are read in this zone."
+                  />
+                </div>
                 <datalist id="tz-list">{p.zones.map((z) => <option key={z} value={z} />)}</datalist>
-                <p id="tz-help" style={{ ...muted, fontSize: 12 }}>A name like Europe/London. Quiet hours are read in this zone.</p>
                 {qProblem && <Notice tone="danger" role="status">{qProblem}</Notice>}
               </fieldset>
               <fieldset style={{ border: "1px solid var(--border)", borderRadius: 6, margin: "8px 0" }}>
                 <legend style={legend}>Email digest</legend>
                 <p style={muted}>Used for events you set to &quot;In a digest&quot;: one email listing what is still unread.</p>
-                <label style={field}>How often{" "}
-                  <select value={f.digestPeriod} onChange={(e) => a.change({ digestPeriod: e.target.value })}>
-                    <option value="daily">Daily</option><option value="weekly">Weekly</option>
-                  </select>
-                </label>
-                <label style={field}>After{" "}
-                  <select value={f.digestHour} onChange={(e) => a.change({ digestHour: Number(e.target.value) })}>
-                    {Array.from({ length: 24 }, (_, h) => <option key={h} value={h}>{hourLabel(h, { locale: p.locale })}</option>)}
-                  </select>{" "}in your time zone
-                </label>
+                <div className="flex flex-wrap gap-3">
+                  <Select
+                    label="How often"
+                    className="w-40"
+                    value={f.digestPeriod}
+                    onChange={(e) => a.change({ digestPeriod: e.target.value })}
+                    options={[{ value: "daily", label: "Daily" }, { value: "weekly", label: "Weekly" }]}
+                  />
+                  <Select
+                    label="After"
+                    className="w-40"
+                    hint="In your time zone."
+                    value={String(f.digestHour)}
+                    onChange={(e) => a.change({ digestHour: Number(e.target.value) })}
+                    options={Array.from({ length: 24 }, (_, h) => ({ value: String(h), label: hourLabel(h, { locale: p.locale }) }))}
+                  />
+                </div>
               </fieldset>
             </>
           )}
@@ -157,19 +175,26 @@ export function PrefsView(p: {
             ))}
           </ul>
           <div role="group" aria-label="Mute something" style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "end", marginTop: 8 }}>
-            <label>Mute{" "}
-              <select value={p.draft.kind} onChange={(e) => a.setDraft({ kind: e.target.value as MuteDraft["kind"], id: e.target.value === "kind" ? "approval" : "", duration: p.draft.duration })}>
-                <option value="kind">A type of event</option><option value="run">One run</option><option value="session">One session</option><option value="workspace">One workspace</option>
-              </select>
-            </label>
+            <Select
+              label="Mute"
+              value={p.draft.kind}
+              onChange={(e) => a.setDraft({ kind: e.target.value as MuteDraft["kind"], id: e.target.value === "kind" ? "approval" : "", duration: p.draft.duration })}
+              options={[
+                { value: "kind", label: "A type of event" },
+                { value: "run", label: "One run" },
+                { value: "session", label: "One session" },
+                { value: "workspace", label: "One workspace" },
+              ]}
+            />
             {p.draft.kind === "kind"
-              ? <label>Type{" "}<select value={p.draft.id} onChange={(e) => a.setDraft({ ...p.draft, id: e.target.value })}>{KINDS.map((k) => <option key={k} value={k}>{kindLabel(k)}</option>)}</select></label>
-              : <label>Id{" "}<input value={p.draft.id} maxLength={80} onChange={(e) => a.setDraft({ ...p.draft, id: e.target.value })} /></label>}
-            <label>For{" "}
-              <select value={p.draft.duration} onChange={(e) => a.setDraft({ ...p.draft, duration: e.target.value })}>
-                {MUTE_OPTIONS.map((o) => <option key={o.label} value={o.minutes ?? ""}>{o.label}</option>)}
-              </select>
-            </label>
+              ? <Select label="Type" value={p.draft.id} onChange={(e) => a.setDraft({ ...p.draft, id: e.target.value })} options={KINDS.map((k) => ({ value: k, label: kindLabel(k) }))} />
+              : <Input label="Id" value={p.draft.id} maxLength={80} onChange={(e) => a.setDraft({ ...p.draft, id: e.target.value })} />}
+            <Select
+              label="For"
+              value={p.draft.duration}
+              onChange={(e) => a.setDraft({ ...p.draft, duration: e.target.value })}
+              options={MUTE_OPTIONS.map((o) => ({ value: o.minutes == null ? "" : String(o.minutes), label: o.label }))}
+            />
             <Button size="sm" disabled={p.busy || !p.draft.id.trim()} onClick={() => a.mute(p.draft.kind, p.draft.id.trim(), p.draft.duration ? Number(p.draft.duration) : undefined)}>Mute</Button>
           </div>
         </section>
