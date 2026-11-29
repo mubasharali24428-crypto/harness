@@ -8,7 +8,6 @@ import { useEffect, useState } from "react";
 import AppShell from "@/components/AppShell";
 import { BreadcrumbTrail, settingsCrumbs } from "@/components/Breadcrumbs";
 import { ModelPrefsForm } from "@/components/ModelPrefs";
-import { LoadingState } from "@/components/ui";
 import { loadSession } from "@/lib/auth";
 import { panelStyle } from "@/lib/styles";
 
@@ -35,7 +34,8 @@ export default function ModelsSettingsPage() {
 
       <section style={{ ...panelStyle, maxWidth: 700 }} data-testid="models-settings">
         {token === undefined ? (
-          <LoadingState label="Loading your session" rows={2} />
+          // One line, the same footprint as the signed-out line, so nothing shifts.
+          <p role="status" className="text-sm text-muted">Loading your session…</p>
         ) : token ? (
           <ModelPrefsForm token={token} role={role} variant="full" />
         ) : (

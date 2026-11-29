@@ -80,6 +80,11 @@ export default function KeysSettingsPage() {
   const [mintedHint, setMintedHint] = useState<string | null>(null);
 
   const canWrite = canWriteKeys(role);
+  // E1 (CLS): until the session is read the role is unknown. Lay out the write
+  // UI (add card, Actions column) for that moment, disabled, so an admin's page
+  // does not jump when the role arrives; a read-only role collapses it once.
+  const roleKnown = role !== undefined;
+  const writeUi = canWrite || !roleKnown;
 
   const refresh = useCallback(async (team: string) => {
     const token = loadSession()?.token ?? "";
@@ -198,7 +203,7 @@ export default function KeysSettingsPage() {
       <BreadcrumbTrail items={settingsCrumbs("Provider keys")} />
       <h1>Provider keys</h1>
 
-      {!canWrite && (
+      {roleKnown && !canWrite && (
         <p className="text-sm text-muted">
           Your role is read-only — you can view keys but not add or revoke them.
         </p>
@@ -215,7 +220,7 @@ export default function KeysSettingsPage() {
         </Notice>
       )}
 
-      {canWrite && (
+      {writeUi && (
         <section className="card" style={cardStyle}>
           <h2>Add a provider key</h2>
           <form onSubmit={onAddSubmit} className="flex flex-wrap items-end gap-3">
@@ -265,14 +270,14 @@ export default function KeysSettingsPage() {
               autoComplete="off"
             />
             <Button
-              disabled={busy}
+              disabled={busy || !roleKnown}
               onClick={() => setShowKey((v) => !v)}
               aria-pressed={showKey}
               aria-label={showKey ? "Hide key" : "Show key"}
             >
               {showKey ? "Hide" : "Show"}
             </Button>
-            <Button type="submit" variant="primary" disabled={busy}>
+            <Button type="submit" variant="primary" disabled={busy || !roleKnown}>
               Add key
             </Button>
           </form>
@@ -309,7 +314,7 @@ export default function KeysSettingsPage() {
                 <th style={thTdStyle}>Key hint</th>
                 <th style={thTdStyle}>Created</th>
                 <th style={thTdStyle}>Status</th>
-                {canWrite && <th style={thTdStyle}>Actions</th>}
+                {writeUi && <th style={thTdStyle}>Actions</th>}
               </tr>
             </thead>
           <tbody>
@@ -353,7 +358,7 @@ export default function KeysSettingsPage() {
             })}
             {keys.length === 0 && (
               <tr>
-                <td style={thTdStyle} colSpan={canWrite ? 6 : 5}>
+                <td style={thTdStyle} colSpan={writeUi ? 6 : 5}>
                   {loaded ? "No provider keys yet." : "Loading…"}
                 </td>
               </tr>

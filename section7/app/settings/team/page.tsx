@@ -140,7 +140,13 @@ export default function TeamSettingsPage() {
   // (contracts/ts/src/roles.ts): role "admin" sees management controls. Read
   // post-mount so the server prerender and first client render agree (the
   // session lives in localStorage, invisible to SSR).
-  const [isAdmin, setIsAdmin] = useState(false);
+  // null until the session is read. E1 (CLS): lay the roster out for an admin
+  // until then (rows are loading skeletons, so no control shows early); a
+  // non-admin role collapses the Actions column once.
+  const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
+  const adminLayout = isAdmin ?? true;
+  /** First roster load finished (loading rows until then, never a false "No members"). */
+  const [loaded, setLoaded] = useState(false);
   useEffect(() => {
     setIsAdmin(loadSession()?.principal?.role === "admin");
   }, []);
@@ -158,6 +164,7 @@ export default function TeamSettingsPage() {
     if (membersRes.status === "rejected") throw membersRes.reason;
     setMembers(membersRes.value.items);
     setInvites(invitesRes.status === "fulfilled" ? invitesRes.value.items : []);
+    setLoaded(true);
   }, []);
 
   useEffect(() => {
@@ -361,14 +368,15 @@ export default function TeamSettingsPage() {
 
       <section className="card" style={cardStyle}>
         <h2>Members</h2>
-        {!isAdmin && (
+        {isAdmin === false && (
           <p className="text-sm text-muted">
             Roster management (remove / change roles) is restricted to team admins.
           </p>
         )}
         <MembersTable
           members={members}
-          isAdmin={isAdmin}
+          loading={!loaded && !error}
+          isAdmin={adminLayout}
           busyUserId={busyUserId}
           pendingRemovalId={pendingRemovalId}
           rowError={rosterError}
@@ -426,7 +434,7 @@ export default function TeamSettingsPage() {
             {inviteError}
           </Notice>
         )}
-        {!isAdmin && (
+        {isAdmin === false && (
           <p className="text-sm text-muted">
             Invite management (resend / revoke) is restricted to team admins.
           </p>
@@ -434,6 +442,7 @@ export default function TeamSettingsPage() {
         {/* M14-F2a — full lifecycle table with color+text status badges. */}
         <InvitesTable
           invites={invites}
+          loading={!loaded && !error}
           busyInviteId={busyInviteId}
           pendingRevokeId={pendingRevokeId}
           actions={inviteActions}

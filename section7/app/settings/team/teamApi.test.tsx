@@ -229,3 +229,21 @@ describe("restoreRow — optimistic rollback", () => {
     expect(restoreRow(current, bob)).toEqual([bob]); // only u2 comes back
   });
 });
+
+describe("E1: honest loading rows (no false empty state, reserved height)", () => {
+  it("while loading, the members table says so and does not claim 'No members'", () => {
+    const html = renderToStaticMarkup(
+      <MembersTable members={[]} loading isAdmin busyUserId={null} pendingRemovalId={null} actions={noopActions} />,
+    );
+    expect(html).toContain('<span role="status" class="sr-only">Loading members…</span>');
+    expect((html.match(/class="skel/g) ?? []).length).toBe(2);
+    expect(html).not.toContain("No members loaded.");
+  });
+  it("after loading, an empty roster still says so", () => {
+    const html = renderToStaticMarkup(
+      <MembersTable members={[]} isAdmin busyUserId={null} pendingRemovalId={null} actions={noopActions} />,
+    );
+    expect(html).toContain("No members loaded.");
+    expect(html).not.toContain("Loading members…");
+  });
+});

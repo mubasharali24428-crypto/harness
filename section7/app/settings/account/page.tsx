@@ -6,6 +6,7 @@
 import { useEffect, useState } from "react";
 import AppShell from "@/components/AppShell";
 import { BreadcrumbTrail, settingsCrumbs } from "@/components/Breadcrumbs";
+import { useHydrated } from "@/hooks/useHydrated";
 import { loadSession } from "@/lib/auth";
 import { runErasure } from "./accountApi";
 import { ErasureCard } from "./erasureCard";
@@ -17,7 +18,13 @@ export default function AccountSettingsPage() {
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const [done, setDone] = useState(false);
-  const token = loadSession()?.token;
+  // Storage is read only after hydration so the first client render matches
+  // the prerendered HTML. React #418 here came from rendering the card only
+  // when a token existed (the server never has one); AppShell already sends
+  // signed-out visitors to /login, so the card always renders, which also
+  // keeps the page from shifting when the session is read.
+  const hydrated = useHydrated();
+  const token = hydrated ? loadSession()?.token : undefined;
   const [rendering, setRendering] = useState<Rendering>("technical");
   const [renderingBusy, setRenderingBusy] = useState(false);
   const [renderingNotice, setRenderingNotice] = useState<string | null>(null);
@@ -58,16 +65,14 @@ export default function AccountSettingsPage() {
     <AppShell active="/settings">
       <BreadcrumbTrail items={settingsCrumbs("Your account")} />
       <h1>Your account</h1>
-      {token && (
-        <RenderingCard
-          value={rendering}
-          onChange={setRendering}
-          onSave={saveRendering}
-          busy={renderingBusy}
-          notice={renderingNotice}
-          error={renderingError}
-        />
-      )}
+      <RenderingCard
+        value={rendering}
+        onChange={setRendering}
+        onSave={saveRendering}
+        busy={renderingBusy || !token}
+        notice={renderingNotice}
+        error={renderingError}
+      />
       <ErasureCard typed={typed} onType={setTyped} onSubmit={submit} busy={busy} problem={problem} done={done} />
     </AppShell>
   );

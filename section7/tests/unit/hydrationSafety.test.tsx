@@ -10,6 +10,7 @@ import { useHydrated } from "@/hooks/useHydrated";
 import { PhoneTriage } from "@/components/PhoneTriage";
 import GovernanceSettingsPage from "../../app/settings/governance/page";
 import IntegrationsSettingsPage from "../../app/settings/integrations/page";
+import AccountSettingsPage from "../../app/settings/account/page";
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: () => {} }),
@@ -59,5 +60,11 @@ describe("routes that read the stored session render hydration-safe HTML", () =>
     const html = renderToStaticMarkup(<IntegrationsSettingsPage />);
     expect(html).toContain("Loading your session");
     expect(html).not.toContain("Sign in to manage integrations.");
+  });
+
+  it("/settings/account: the card is in the server HTML too (no token-gated subtree), save waits for the session", () => {
+    const html = renderToStaticMarkup(<AccountSettingsPage />);
+    expect(html).toContain("Approval rendering");
+    expect(html).toMatch(/<button[^>]*disabled=""[^>]*>Saving…<\/button>|<button[^>]*aria-busy="true"[^>]*disabled=""/);
   });
 });

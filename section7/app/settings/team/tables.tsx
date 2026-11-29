@@ -16,7 +16,7 @@
 
 import * as React from "react";
 import { TEAM_ROLES, TeamInviteDto, TeamMemberDto, TeamRole } from "./teamApi";
-import { Button, StatusPill, Table, cellStyle } from "@/components/ui";
+import { Button, Skeleton, StatusPill, Table, cellStyle } from "@/components/ui";
 import { type StatusTone } from "@/components/tokens";
 
 const selectStyle = {
@@ -58,13 +58,36 @@ export interface InviteActions {
 /** Presentational invites lifecycle table (M14-F2a core). One row per invite
  *  in ANY status, each with its color+text badge and the actions that status
  *  allows: draft/sent can be resent or revoked; terminal statuses show "—". */
+/** A table row that holds a row's height while data loads; the first one
+ *  carries the spoken "Loading…" status. */
+function LoadingRow({ colSpan, label }: { colSpan: number; label?: string }) {
+  return (
+    <tr>
+      <td style={cellStyle} colSpan={colSpan}>
+        {label ? (
+          <span role="status" className="sr-only">
+            {label}
+          </span>
+        ) : null}
+        {/* A real admin row holds a role select: 36 px, 44 px in touch mode (≤900). */}
+        <div className="flex h-9 items-center max-[900px]:h-11">
+          <Skeleton height={14} width="60%" />
+        </div>
+      </td>
+    </tr>
+  );
+}
+
 export function InvitesTable({
   invites,
+  loading = false,
   busyInviteId,
   pendingRevokeId = null,
   actions,
 }: {
   invites: TeamInviteDto[];
+  /** True until the first load finishes: a loading row, never a false "No invites". */
+  loading?: boolean;
   /** Invite id whose mutation is in flight (disables that row's buttons). */
   busyInviteId: string | null;
   /** Invite id showing the in-row "Revoke this invite?" confirm. */
@@ -144,13 +167,15 @@ export function InvitesTable({
             </td>
           </tr>
         ))}
-        {invites.length === 0 && (
+        {loading ? (
+          <LoadingRow colSpan={5} label="Loading invites…" />
+        ) : invites.length === 0 ? (
           <tr>
             <td style={cellStyle} colSpan={5}>
               No invites yet — create one above.
             </td>
           </tr>
-        )}
+        ) : null}
       </tbody>
     </Table>
   );
@@ -204,6 +229,7 @@ export interface RosterActions {
  *  read-only table Wave 9 shipped — zero management controls rendered. */
 export function MembersTable({
   members,
+  loading = false,
   isAdmin,
   busyUserId,
   pendingRemovalId,
@@ -211,6 +237,8 @@ export function MembersTable({
   actions,
 }: {
   members: TeamMemberDto[];
+  /** True until the first load finishes: skeleton rows, never "No members". */
+  loading?: boolean;
   isAdmin: boolean;
   /** Member id whose mutation is in flight (disables that row's controls). */
   busyUserId: string | null;
@@ -309,13 +337,20 @@ export function MembersTable({
             )}
           </tr>
         ))}
-        {members.length === 0 && (
+        {loading ? (
+          <>
+            {/* Two rows: every team has you, and usually someone else; the
+                reserved height keeps the cards below from jumping (CLS). */}
+            <LoadingRow colSpan={isAdmin ? 5 : 4} label="Loading members…" />
+            <LoadingRow colSpan={isAdmin ? 5 : 4} />
+          </>
+        ) : members.length === 0 ? (
           <tr>
             <td style={cellStyle} colSpan={isAdmin ? 5 : 4}>
               No members loaded.
             </td>
           </tr>
-        )}
+        ) : null}
       </tbody>
     </Table>
   );
