@@ -72,7 +72,7 @@ export function DevUiGallery() {
             Every primitive in every state. Dev builds only; production returns 404. Switch the theme to check both.
           </p>
         </div>
-        <ThemeToggle />
+        <ThemeToggle compact />
       </header>
 
       <Section id="tokens" title="Tokens">
