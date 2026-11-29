@@ -1,56 +1,62 @@
 // tokens.ts — design-token source of truth for section7's UI primitives
 // (src/components/ui/** and the R1 preview workspace).
 //
-// R1 (ui-master-prompt §SECTION R1): the final token set. Raw hexes live only
-// in app/globals.css (`:root` + light block); this file mirrors the SAME names
-// and adds the compile-time scales (four type sizes, 4px space, radii). The
-// comments below describe intent, not history.
+// R1 (ui-master-prompt §SECTION R1): the final token set; E1 made
+// app/tokens.css its single source. This file mirrors the SAME names and the
+// compile-time scales (four type sizes, 4px space, radii, motion).
 //
-// LAYERING: raw hexes live ONLY in this file. Components/pages consume
-// `cssVar(...)` or the exported CSSProperties fragments; globals.css keeps
-// serving plain CSS via its own custom properties of the same names.
+// LAYERING (E1): raw values live ONLY in app/tokens.css. This file names the
+// colour roles as var() references and mirrors the numeric scales for inline
+// styles; src/lib/tokensSource.test.ts fails if a scale here drifts from CSS.
 
 import type { CSSProperties } from "react";
 
-// ─── Color: raw values (verbatim from globals.css :root) ────────────────────
+// ─── Color: role names (values live ONLY in app/tokens.css) ─────────────────
 
 /**
- * Raw palette, 1:1 with globals.css `--*` declarations. Keys mirror the CSS
- * custom-property names so a token and its var can never drift apart.
+ * Colour roles as CSS variables. E1: raw hexes moved to app/tokens.css (the one
+ * token source); this map only names them, so inline styles follow the active
+ * theme. Keys mirror the CSS custom-property names via {@link cssVar}.
  */
 export const colors = {
-  /** Page background (near-black neutral). */
-  bg: "#0c0d0f",
-  /** Sidebar surface (darkest of the three panes). */
-  panel: "#141518",
-  /** Elevated inputs/selects/buttons surface. */
-  panel2: "#1a1c20",
+  /** Page background. */
+  bg: "var(--bg)",
+  /** Panel surface. */
+  panel: "var(--panel)",
+  /** Raised controls (inputs, buttons). */
+  panel2: "var(--panel-2)",
   /** Hairline borders. */
-  border: "#2a2d33",
-  /** Softer card/dividing borders. */
-  borderSoft: "#1e2126",
+  border: "var(--border)",
+  /** Softer dividing borders. */
+  borderSoft: "var(--border-soft)",
+  /** Control boundary (checkbox, switch, focusable outline): ≥ 3:1 on surfaces. */
+  borderStrong: "var(--border-strong)",
   /** Primary text. */
-  text: "#ededef",
+  text: "var(--text)",
   /** Secondary text on panel. */
-  muted: "#8f929a",
+  muted: "var(--muted)",
   /** Readable body-on-panel text. */
-  text2: "#b8bac1",
-  /** The one accent (cool blue). Primary actions and focus only. */
-  accent: "#6e9bff",
-  /** Deep accent — solid fills where white text must clear AA. */
-  accentStrong: "#3b6fe0",
+  text2: "var(--text-2)",
+  /** Faint labels and placeholders. */
+  faint: "var(--faint)",
+  /** The one accent. Primary actions and focus only. */
+  accent: "var(--accent)",
+  /** Accent on hover. */
+  accentHover: "var(--accent-hover)",
+  /** Solid accent fill where on-accent text must clear AA. */
+  accentStrong: "var(--accent-strong)",
+  /** Accent tint. */
+  accentSoft: "var(--accent-soft)",
+  /** Ink on a solid accent fill. */
+  onAccent: "var(--on-accent)",
   /** Success/positive. */
-  green: "#5ecf8f",
+  green: "var(--green)",
   /** Danger/destructive. */
-  red: "#ff7b7b",
+  red: "var(--red)",
   /** Warning/caution. */
-  yellow: "#e3b341",
+  yellow: "var(--yellow)",
   /** Info. */
-  blue: "#6cb6ff",
-  /** Ink used on accent-filled chips. */
-  onAccent: "#0c0d0f",
-  /** Soft accent ink for secondary accents. */
-  accentSoft: "#b9ccff",
+  blue: "var(--blue)",
 } as const;
 
 /** A color role key into {@link colors}. */
@@ -140,6 +146,17 @@ export const radius = {
   pill: 999,
 } as const;
 
+// ─── Motion — durations in ms for JS timers (CSS uses --dur-1/2/3) ──────────
+
+export const motion = {
+  /** Feedback: hover, press, toggle. */
+  fast: 120,
+  /** Popovers, menus, tooltips. */
+  base: 180,
+  /** Sheets, toasts, pane open/close. */
+  slow: 240,
+} as const;
+
 // ─── Semantic status → color-role mapping ───────────────────────────────────
 //
 // The app renders state through four pill colors. This is the canonical
@@ -195,11 +212,5 @@ export function toneForStatus(status: string): StatusTone {
  * source of truth) while this file remains the compile-time catalog.
  */
 export function cssVar(name: ColorName): string {
-  const kebab: Partial<Record<ColorName, string>> = {
-    panel2: "panel-2",
-    text2: "text-2",
-    borderSoft: "border-soft",
-    accentStrong: "accent-strong",
-  };
-  return `var(--${kebab[name] ?? name})`;
+  return colors[name];
 }

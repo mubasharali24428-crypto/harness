@@ -13,7 +13,7 @@
 // own live semantics to containers (role="status"/"alert") as before.
 
 import * as React from "react";
-import { colors, cssVar, fontSize, radius, space, toneForStatus, type StatusTone } from "../tokens";
+import { cssVar, fontSize, radius, space, toneForStatus, type StatusTone } from "../tokens";
 
 export interface PillProps {
   /** Visual tone. Pass a semantic string via toneForStatus() for raw states. */
@@ -56,11 +56,13 @@ const chipStyle: React.CSSProperties = {
   font: "inherit",
 };
 
-/** Active chip face — matches chipStyle(true): accent fill + dark ink. */
+/** Active chip face: solid accent + on-accent ink (AA in both themes; the old
+ *  literal #6e9bff + dark ink did not follow the light theme). */
 const activeChipStyle: React.CSSProperties = {
   ...chipStyle,
-  background: colors.accent,
-  color: colors.onAccent,
+  background: cssVar("accentStrong"),
+  borderColor: cssVar("accentStrong"),
+  color: cssVar("onAccent"),
 };
 
 export function Pill({ tone, children, onClick, active, className, style, testId }: PillProps) {

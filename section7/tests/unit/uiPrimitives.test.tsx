@@ -218,17 +218,29 @@ describe("Modal", () => {
 });
 
 describe("tokens.ts integrity", () => {
-  it("token palette matches globals.css :root exactly (R1 final set)", async () => {
+  // E1: raw values moved to app/tokens.css (one source); tokens.ts names them.
+  // This keeps the R1 dark palette pinned value-for-value through the move.
+  it("R1 dark palette is unchanged in tokens.css, and tokens.ts refers to it", async () => {
     const { colors } = await import("@/components/tokens");
-    expect(colors.bg).toBe("#0c0d0f");
-    expect(colors.panel).toBe("#141518");
-    expect(colors.panel2).toBe("#1a1c20");
-    expect(colors.border).toBe("#2a2d33");
-    expect(colors.text).toBe("#ededef");
-    expect(colors.muted).toBe("#8f929a");
-    expect(colors.accent).toBe("#6e9bff");
-    expect(colors.green).toBe("#5ecf8f");
-    expect(colors.red).toBe("#ff7b7b");
-    expect(colors.yellow).toBe("#e3b341");
+    const { readFileSync } = await import("node:fs");
+    const { join } = await import("node:path");
+    const css = readFileSync(join(__dirname, "../../app/tokens.css"), "utf8");
+    const dark = css.slice(css.indexOf(":root {"), css.indexOf(':root[data-theme="light"]'));
+    const val = (n: string) => dark.match(new RegExp(`--${n}:\\s*([^;]+);`))?.[1].trim();
+    const role: Record<string, string> = {
+      bg: "neutral-1", panel: "neutral-3", "panel-2": "neutral-4", border: "neutral-7",
+      text: "neutral-12", muted: "neutral-10",
+    };
+    const expected: Record<string, string> = {
+      bg: "#0c0d0f", panel: "#141518", "panel-2": "#1a1c20", border: "#2a2d33",
+      text: "#ededef", muted: "#8f929a", accent: "#6e9bff", green: "#5ecf8f",
+      red: "#ff7b7b", yellow: "#e3b341",
+    };
+    for (const [name, hex] of Object.entries(expected)) {
+      expect(val(role[name] ?? name), name).toBe(hex);
+    }
+    expect(colors.bg).toBe("var(--bg)");
+    expect(colors.panel2).toBe("var(--panel-2)");
+    expect(colors.accent).toBe("var(--accent)");
   });
 });

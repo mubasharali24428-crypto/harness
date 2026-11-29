@@ -14,18 +14,34 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const css = readFileSync(join(__dirname, "../../app/globals.css"), "utf8");
+// E1: raw token values live in app/tokens.css; roles alias the neutral scale via var().
+const tokenCss = readFileSync(join(__dirname, "../../app/tokens.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
 
-/** Parse one `:root`-style block into a token map. */
-function tokens(block: string): Record<string, string> {
+/** Parse declarations of every block matching `selector {` into one map (later wins). */
+function blocks(selector: RegExp): Record<string, string> {
   const out: Record<string, string> = {};
-  for (const m of block.matchAll(/(--[\w-]+):\s*([^;]+);/g)) out[m[1]] = m[2].trim();
+  for (const b of tokenCss.matchAll(selector)) {
+    for (const m of b[1].matchAll(/(--[\w-]+):\s*([^;]+);/g)) out[m[1]] = m[2].trim();
+  }
   return out;
 }
 
-const darkBlock = css.slice(css.indexOf(":root {"), css.indexOf(':root[data-theme="light"]'));
-const lightBlock = css.slice(css.indexOf(':root[data-theme="light"]'));
-const DARK = tokens(darkBlock);
-const LIGHT = tokens(lightBlock);
+/** Follow var(--x) chains to a literal value. */
+function resolve(map: Record<string, string>): Record<string, string> {
+  const out: Record<string, string> = {};
+  const get = (name: string, depth = 0): string => {
+    const v = map[name];
+    const ref = v?.match(/^var\((--[\w-]+)\)$/);
+    return ref && depth < 10 ? get(ref[1], depth + 1) : v;
+  };
+  for (const k of Object.keys(map)) out[k] = get(k);
+  return out;
+}
+
+const ROOT = blocks(/:root\s*\{([^}]*)\}/g);
+const LIGHT_ONLY = blocks(/:root\[data-theme="light"\]\s*\{([^}]*)\}/g);
+const DARK = resolve(ROOT);
+const LIGHT = resolve({ ...ROOT, ...LIGHT_ONLY });
 
 function hexToRgb(hex: string): [number, number, number] {
   const h = hex.replace("#", "");
@@ -62,6 +78,15 @@ const PAIRS: Array<{ name: string; fg: string; bg: string; min: number }> = [
   { name: "reviewing pill on panel", fg: "--violet", bg: "--panel", min: 4.5 },
   { name: "pr-opened pill on panel", fg: "--teal", bg: "--panel", min: 4.5 },
   { name: "input text on input", fg: "--text", bg: "--input", min: 4.5 },
+  // E1 primitives.
+  { name: "accent hover link on panel", fg: "--accent-hover", bg: "--panel", min: 4.5 },
+  { name: "text on solid accent (primary button)", fg: "--on-accent", bg: "--accent-strong", min: 4.5 },
+  { name: "placeholder / faint on field", fg: "--faint", bg: "--input", min: 4.5 },
+  { name: "control boundary on panel (UI)", fg: "--border-strong", bg: "--panel", min: 3 },
+  { name: "control boundary on raised control (UI)", fg: "--border-strong", bg: "--panel-2", min: 3 },
+  { name: "control boundary on page (UI)", fg: "--border-strong", bg: "--bg", min: 3 },
+  { name: "focus ring on panel (UI)", fg: "--accent", bg: "--panel", min: 3 },
+  { name: "focus ring on page (UI)", fg: "--accent", bg: "--bg", min: 3 },
 ];
 
 for (const [theme, map] of [
