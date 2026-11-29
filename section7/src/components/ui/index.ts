@@ -20,3 +20,26 @@ export { Table, cellStyle } from "./Table";
 export type { TableProps } from "./Table";
 export { Modal } from "./Modal";
 export type { ModalProps } from "./Modal";
+export { Notice } from "./Notice";
+export type { NoticeProps, NoticeTone } from "./Notice";
+
+// E1 design system additions (hand-written per the D-U1 amendment; native
+// elements first, no Radix). /dev/ui renders every one in every state.
+export { Input, Textarea, Select } from "./Field";
+export type { FieldProps, InputProps, TextareaProps, SelectProps, SelectOption } from "./Field";
+export { Checkbox, Switch } from "./Choice";
+export type { CheckboxProps, SwitchProps } from "./Choice";
+export { Tabs, TabNav } from "./Tabs";
+export type { TabItem, TabsProps, TabNavProps } from "./Tabs";
+export { Tooltip, Popover, DropdownMenu, tooltipNext, menuKeyAction } from "./Floating";
+export type { TooltipProps, PopoverProps, DropdownMenuProps, MenuItem } from "./Floating";
+export { Sheet } from "./Sheet";
+export type { SheetProps } from "./Sheet";
+export { Toaster, toast, toasts, createToastStore, autoDismisses } from "./Toast";
+export type { ToastItem, ToastTone } from "./Toast";
+export { Badge, Kbd, Skeleton, IconButton } from "./Display";
+export type { BadgeTone, IconButtonProps } from "./Display";
+export { cx, rovingIndex, placeFloating } from "./lib";
+// Loading / empty / error states already live in ../States (used app-wide);
+// re-exported so the design system has one import path.
+export { LoadingState, EmptyState, ErrorState } from "../States";

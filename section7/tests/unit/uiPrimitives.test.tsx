@@ -46,21 +46,21 @@ describe("Pill", () => {
 });
 
 describe("Button", () => {
-  it("defaults to type=button secondary variant on the .btn box model", () => {
+  it("defaults to type=button secondary variant on the .btn class", () => {
+    // E1: <Button> renders the global .btn classes so every button in the app
+    // shares one face (hover, press and disabled states included).
     const html = markup(<Button>Go</Button>);
     expect(html).toContain('type="button"');
-    expect(html).toContain("var(--panel-2)");
-    expect(html).toContain("7px 14px"); // .btn padding
+    expect(html).toContain('class="btn"');
+    expect(html).not.toContain("style=");
     expect(html).toContain("Go");
   });
 
-  it("primary/danger variants use soft-filled accent faces", () => {
-    // primary is the one solid fill in the system: --accent-strong clears AA
-    // under white text, which the softer --accent does not.
-    const primary = markup(<Button variant="primary">Save</Button>);
-    expect(primary).toContain("var(--accent-strong)");
-    expect(primary).toContain("#ffffff");
-    expect(markup(<Button variant="danger">Delete</Button>)).toContain("var(--red)");
+  it("primary/danger variants map to .btn.primary/.btn.danger; accent aliases primary", () => {
+    expect(markup(<Button variant="primary">Save</Button>)).toContain('class="btn primary"');
+    expect(markup(<Button variant="accent">Go</Button>)).toContain('class="btn primary"');
+    expect(markup(<Button variant="danger">Delete</Button>)).toContain('class="btn danger"');
+    expect(markup(<Button className="x">A</Button>)).toContain('class="btn x"');
   });
 
   it("disabled renders natively disabled", () => {

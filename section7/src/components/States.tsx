@@ -8,7 +8,7 @@
 // node-environment vitest suite can render these directly.
 
 import * as React from "react";
-import { Button } from "./ui";
+import { Button } from "./ui/Button";
 import { cssVar, fontSize, radius, space } from "./tokens";
 
 const wrap: React.CSSProperties = {

@@ -1,7 +1,6 @@
-// ui/Button — DS lane (M14-W4). The `.btn` family from globals.css as a typed
-// component: variant (secondary | primary | danger) × size (sm = the 6px/14px
-// default, md = the 10px form-input-height match). Variants keep the exact
-// legacy faces — panel-2 fill + colored border/text, no invented gradients.
+// ui/Button — DS lane (M14-W4), E1. The `.btn` family from globals.css as a
+// typed component: variant (secondary | primary | danger) × size (sm = the
+// .btn box, md = the form-input-height match). One face for every button.
 //
 // A11y: renders a native <button type="button"> unless `type` is given (callers
 // pass "submit" inside forms), forwards disabled natively. Focus rings come
@@ -11,7 +10,8 @@
 // text announced.
 
 import * as React from "react";
-import { cssVar, fontSize, radius, space } from "../tokens";
+import { space } from "../tokens";
+import { cx } from "./lib";
 
 export type ButtonVariant = "secondary" | "primary" | "danger" | "accent";
 export type ButtonSize = "sm" | "md";
@@ -36,32 +36,21 @@ export interface ButtonProps {
   testId?: string;
 }
 
-const SIZE_STYLE: Record<ButtonSize, React.CSSProperties> = {
-  sm: { padding: `7px ${space.controlPadX}px` }, // 7px 14px — .btn box
-  md: { padding: `${space.lg}px ${space.controlPadX}px` }, // matches the input height rhythm
+// E1: Button renders the global .btn classes, so <Button> and the many
+// className="btn" call sites share ONE face, including the hover and press
+// states the old inline-styled version lacked. "accent" is kept as an alias of
+// "primary" for existing callers.
+const VARIANT_CLASS: Record<ButtonVariant, string> = {
+  secondary: "",
+  primary: "primary",
+  danger: "danger",
+  accent: "primary",
 };
 
-const VARIANT_STYLE: Record<ButtonVariant, React.CSSProperties> = {
-  secondary: {},
-  // Solid accent: the one focal action on a surface. --accent-strong clears AA
-  // against white (4.86:1), which the softer accent does not.
-  primary: {
-    background: "linear-gradient(180deg, #4f6ff2, var(--accent-strong))",
-    borderColor: "rgba(var(--accent-rgb), 0.55)",
-    color: "#ffffff",
-    boxShadow: "0 6px 18px rgba(69, 102, 232, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22)",
-  },
-  danger: {
-    background: "rgba(var(--danger-rgb), 0.12)",
-    borderColor: "rgba(var(--danger-rgb), 0.4)",
-    color: cssVar("red"),
-  },
-  accent: { background: cssVar("accentStrong"), borderColor: cssVar("accentStrong"), color: "#ffffff" },
-};
-
-const DISABLED_STYLE: React.CSSProperties = {
-  opacity: 0.55,
-  cursor: "not-allowed",
+/** md keeps the form-input height rhythm (the only size the .btn class lacks). */
+const SIZE_STYLE: Record<ButtonSize, React.CSSProperties | undefined> = {
+  sm: undefined,
+  md: { padding: `${space.lg}px ${space.controlPadX}px` },
 };
 
 export function Button({
@@ -86,21 +75,11 @@ export function Button({
       aria-busy={loading || undefined}
       onClick={onClick}
       onMouseEnter={onMouseEnter}
-      className={className}
+      className={cx("btn", VARIANT_CLASS[variant], className)}
       {...rest}
       data-testid={testId}
       style={{
-        background: cssVar("panel2"),
-        border: `1px solid ${cssVar("border")}`,
-        color: cssVar("text"),
-        borderRadius: radius.md,
-        cursor: "pointer",
-        font: "inherit",
-        fontWeight: 500,
-        transition: "background 0.15s ease, border-color 0.15s ease",
         ...SIZE_STYLE[size],
-        ...VARIANT_STYLE[variant],
-        ...(disabled || loading ? DISABLED_STYLE : undefined),
         ...style,
       }}
     >

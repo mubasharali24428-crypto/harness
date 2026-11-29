@@ -462,6 +462,12 @@ textarea::placeholder {
   border-color: var(--border);
 }
 
+/* E1: one disabled face for every .btn (the <Button> primitive used to inline it). */
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 .btn:active:not(:disabled) {
   transform: translateY(1px) scale(0.99);
 }
