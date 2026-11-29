@@ -3,6 +3,8 @@
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import AppShell from "@/components/AppShell";
 import { BreadcrumbTrail } from "@/components/Breadcrumbs";
+import { LoadingState } from "@/components/States";
+import { useHydrated } from "@/hooks/useHydrated";
 import { getToken, loadSession } from "@/lib/auth";
 import {
   WebhookDeliveryDto,
@@ -18,8 +20,11 @@ import {
 } from "./integrationsApi";
 
 export default function IntegrationsSettingsPage() {
-  const session = loadSession();
-  const token = getToken();
+  // Storage is read only after hydration so the first client render matches
+  // the prerendered HTML (React #418).
+  const hydrated = useHydrated();
+  const session = hydrated ? loadSession() : null;
+  const token = hydrated ? getToken() : null;
   const teamId = session?.principal.teamId ?? "";
   const isAdmin = session?.principal.role === "admin";
   const [webhooks, setWebhooks] = useState<WebhookDto[]>([]);
@@ -127,7 +132,8 @@ export default function IntegrationsSettingsPage() {
     <AppShell active="/settings">
       <BreadcrumbTrail items={[{ label: "Settings", href: "/settings" }, { label: "Integrations" }]} />
       <h1>Integrations</h1>
-      {!session && <p role="alert">Sign in to manage integrations.</p>}
+      {!hydrated && <LoadingState label="Loading your session" rows={2} />}
+      {hydrated && !session && <p role="alert">Sign in to manage integrations.</p>}
       {session && !isAdmin && (
         <p role="status">Only a team admin can view or change integration endpoints.</p>
       )}

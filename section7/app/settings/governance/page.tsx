@@ -3,6 +3,8 @@
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import AppShell from "@/components/AppShell";
 import { BreadcrumbTrail } from "@/components/Breadcrumbs";
+import { LoadingState } from "@/components/States";
+import { useHydrated } from "@/hooks/useHydrated";
 import { getToken, loadSession } from "@/lib/auth";
 import {
   OrganizationDto,
@@ -42,8 +44,11 @@ const DEFAULT_POLICY: Record<string, unknown> = {
 const PERMISSIONS = ["read", "comment", "steer", "approve", "administer", "export", "billing"];
 
 export default function GovernanceSettingsPage() {
-  const session = loadSession();
-  const token = getToken();
+  // Storage is read only after hydration so the first client render matches
+  // the prerendered HTML (React #418).
+  const hydrated = useHydrated();
+  const session = hydrated ? loadSession() : null;
+  const token = hydrated ? getToken() : null;
   const [organizations, setOrganizations] = useState<OrganizationDto[]>([]);
   const [orgId, setOrgId] = useState("");
   const selectedOrg = useMemo(() => organizations.find((org) => org.id === orgId) ?? null, [orgId, organizations]);
@@ -312,7 +317,8 @@ export default function GovernanceSettingsPage() {
     <AppShell active="/settings">
       <BreadcrumbTrail items={[{ label: "Settings", href: "/settings" }, { label: "Organization governance" }]} />
       <h1>Organization governance</h1>
-      {!session && <p role="alert">Sign in to view organization governance.</p>}
+      {!hydrated && <LoadingState label="Loading your session" rows={2} />}
+      {hydrated && !session && <p role="alert">Sign in to view organization governance.</p>}
       {error && <p role="alert">{error}</p>}
       {notice && <p role="status">{notice}</p>}
       {organizations.length === 0 && session && <p>No organizations are linked to this account.</p>}

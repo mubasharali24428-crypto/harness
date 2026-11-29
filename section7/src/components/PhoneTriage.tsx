@@ -13,6 +13,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 // Classic JSX transform (vitest/esbuild) needs React in scope for .tsx.
 import * as React from "react";
+import { useHydrated } from "@/hooks/useHydrated";
 import { getToken } from "@/lib/auth";
 import { formatRelativeTime, formatTimestamp } from "@/lib/format";
 import { triageRuns } from "@/lib/triage";
@@ -156,7 +157,11 @@ export function PhoneTriage({
    *  Omit in production: the component then loads listRuns itself. */
   items?: PhonePendingApproval[] | null;
 }) {
-  const resolvedToken = tokenProp !== undefined ? tokenProp : getToken();
+  // The stored token is read only after hydration so the first client render
+  // matches the prerendered HTML (React #418 on /triage).
+  const hydrated = useHydrated();
+  const readsStorage = tokenProp === undefined;
+  const resolvedToken = readsStorage ? (hydrated ? getToken() : null) : tokenProp;
   const [runs, setRuns] = useState<RunDto[] | null>(itemsProp ? [] : null);
   const [error, setError] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -210,6 +215,24 @@ export function PhoneTriage({
       setBusyId(null);
     }
   };
+
+  if (readsStorage && !hydrated) {
+    return (
+      <section
+        aria-labelledby="phone-triage-h"
+        data-testid="phone-triage"
+        style={{ width: "100%", maxWidth: 480, margin: "0 auto" }}
+      >
+        <h2
+          id="phone-triage-h"
+          style={{ margin: `0 0 ${space.lg}px`, fontSize: fontSize.md, color: cssVar("text") }}
+        >
+          {strings.title}
+        </h2>
+        <LoadingState label={strings.loading} rows={2} />
+      </section>
+    );
+  }
 
   if (!resolvedToken) {
     return (
