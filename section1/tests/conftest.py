@@ -8,6 +8,15 @@ from harness_identity.app import make_app
 from harness_identity.config import Settings
 from harness_identity.models import Base
 
+# Python 3.12 deprecated sqlite3's implicit datetime adapter. Register the same conversion explicitly
+# (isoformat with a space separator, exactly what the default did) so the SQLite fixtures store identical
+# text and the DeprecationWarning disappears. Test-only; production uses PostgreSQL.
+import sqlite3  # noqa: E402
+from datetime import date, datetime  # noqa: E402
+
+sqlite3.register_adapter(datetime, lambda v: v.isoformat(" "))
+sqlite3.register_adapter(date, lambda v: v.isoformat())
+
 
 @pytest.fixture(scope="session")
 def event_loop():

@@ -38,6 +38,11 @@ harness_sandbox = ["egress_allowlist.json"]
 asyncio_mode = "auto"
 testpaths = ["tests"]
 pythonpath = ["src", "tests", "../contracts/src"]
+# One third-party notice (fastapi.testclient -> starlette) about httpx; nothing in this repo triggers it.
+# No category on purpose: StarletteDeprecationWarning subclasses UserWarning, not DeprecationWarning.
+filterwarnings = [
+    "ignore:Using `httpx` with `starlette.testclient` is deprecated",
+]
 
 [tool.ruff]
 line-length = 100

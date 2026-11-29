@@ -35,6 +35,11 @@ testpaths = ["tests"]
 # against harness_review.heuristic (the shared pure model), so its suite must
 # resolve that package. Same cross-section pattern S8 already uses for S1.
 pythonpath = [".", "src", "../contracts/src", "../section8/src"]
+# One third-party notice (fastapi.testclient -> starlette) about httpx; nothing in this repo triggers it.
+# No category on purpose: StarletteDeprecationWarning subclasses UserWarning, not DeprecationWarning.
+filterwarnings = [
+    "ignore:Using `httpx` with `starlette.testclient` is deprecated",
+]
 
 [tool.ruff]
 line-length = 100
