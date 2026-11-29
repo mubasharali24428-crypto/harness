@@ -22,6 +22,16 @@ os.environ.setdefault("HARNESS_VERIFICATION_FIRST", "false")
 
 import pytest  # noqa: E402
 
+# Python 3.12 deprecated sqlite3's implicit datetime adapter. Register the same conversion
+# explicitly (isoformat with a space separator, exactly what the default did) so the SQLite
+# fixtures store identical text and the DeprecationWarning disappears. Test-only; the
+# production database is PostgreSQL and never uses this adapter.
+import sqlite3  # noqa: E402
+from datetime import date, datetime  # noqa: E402
+
+sqlite3.register_adapter(datetime, lambda v: v.isoformat(" "))
+sqlite3.register_adapter(date, lambda v: v.isoformat())
+
 
 @pytest.fixture(autouse=True)
 def _fresh_denial_budget():
