@@ -63,6 +63,8 @@
 - [ ] the alert timeline (Prometheus/Alertmanager screenshots or JSON dumps)
 - [ ] git revision of every service (deploy manifest)
 
+What to keep and what to delete at closure, and how to avoid copying private content: `support.md` section 2.
+
 ## 6. Drills (required, quarterly minimum — see tabletop reports)
 
 1. **Leaked provider key** (canary appears outside the vault).

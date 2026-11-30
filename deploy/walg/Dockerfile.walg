@@ -68,6 +68,9 @@ LABEL org.opencontainers.image.title="harness-postgres-walg" \
 
 COPY --from=fetch /usr/local/bin/wal-g /usr/local/bin/wal-g
 RUN /usr/local/bin/wal-g --version
+# Part 31/58 (2026-11-29): backup.sh sets S3 legal holds with curl --aws-sigv4 (WALG_OBJECT_LOCK=1).
+RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates \
+    && rm -rf /var/lib/apt/lists/* && curl --version | head -1
 
 # Nothing else changes: same postgres major/layout so the pgdata volume stays
 # byte-compatible. NOTE for operators coming from the old alpine-flavored db

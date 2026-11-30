@@ -3774,6 +3774,36 @@
        "title": "Limit",
        "type": "integer"
       }
+     },
+     {
+      "in": "query",
+      "name": "action",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Action",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "actor",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Actor",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "targetId",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Targetid",
+       "type": "string"
+      }
      }
     ],
     "responses": {
@@ -5576,6 +5606,48 @@
     "summary": "Org History"
    }
   },
+  "/api/v1/orgs/{org_id}/integrations": {
+   "get": {
+    "description": "Part 51.001 (2026-11-29): every team's integrations in one read-only view for org owners\nand admins. Hosts, labels and states only: no secret, hint, token, full URL or attestation.",
+    "operationId": "org_integrations_api_v1_orgs__org_id__integrations_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "org_id",
+      "required": true,
+      "schema": {
+       "title": "Org Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Org Integrations Api V1 Orgs  Org Id  Integrations Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Org Integrations"
+   }
+  },
   "/api/v1/orgs/{org_id}/invites": {
    "get": {
     "operationId": "list_invites_api_v1_orgs__org_id__invites_get",
@@ -6081,6 +6153,48 @@
      }
     },
     "summary": "Remove From Team"
+   }
+  },
+  "/api/v1/orgs/{org_id}/usage": {
+   "get": {
+    "description": "Part 57.002/.007: this month's spend across one organization, by team, workspace, run and\nagent role, from the same ledger attribution the budget gate uses. Org owners and billing\nadmins only; anyone else, member or not, gets the same 404 (no oracle).",
+    "operationId": "org_usage_api_v1_orgs__org_id__usage_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "org_id",
+      "required": true,
+      "schema": {
+       "title": "Org Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Org Usage Api V1 Orgs  Org Id  Usage Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Org Usage"
    }
   },
   "/api/v1/policy/orgs/{org_id}/assignments": {

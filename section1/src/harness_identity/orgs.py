@@ -1254,6 +1254,50 @@ async def list_service_identities(
     }
 
 
+def _host(url: str | None) -> str | None:
+    from urllib.parse import urlsplit
+
+    return urlsplit(url or "").hostname  # host only: a path or query can carry a token
+
+
+@router.get("/{org_id}/integrations")
+async def org_integrations(
+    org_id: str, request: Request, principal: Annotated[Principal, Depends(get_principal)]
+) -> dict:
+    """Part 51.001 (2026-11-29): every team's integrations in one read-only view for org owners
+    and admins. Hosts, labels and states only: no secret, hint, token, full URL or attestation."""
+    async with request.app.state.session_factory() as db:
+        await _authz(db, request, principal, org_id, MANAGER_ROLES)
+        teams = (
+            await db.execute(
+                text("SELECT id, name FROM teams WHERE org_id = :o ORDER BY name, id"), {"o": org_id}
+            )
+        ).all()
+        out = {t[0]: {"teamId": t[0], "name": t[1], "webhooks": [], "siemSinks": [], "runners": [],
+                      "githubWriteProjects": []} for t in teams}
+        scope = "team_id IN (SELECT id FROM teams WHERE org_id = :o)"
+        for r in await db.execute(text(
+            f"SELECT team_id, id, endpoint_url, event_types, active FROM integration_webhooks WHERE {scope}"
+            " ORDER BY created_at, id"), {"o": org_id}):
+            out[r[0]]["webhooks"].append(
+                {"id": r[1], "host": _host(r[2]), "eventTypes": _domains(r[3]), "active": bool(r[4])})
+        for r in await db.execute(text(
+            f"SELECT team_id, id, label, collector_url, state, active, last_error FROM siem_sinks WHERE {scope}"
+            " ORDER BY created_at, id"), {"o": org_id}):
+            out[r[0]]["siemSinks"].append({"id": r[1], "label": r[2], "host": _host(r[3]), "state": r[4],
+                                           "active": bool(r[5]), "lastError": r[6]})
+        for r in await db.execute(text(
+            f"SELECT team_id, id, name, status, confinement, last_seen_at FROM team_runners WHERE {scope}"
+            " ORDER BY created_at, id"), {"o": org_id}):
+            out[r[0]]["runners"].append({"id": r[1], "name": r[2], "status": r[3], "confinement": r[4],
+                                         "lastSeenAt": _iso(r[5])})
+        for r in await db.execute(text(
+            f"SELECT team_id, id, name FROM projects WHERE {scope} AND github_writes_enabled"
+            " ORDER BY name, id"), {"o": org_id}):
+            out[r[0]]["githubWriteProjects"].append({"id": r[1], "name": r[2]})
+    return {"orgId": org_id, "teams": list(out.values())}
+
+
 @router.delete("/{org_id}/service-identities/{sid}", status_code=204)
 async def revoke_service_identity(
     org_id: str,

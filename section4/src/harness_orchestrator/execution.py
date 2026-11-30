@@ -49,7 +49,7 @@ from harness_orchestrator.context_window import configured_context_window
 from harness_orchestrator.run_checkpoints import CheckpointError
 from harness_orchestrator.session_gate import session_block
 from harness_orchestrator.state_machine import AgentState, InvalidStateTransitionError
-from harness_orchestrator.workspace_gate import workspace_block
+from harness_orchestrator.workspace_gate import block_code, workspace_block
 
 logger = logging.getLogger(__name__)
 
@@ -1733,7 +1733,7 @@ async def assess_resume(
     ).first()
     ws = await workspace_block(factory, proj.project_id if proj else None)
     if ws:
-        add("WORKSPACE_NOT_ACTIVE", workspaceId=ws[0], state=ws[1])
+        add(block_code(ws[1]), workspaceId=ws[0], state=ws[1])
     head = (
         await db.execute(
             text(

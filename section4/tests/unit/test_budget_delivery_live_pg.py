@@ -172,3 +172,35 @@ async def test_the_daily_cap_alert_repeats_each_day_but_the_monthly_ones_do_not(
             await budget.deliver_budget_warning(pg, "t-solo", code)
     assert Counter(r.summary_code for r in await rows(pg)) == {
         "plan_limit_reached": 2, "budget_exhausted": 1}
+
+
+async def test_an_inflight_hold_counts_on_postgres_and_settles_to_the_booking(pg):
+    """Part 57 (2026-11-29): the hold's raw SQL on the real schema. In flight the gate sees the hold;
+    after record_run_cost the hold is gone and the gate's spend is exactly the booked row."""
+    from types import SimpleNamespace
+
+    from harness_orchestrator.run_metering import hold_inflight_spend, record_run_cost
+
+    async with pg() as db:
+        await db.execute(text("INSERT INTO projects (id, team_id, name) VALUES ('p-h', 't-solo', 'p')"))
+        await db.execute(text("INSERT INTO agent_runs (id, project_id, state) VALUES ('r-h', 'p-h', 'running')"))
+        await db.commit()
+
+    async def team_for_run(_run_data):
+        return "t-solo"
+
+    svc = SimpleNamespace(session_factory=pg, engine=None, _team_for_run=team_for_run)
+    run_data = {"runId": "r-h", "goal": "g", "engine_result": {
+        "engine": "deepseek-harness-sdk:deepseek/deepseek-chat", "status": "completed",
+        "usage": {"inputTokens": 10_000, "outputTokens": 500}}}
+    await hold_inflight_spend(svc, run_data, SimpleNamespace(estimatedCostUsd=0.05))
+    await hold_inflight_spend(svc, run_data, SimpleNamespace(estimatedCostUsd=0.05))  # replaced, not stacked
+    second = await budget.check_budget(pg, "t-solo", budget_usd=0.10, estimated_call_cost_usd=0.05)
+    assert second.spentUsd == pytest.approx(0.05) and second.allowed is False
+
+    await record_run_cost(svc, run_data, None)
+    async with pg() as db:
+        got = (await db.execute(text("SELECT agent_role, cost_usd FROM cost_ledger WHERE run_id = 'r-h'"))).all()
+    assert [r.agent_role for r in got] == ["primary"]
+    after = await budget.check_budget(pg, "t-solo", budget_usd=1.0, estimated_call_cost_usd=0.0)
+    assert after.spentUsd == pytest.approx(float(got[0].cost_usd)) == pytest.approx(0.003088)

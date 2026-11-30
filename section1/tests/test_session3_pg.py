@@ -148,3 +148,52 @@ async def test_orgs_policy_workspaces_on_real_postgres(env):
     assert {"org.created", "org.team_linked", "policy.saved", "stepup.verified",
             "policy.denied", "workspace.created", "workspace.paused", "workspace.archived",
             "workspace.restored"} <= actions
+
+
+async def test_org_usage_on_real_postgres(env):
+    """Part 57.002/.007 (2026-11-29): the org usage SQL on the real schema (NUMERIC sums, month window)."""
+    from sqlalchemy import text as sql
+
+    c = env
+    ha, alice = await login(c, "alice@example.com")
+    hb, _ = await login(c, "bob@example.com")
+    org = (await c.post("/api/v1/orgs", json={"name": "Acme", "slug": "acme"}, headers=ha)).json()["id"]
+    assert (await c.post(f"/api/v1/orgs/{org}/teams", json={"teamId": alice["teamId"]}, headers=ha)).status_code == 201
+    async with c.engine.begin() as conn:
+        await conn.execute(sql("INSERT INTO projects (id, team_id, name) VALUES ('p-u', :t, 'p')"), {"t": alice["teamId"]})
+        await conn.execute(sql("INSERT INTO agent_runs (id, project_id, state) VALUES ('r-u', 'p-u', 'done')"))
+        for role, usd in (("primary", "0.003088"), ("reviewer", "0.000912")):
+            await conn.execute(sql(
+                "INSERT INTO cost_ledger (run_id, agent_role, model, input_tokens, output_tokens, cost_usd, latency_ms)"
+                " VALUES ('r-u', :r, 'm', 1, 1, CAST(:c AS NUMERIC), 0)"), {"r": role, "c": usd})
+    r = await c.get(f"/api/v1/orgs/{org}/usage", headers=ha)
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert body["totalUsd"] == 0.004 and body["runCount"] == 1
+    assert {x["agentRole"]: x["usd"] for x in body["byAgentRole"]} == {"primary": 0.003088, "reviewer": 0.000912}
+    assert (await c.get(f"/api/v1/orgs/{org}/usage", headers=hb)).status_code == 404
+
+
+async def test_org_integrations_on_real_postgres(env):
+    """Part 51.001 (2026-11-29): the console SQL on the real schema (JSONB event types, boolean opt-in)."""
+    from sqlalchemy import text as sql
+
+    c = env
+    ha, alice = await login(c, "alice@example.com")
+    hb, _ = await login(c, "bob@example.com")
+    org = (await c.post("/api/v1/orgs", json={"name": "Acme", "slug": "acme"}, headers=ha)).json()["id"]
+    assert (await c.post(f"/api/v1/orgs/{org}/teams", json={"teamId": alice["teamId"]}, headers=ha)).status_code == 201
+    async with c.engine.begin() as conn:
+        await conn.execute(sql(
+            "INSERT INTO integration_webhooks (id, team_id, endpoint_url, event_types, secret_encrypted, secret_hint,"
+            " created_by) VALUES ('wh', :t, 'https://h.example.com/x?k=tok', CAST('[\"run.completed\"]' AS JSONB),"
+            " 'enc', 'hint', :u)"), {"t": alice["teamId"], "u": alice["userId"]})
+        await conn.execute(sql("INSERT INTO projects (id, team_id, name, github_writes_enabled) VALUES ('p-g', :t, 'p', TRUE)"),
+                           {"t": alice["teamId"]})
+    r = await c.get(f"/api/v1/orgs/{org}/integrations", headers=ha)
+    assert r.status_code == 200, r.text
+    team = r.json()["teams"][0]
+    assert team["webhooks"] == [{"id": "wh", "host": "h.example.com", "eventTypes": ["run.completed"], "active": True}]
+    assert team["githubWriteProjects"] == [{"id": "p-g", "name": "p"}]
+    assert "tok" not in r.text and "hint" not in r.text
+    assert (await c.get(f"/api/v1/orgs/{org}/integrations", headers=hb)).status_code == 404

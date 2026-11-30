@@ -25,8 +25,17 @@ store outage fails open, exactly like the per-IP limiter. Tune them with
 `HARNESS_TEAM_RUN_START_LIMIT` / `HARNESS_TEAM_MODEL_CALL_LIMIT`. Concurrent queue claims apply the configured limit under the queue's serialized claim
 transaction. Daily run reservations are idempotent by run id and use a team-scoped transaction lock
 to serialize cap decisions. Per-run tool-call limits count durable tool-call records and gate start,
-claim, and running sweeps. The monthly spend check still uses recorded usage plus an estimate; it
-does not reserve exact in-flight model spend. Billing settings are separate from run permissions.
+claim, and running sweeps. In-flight engine spend is held in the ledger (2026-11-29): when an engine
+attempt starts, the plan's estimated cost is written to `cost_ledger` as one `inflight_hold` row (zero
+tokens), so every reader of month-to-date spend (the Section 4 gate, the Section 3 budget guard, the
+spend views and dashboards) counts the running attempt. When the attempt ends, on any path, the actual
+usage is booked first and the hold is then deleted, so the run is never counted as zero in between.
+Limits: the hold is the plan estimate, not live usage (the runtime emits no usage mid-run), so a run
+that spends more than its estimate is still only known at settle. The gate check and the hold write are
+two steps, so two starts in the same instant can both pass. A hold whose worker died stays until that
+run is resumed and settles, and an orphan that is never resumed keeps it. That over-counts spend and never
+under-counts. The spend views show an
+`inflight_hold` row while a run is in flight. Billing settings are separate from run permissions.
 
 Stripe inbound events validate the raw-body signature timestamp and use the event id as a
 transactional idempotency claim when synchronizing tier state. Live subscription lifecycle,
@@ -55,4 +64,14 @@ notification ("Your team reached its daily run limit"), once per person per team
 store was down) is an outage and tells nobody. Concurrent workspace creates are serialized per team, so the
 workspace quota (`HARNESS_MAX_WORKSPACES_PER_TEAM`) can no longer be overshot (see `docs/workspaces.md`).
 
-See `docs/briefs/evidence/s7/part57.md` for the directive map and exact local verification.
+## Organization usage and estimates (2026-11-29)
+
+`GET /api/v1/orgs/{org_id}/usage` returns the organization's month-to-date spend (the gate's ledger join and
+database-clock month), split by team, workspace, agent role and the 50 most expensive runs. Only org owners and
+billing admins get it; anyone else, member or not, gets the same 404. The billing page shows it as "Organization
+spend" for each organization the user manages. Running work is included at its in-flight hold. Billing follows the
+org billing role in an org team: a team admin who is a plain org member cannot change limits, and a billing admin
+gains no run permission. The plan gate shows the plan's estimated cost above Approve.
+Limits: no per-workspace caps (caps are per team); the view covers the current month only.
+
+See `docs/briefs/evidence/s7/part57.md` and `evidence/s13-2026-11-29/part57.md` for the directive maps and verification.

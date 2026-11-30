@@ -121,3 +121,20 @@ export function meterPct(quota: BillingQuotaDto): number {
 export function formatUsd(value: number): string {
   return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(value);
 }
+
+/** Part 57.002/.007: GET /api/v1/orgs/{orgId}/usage — this month's org spend by team, workspace,
+ *  agent role and top runs. Org owners and billing admins only (anyone else: 404). */
+export interface OrgUsageDto {
+  orgId: string;
+  window: string;
+  totalUsd: number;
+  byTeam: { teamId: string; name: string; usd: number }[];
+  byWorkspace: { workspaceId: string | null; usd: number }[];
+  byAgentRole: { agentRole: string; usd: number }[];
+  topRuns: { runId: string; teamId: string; usd: number }[];
+  runCount: number;
+}
+
+export function getOrgUsage(orgId: string, token: string): Promise<OrgUsageDto> {
+  return request(`/api/v1/orgs/${encodeURIComponent(orgId)}/usage`, token);
+}

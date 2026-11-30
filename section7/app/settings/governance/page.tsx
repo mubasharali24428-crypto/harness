@@ -30,6 +30,7 @@ import {
   updateOrganizationMember,
   verifyStepupCode,
 } from "./governanceApi";
+import { AuditView, OrgIntegrationsPanel } from "./adminPanels";
 
 const DEFAULT_POLICY: Record<string, unknown> = {
   rules: [],
@@ -458,6 +459,9 @@ export default function GovernanceSettingsPage() {
               </li>
             ))}</ul>
           </section>
+
+          <OrgIntegrationsPanel orgId={orgId} token={token ?? ""} />
+          <AuditView token={token ?? ""} />
 
           <section className="card" style={{ maxWidth: 900, marginBottom: 16 }}>
             <h2>Administrative history</h2>

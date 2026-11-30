@@ -27,6 +27,7 @@ Two interval jobs finish the lifecycle (any replica may run them; both are idemp
 import asyncio
 import json
 import logging
+import os
 from datetime import datetime
 from typing import Any
 
@@ -36,6 +37,10 @@ from harness_contracts.timeutil import db_now
 logger = logging.getLogger(__name__)
 
 CODE = "WORKSPACE_NOT_ACTIVE"
+# Part 51 (2026-11-29): with HARNESS_DEPLOYMENT_REGION set, a workspace whose declared
+# dataResidency names another region accepts no new runs here. Unset = no region declared.
+RESIDENCY_CODE = "WORKSPACE_RESIDENCY_MISMATCH"
+RESIDENCY_STATE = "residency_mismatch"
 AUDIT_ACTION = "workspace.run_refused"
 STOP_AUDIT_ACTION = "workspace.run_stopped"
 PURGE_AUDIT_ACTION = "workspace.purged"
@@ -53,19 +58,28 @@ class WorkspaceNotActiveError(HTTPException):
     def __init__(self, workspace_id: str, state: str) -> None:
         self.workspace_id = workspace_id
         self.state = state
+        message = (
+            "workspace data residency is not this deployment's region; it cannot accept new runs"
+            if state == RESIDENCY_STATE
+            else f"workspace is {state}; it cannot accept new runs"
+        )
         super().__init__(
             status_code=409,
-            detail={
-                "error": {
-                    "code": CODE,
-                    "message": f"workspace is {state}; it cannot accept new runs",
-                }
-            },
+            detail={"error": {"code": block_code(state), "message": message}},
         )
 
 
+def block_code(state: str) -> str:
+    return RESIDENCY_CODE if state == RESIDENCY_STATE else CODE
+
+
+def deployment_region() -> str | None:
+    return os.environ.get("HARNESS_DEPLOYMENT_REGION", "").strip().lower() or None
+
+
 async def workspace_block(factory: Any, project_id: str | None) -> tuple[str, str] | None:
-    """(workspace_id, state) when the project's workspace is NOT active, else None."""
+    """(workspace_id, state) when the workspace refuses runs (not active, or residency outside
+    the declared deployment region: state ``residency_mismatch``), else None."""
     if factory is None or not project_id:
         return None
     from sqlalchemy import text
@@ -76,9 +90,24 @@ async def workspace_block(factory: Any, project_id: str | None) -> tuple[str, st
     except Exception:  # noqa: BLE001 — schema without workspaces: nothing to enforce
         logger.warning("workspace gate: workspaces schema unavailable; allowing", exc_info=True)
         return None
-    if row is None or row.state == "active":
+    if row is None:
         return None
-    return str(row.wid), str(row.state)
+    if row.state != "active":
+        return str(row.wid), str(row.state)
+    region = deployment_region()
+    if region is None:
+        return None
+    try:
+        async with factory() as db:
+            residency = (await db.execute(
+                text("SELECT data_residency FROM workspaces WHERE id = :w"), {"w": row.wid}
+            )).scalar_one_or_none()
+    except Exception:  # noqa: BLE001 — a region is declared: an unreadable residency refuses
+        logger.warning("workspace gate: residency unreadable; refusing", exc_info=True)
+        residency = None
+    if str(residency or "").lower() != region:
+        return str(row.wid), RESIDENCY_STATE
+    return None
 
 
 async def _audit(factory: Any, action: str, wid: str, detail: dict[str, Any]) -> None:

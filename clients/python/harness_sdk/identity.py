@@ -697,13 +697,13 @@ class IdentityClient:
         _path = f"/api/v1/agents/{agent_id}/retire"
         return self._http.request(self.base_url, "POST", _path, json_body=body)
 
-    def list_audit(self, limit: int | None = None) -> dict[str, typing.Any]:
+    def list_audit(self, limit: int | None = None, action: str | None = None, actor: str | None = None, target_id: str | None = None) -> dict[str, typing.Any]:
         """List Audit
 
         GET /api/v1/audit
         """
         _path = "/api/v1/audit"
-        _params: dict[str, typing.Any] = {"limit": limit}
+        _params: dict[str, typing.Any] = {"limit": limit, "action": action, "actor": actor, "targetId": target_id}
         return self._http.request(self.base_url, "GET", _path, params=_params)
 
     def export_audit(self, stream: str | None = None, after_seq: int | None = None, limit: int | None = None, run_id: str | None = None, format: str | None = None) -> dict[str, typing.Any]:
@@ -1063,6 +1063,14 @@ class IdentityClient:
         _params: dict[str, typing.Any] = {"limit": limit}
         return self._http.request(self.base_url, "GET", _path, params=_params)
 
+    def org_integrations(self, org_id: str) -> dict[str, typing.Any]:
+        """Org Integrations
+
+        GET /api/v1/orgs/{org_id}/integrations
+        """
+        _path = f"/api/v1/orgs/{org_id}/integrations"
+        return self._http.request(self.base_url, "GET", _path)
+
     def list_invites(self, org_id: str) -> dict[str, typing.Any]:
         """List Invites
 
@@ -1150,6 +1158,14 @@ class IdentityClient:
         """
         _path = f"/api/v1/orgs/{org_id}/teams/{team_id}/members/{user_id}"
         return self._http.request(self.base_url, "DELETE", _path)
+
+    def org_usage(self, org_id: str) -> dict[str, typing.Any]:
+        """Org Usage
+
+        GET /api/v1/orgs/{org_id}/usage
+        """
+        _path = f"/api/v1/orgs/{org_id}/usage"
+        return self._http.request(self.base_url, "GET", _path)
 
     def assign_role(self, org_id: str, body: harness_identity__policy__AssignBody) -> dict[str, typing.Any]:
         """Assign Role

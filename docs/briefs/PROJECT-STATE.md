@@ -1,6 +1,6 @@
 # Harness Multiplayer AI: project state and resume guide
 
-Updated 2026-11-06 (reconciled against git, GitHub and `docker ps`; section 2 tracks Roadmap 3.0; the rest is the path-to-9 record from 2026-10-21, so the matrix counts in §3 are stale). Read this first in a new session, then
+Updated 2026-11-06 (reconciled against git, GitHub and `docker ps`; section 2 tracks Roadmap 3.0; the rest is the path-to-9 record from 2026-10-21; §3 counts re-audited 2026-11-29). Read this first in a new session, then
 `docs/briefs/path-to-9-plan.md`, `docs/briefs/capability-matrix.md` and `docs/briefs/path-to-9-checkpoint.md`. The repository is the
 source of truth: re-verify any number before relying on it. Nothing here claims readiness for real users (see "Not cleared").
 Per-session results, the old verification records and the local Session 11 detail (§3g) are in `docs/briefs/evidence/s11/state-history.md`.
@@ -43,8 +43,8 @@ hy4 batches 1 to 4 are committed (`57b466e` to `7cdd365`). Open from them: secur
 
 ## 3. Where the matrix stands
 
-Counts (2026-10-21): verified 50 · implemented 1 · partial 8 · missing 0 · blocked 2.
-Implemented: 26. Partial: 31, 51, 52 (capped), 53 (capped), 55, 56, 57, 58 (capped). Blocked: 03, 61.
+Counts (re-audited row by row 2026-11-29): verified 55 · implemented 0 · partial 4 · missing 0 · blocked 2; 55+0+4+0+2 = 61, 55/61 = 90.2%. Owner ruling 2026-11-29: `verified` needs every directive closed or out of scope (row text alone is not the bar); rows 26, 31, 51, 55, 57 met it that day, each with a full directive map (`evidence/s13-2026-11-29/README.md`). The 90% is the matrix metric, not readiness.
+Partial: 52 (capped), 53 (capped), 56, 58 (capped). Blocked: 03, 61.
 Readiness: **NO-GO** for broad rollout (`docs/briefs/final-deliverables.md`, section 10).
 
 ## 4. Open work, in order
@@ -56,11 +56,11 @@ Readiness: **NO-GO** for broad rollout (`docs/briefs/final-deliverables.md`, sec
    pen test (cap 8). Argument-level `..`/`~`/`$VAR`/`--flag=path`/`-o/path` checks and one
    program per call are in place and pinned by `section5/tests/test_shell_gate_args.py`
    (2026-11-14).
-2. Row 26: `run_smoke.py --real` needs an OpenRouter key (not configured).
-3. Row 55: dashboard not imported into Grafana and looked at (no Grafana image; pulling one not authorised).
+2. Row 26 (verified 2026-11-29): real-engine leg is the 2026-10-25 `--real` run; a fresh real-engine run needs the owner's key.
+3. Row 55 (verified 2026-11-29): Grafana is not deployed by the repo; an operator imports the dashboards.
 4. Row 56: no screen reader; only two pages walked by the browser check; English only (contrast and target size closed 2026-10-21).
-5. Part 57: in-flight engine spend is an estimate. Part 51: residency is deployment-wide.
-6. Parts 31/58: backups expired outside the scripts (bucket lifecycle rules) are not covered by holds.
+5. Parts 51/57 (verified 2026-11-29): one region per deployment; the in-flight hold is an estimate (limits in their evidence files).
+6. Part 31 (verified 2026-11-29): Object Lock legal holds are drilled on MinIO; production needs an Object Lock bucket, `WALG_OBJECT_LOCK=1`, a `holds` schedule and a rebuilt walg image (owner step). Part 58: counsel review.
 7. Multi-replica (closed 2026-10-21 on one host, `evidence/s12/part54.md`): artifacts, exports and diffs share one Docker volume
    across orchestrator replicas, and 1000 sockets over two identity replicas delivered every envelope. Several hosts need NFS or an
    object store; the store volume is not in the backup scripts. Part 28: alerts go to one email address plus one optional webhook

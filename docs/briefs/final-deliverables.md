@@ -4,7 +4,7 @@ Written 2026-10-20 (Session 11, cloud pass). This is an index. The matrix `capab
 is built; this file points at it and at the evidence, and states the readiness decision. Nothing here is a claim beyond the evidence it
 cites. Results are labelled **pass**, **fail** or **not verified**; "not verified" means nothing was run.
 
-Counts (2026-10-21): verified 50 · implemented 1 · partial 8 · missing 0 · blocked 2.
+Counts (2026-11-29): verified 55 · implemented 0 · partial 4 · missing 0 · blocked 2 (was 50 · 1 · 8 · 0 · 2 on 2026-10-21; rows 26, 31, 51, 55, 57 flipped, `evidence/s13-2026-11-29/README.md`). The readiness decision in section 10 is unchanged.
 
 ## 1. Executive summary
 

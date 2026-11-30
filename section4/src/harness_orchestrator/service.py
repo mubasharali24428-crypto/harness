@@ -68,7 +68,11 @@ from harness_orchestrator.redact import scrub_secrets
 from harness_orchestrator.review_summary import exit_code_from_summary, verification_evidence
 from harness_orchestrator.reviewer import ReviewerSubAgent, ReviewFindings
 from harness_orchestrator.rules_loader import build_rules_block, load_project_rules
-from harness_orchestrator.run_metering import record_engine_tool_calls, record_run_cost
+from harness_orchestrator.run_metering import (
+    hold_inflight_spend,
+    record_engine_tool_calls,
+    record_run_cost,
+)
 from harness_orchestrator.run_queue import (
     claim_next_run,
     enqueue_run,
@@ -1651,6 +1655,8 @@ class OrchestratorService(Orchestrator):
             else:
                 extra = ""
             try:
+                # Part 57: every exit below calls record_run_cost, which swaps this hold for the booking.
+                await hold_inflight_spend(self, run_data, plan)
                 await self._ensure_baseline(run_data)
                 budget: int | None = None
                 shell_policy: dict[str, Any] | None = None

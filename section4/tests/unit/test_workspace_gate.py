@@ -293,3 +293,41 @@ async def test_schema_without_workspaces_is_unchanged_behavior(tmp_path):
         svc.shutdown()
     finally:
         await engine.dispose()
+
+
+# ------------------------------------------------ part 51: declared residency (2026-11-29)
+
+
+async def test_residency_outside_the_declared_region_refuses_the_start(env, monkeypatch):
+    svc, f = env
+    async with f() as db:  # the shared scratch schema has no residency column; 0040 does
+        await db.execute(text("ALTER TABLE workspaces ADD COLUMN data_residency VARCHAR(16) NOT NULL DEFAULT 'us'"))
+        await db.commit()
+    monkeypatch.delenv("HARNESS_DEPLOYMENT_REGION", raising=False)
+    assert await workspace_block(f, "p-active") is None  # no region declared: as before
+    monkeypatch.setenv("HARNESS_DEPLOYMENT_REGION", "EU")
+    assert await workspace_block(f, "p-active") == ("ws-active", "residency_mismatch")
+    assert await workspace_block(f, "p-free") is None  # no workspace, no residency claim
+    assert await workspace_block(f, "p-arch") == ("ws-arch", "archived")  # state wins
+    await _approve(svc, "r-res", "p-active")
+    with pytest.raises(WorkspaceNotActiveError) as ei:
+        await svc.start_execution("r-res")
+    assert ei.value.status_code == 409
+    assert ei.value.detail["error"]["code"] == "WORKSPACE_RESIDENCY_MISMATCH"
+    assert await _queued(f) == []
+    ((_, detail),) = await _audit(f)
+    assert detail["state"] == "residency_mismatch" and detail["runId"] == "r-res"
+    async with f() as db:
+        await db.execute(text("UPDATE workspaces SET data_residency='eu' WHERE id='ws-active'"))
+        await db.commit()
+    assert await workspace_block(f, "p-active") is None  # matching region starts
+
+
+async def test_unreadable_residency_refuses_once_a_region_is_declared(tmp_path, monkeypatch):
+    engine, f = await _make(tmp_path)  # no data_residency column
+    try:
+        await _seed(f, {"p": ("ws", "active")})
+        monkeypatch.setenv("HARNESS_DEPLOYMENT_REGION", "eu")
+        assert await workspace_block(f, "p") == ("ws", "residency_mismatch")
+    finally:
+        await engine.dispose()

@@ -14,6 +14,7 @@ import type { RunStatus } from "@contracts/api";
 import type { Principal } from "@contracts/roles";
 import { ApiError, getRunStatus } from "@/lib/api";
 import { ModelPrefsForm } from "@/components/ModelPrefs";
+import { formatCostUsdExact } from "../runs/runsApi";
 import { getProjectId, setRunId } from "@/lib/auth";
 import {
   panelStyle,
@@ -297,7 +298,7 @@ export function PlanGateView({
 }: {
   phase: PlanGatePhase;
   enabled: GateActions;
-  plan: Pick<AgentPlan, "goal"> | null;
+  plan: Pick<AgentPlan, "goal" | "estimatedCostUsd"> | null;
   goalDraft: string;
   onGoalDraftChange: (goal: string) => void;
   /** M06 — the picked screenshot, held until the run id exists. */
@@ -408,6 +409,16 @@ export function PlanGateView({
       ) : (
         // The goal is shown by the shared-run panel (read from the server); never print a false "none recorded" here.
         (plan?.goal ?? "").trim() !== "" ? <p style={{ color: "var(--muted)", fontSize: 13, margin: "8px 0 0" }}>Goal: {plan!.goal}</p> : null
+      )}
+
+      {phase === "awaiting-approval" && (
+        // Part 57.004: the cost estimate is shown where the decision to run is made.
+        <p style={{ fontSize: 13, margin: "8px 0 0" }} data-testid="plan-estimated-cost">
+          Estimated cost:{" "}
+          {typeof plan?.estimatedCostUsd === "number" && Number.isFinite(plan.estimatedCostUsd)
+            ? `${formatCostUsdExact(plan.estimatedCostUsd)}. Approving starts no spend; the run is checked against your team's monthly limit when it starts, and its estimate is held against that limit while it runs.`
+            : "no estimate for this plan. The run is still checked against your team's monthly limit when it starts."}
+        </p>
       )}
 
       {phase === "awaiting-approval" && (

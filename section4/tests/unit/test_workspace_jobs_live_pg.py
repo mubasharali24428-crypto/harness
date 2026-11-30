@@ -210,3 +210,17 @@ async def test_the_purge_scrubs_only_expired_deleted_workspaces_and_is_idempoten
         await conn.close()
     assert [r.target_id for r in await audit(env.factory, "workspace.purged")] == ["ws-del"]
     assert await workspace_block(env.factory, "p-del") == ("ws-del", "deleted")
+
+
+async def test_the_gate_refuses_a_residency_outside_the_declared_region(env, monkeypatch):
+    """Part 51 (2026-11-29): the residency read on the real 0040 schema."""
+    (pid, (wid, _)), = [(p, v) for p, v in WORKSPACES.items() if v[1] == "active"]
+    async with env.factory() as db:
+        await db.execute(text("UPDATE workspaces SET data_residency = 'us' WHERE id = :w"), {"w": wid})
+        await db.commit()
+    monkeypatch.setenv("HARNESS_DEPLOYMENT_REGION", "eu")
+    assert await workspace_block(env.factory, pid) == (wid, "residency_mismatch")
+    async with env.factory() as db:
+        await db.execute(text("UPDATE workspaces SET data_residency = 'eu' WHERE id = :w"), {"w": wid})
+        await db.commit()
+    assert await workspace_block(env.factory, pid) is None

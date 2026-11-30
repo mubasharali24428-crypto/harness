@@ -53,6 +53,27 @@ A guest has a mandatory `expires_at` (default 7 days, max 90, set at invite or r
 ## 010 Prompt revocation
 One transaction deletes the user's `auth_sessions` on the org's teams, their `team_members` seats on those teams, and revokes service identities they created, then writes the audit row. Triggers: member removal or leave, guest expiry, org deletion (`DELETE /orgs/{id}`, owner), team departure (`DELETE /orgs/{id}/teams/{teamId}/members/{userId}`), identity deletion (`DELETE /orgs/me/identity`: all sessions everywhere, deactivates the user). Tests assert the very next request returns 401.
 
+## Organization admin powers and session leadership (part 51.010)
+
+Two separate authorities. An org role never makes someone a run's leader, and leading a run never grants an org power.
+
+| | Organization owner / admin | Session (run) leader |
+|---|---|---|
+| Who | `org_members.role` owner or admin | one joined team engineer or admin holding the run's control lease (`docs/control.md`) |
+| Scope | the org and every team linked to it | one run |
+| Can | memberships and org roles, policy documents (narrow only), emergency execution stop, emergency access grants, retention, read the integrations console (`GET /orgs/{id}/integrations`), org history | approve or reject plans and changes, change scope with a reason, edit intent, accept or reject suggestions, hand off or transfer control |
+| Cannot | join, lead, steer or take over a run in a team where they hold no seat: a session is bound to one team and every run route answers 404 for another team's run. Policy cannot widen a route past its role check, so an org allow never adds run powers | change org roles, policy, retention or integrations; approve their own request unless policy allows; keep control past the lease or a team admin's revoke |
+| Takes control from the other | the execution stop blocks new starts and queue claims for every team; running workers stop when they observe it. It does not move the lease | nothing |
+
+Who may take a run's control away from its leader is decided by the **team** role, not the org role: a team admin may take
+over (`POST /leader`, audited `leader.takeover`) or revoke control with a reason; an engineer cannot. Section 4's run
+control code reads no org role at all (`test_run_control_reads_no_org_role`).
+
+Proof: `test_admin_takes_over_absent_leader`, `test_revoke_is_admin_only_needs_a_reason_and_frees_control`,
+`test_member_role_change_owner_fixed_and_leader_rules`, `test_foreign_engineer_cannot_start_foreign_teams_run`,
+`test_org_deny_blocks_run_control_but_not_reads_or_unlinked_teams`, `test_org_policy_denies_a_route_the_role_check_allows`,
+`test_disabled_org_blocks_and_unlinked_or_enabled_org_passes`, `test_org_integrations_console_lists_every_team_and_leaks_no_secret`.
+
 ## Known gaps (honest)
 - Team seats referenced by an audit row (append-only FK) are not deleted; sessions are still revoked, but such a user could sign in again to that team through the passwordless flow. Closing it needs a soft-remove column on `team_members` (models.py is frozen this session).
 - `require_sso` is satisfiable: `sso._mint_session` calls `mark_session_assurance(sso=True)` (test_orgs.py). `require_mfa` is not: no MFA factor exists yet and nothing marks `mfa=True`.

@@ -242,3 +242,49 @@ export function decideEmergencyGrant(
     body: JSON.stringify({}),
   });
 }
+
+/** Part 51.001 (2026-11-29): every team's integrations in the org, read-only, hosts and states only. */
+export interface OrgIntegrationsDto {
+  orgId: string;
+  teams: Array<{
+    teamId: string;
+    name: string;
+    webhooks: Array<{ id: string; host: string | null; eventTypes: string[]; active: boolean }>;
+    siemSinks: Array<{ id: string; label: string; host: string | null; state: string; active: boolean; lastError: string | null }>;
+    runners: Array<{ id: string; name: string; status: string; confinement: string; lastSeenAt: string | null }>;
+    githubWriteProjects: Array<{ id: string; name: string }>;
+  }>;
+}
+
+export function getOrgIntegrations(orgId: string, token: string): Promise<OrgIntegrationsDto> {
+  return request(`${orgPath(orgId)}/integrations`, token);
+}
+
+/** Part 51.005 (2026-11-29): the team audit trail with filters (team admins only, server-enforced). */
+export interface AuditRowDto {
+  seq: number;
+  actorMemberId: string | null;
+  actorName: string | null;
+  actorRole: string | null;
+  actorKind: string | null;
+  action: string;
+  targetType: string | null;
+  targetId: string | null;
+  ts: string | null;
+}
+
+export interface AuditFilters { action?: string; actor?: string; targetId?: string }
+
+export function listAudit(token: string, filters: AuditFilters = {}): Promise<{ items: AuditRowDto[] }> {
+  const q = new URLSearchParams({ limit: "100" });
+  for (const [k, v] of Object.entries(filters)) if (v) q.set(k, v);
+  return request(`/api/v1/audit?${q}`, token);
+}
+
+/** One export page (the server caps it and audits the export itself); `nextCursor` continues it. */
+export function exportAudit(
+  token: string,
+  afterSeq = 0,
+): Promise<{ items: unknown[]; nextCursor: number; hasMore: boolean }> {
+  return request(`/api/v1/audit/export?stream=audit&limit=1000&afterSeq=${afterSeq}`, token);
+}

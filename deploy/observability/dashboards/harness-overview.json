@@ -22,7 +22,7 @@
       "gridPos": {"h": 8, "w": 12, "x": 6, "y": 0},
       "id": 2,
       "options": {"legend": {"displayMode": "list", "placement": "bottom"}, "tooltip": {"mode": "multi", "sort": "desc"}},
-      "targets": [{"expr": "sum by (instance) (rate(http_requests_total{job=\"harness-backends\",status=~\"5..\"}[5m])) / clamp_min(sum by (instance) (rate(http_requests_total{job=\"harness-backends\"}[5m])), 1e-9)", "legendFormat": "{{instance}}", "refId": "A"}],
+      "targets": [{"expr": "(sum by (instance) (rate(http_requests_total{job=\"harness-backends\",status=~\"5..\"}[5m])) or 0 * sum by (instance) (rate(http_requests_total{job=\"harness-backends\"}[5m]))) / clamp_min(sum by (instance) (rate(http_requests_total{job=\"harness-backends\"}[5m])), 1e-9)", "legendFormat": "{{instance}}", "refId": "A"}],
       "title": "HTTP 5xx ratio",
       "type": "timeseries"
     },
@@ -74,7 +74,7 @@
   "refresh": "30s",
   "schemaVersion": 39,
   "tags": ["harness", "operations"],
-  "templating": {"list": []},
+  "templating": {"list": [{"name": "DS_PROMETHEUS", "label": "Prometheus", "type": "datasource", "query": "prometheus", "current": {}, "hide": 0}]},
   "time": {"from": "now-6h", "to": "now"},
   "title": "Harness Operations Overview",
   "uid": "harness-ops-overview",

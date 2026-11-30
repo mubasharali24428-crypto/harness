@@ -679,3 +679,58 @@ async def test_sso_session_mint_records_sso_assurance(factory):
             )
         ).first()
     assert row is not None and bool(row.sso) is True
+
+
+# ---- Part 51.001 (2026-11-29): organization-wide integrations console
+
+
+async def test_org_integrations_console_lists_every_team_and_leaks_no_secret(c):
+    owner, admin, member = await person(c, "o@x.io"), await person(c, "a@x.io"), await person(c, "m@x.io")
+    outsider = await person(c, "z@y.io")
+    org = await mk_org(c, owner, "acme")
+    await join(c, org, owner, admin, "admin")
+    await join(c, org, owner, member, "member")
+    assert (await c.post(f"/api/v1/orgs/{org}/teams", json={"teamId": owner["team"]}, headers=owner["h"])).status_code == 201
+    assert (await c.post(f"/api/v1/orgs/{org}/teams", json={"teamId": admin["team"]}, headers=admin["h"])).status_code == 201
+    secret = "whsec_" + "s" * 24
+    from harness_identity.models import Project, TeamRunner
+    from harness_identity.siem_sink import SiemSink
+    from harness_identity.webhooks import IntegrationWebhook
+
+    now = datetime.now(UTC)
+    stamp = {"created_at": now, "updated_at": now}
+    async with c.factory() as db:
+        await db.execute(text("ALTER TABLE projects ADD COLUMN github_writes_enabled BOOLEAN NOT NULL DEFAULT 0"))
+        await db.run_sync(lambda s: SiemSink.__table__.create(s.connection(), checkfirst=True))
+        db.add_all([
+            IntegrationWebhook(id="wh1", team_id=owner["team"], endpoint_url=f"https://hooks.example.com/p/{secret}?k={secret}",
+                               event_types=["run.completed"], secret_encrypted=secret, secret_hint="hint",
+                               created_by=owner["id"], **stamp),
+            IntegrationWebhook(id="wh-out", team_id=outsider["team"], endpoint_url="https://out.example.com",
+                               event_types=[], secret_encrypted=secret, secret_hint="hint", created_by=outsider["id"], **stamp),
+            SiemSink(id="sk1", team_id=admin["team"], label="Splunk", collector_url=f"https://siem.example.com/c?token={secret}",
+                     secret_encrypted=secret, secret_hint="hint", state="blocked", last_error="http_500",
+                     next_attempt_at=now, created_by=admin["id"], **stamp),
+            TeamRunner(id="rn1", team_id=owner["team"], name="box", description="d", token_sha256=secret,
+                       token_hint="hint", attestation_key=secret, confinement="docker"),
+            Project(id="p1", team_id=admin["team"], name="repo"),
+            Project(id="p2", team_id=admin["team"], name="ro"),
+        ])
+        await db.flush()
+        await db.execute(text("UPDATE projects SET github_writes_enabled = 1 WHERE id = 'p1'"))
+        await db.commit()
+
+    for who in (owner, admin):
+        r = await c.get(f"/api/v1/orgs/{org}/integrations", headers=who["h"])
+        assert r.status_code == 200, r.text
+        assert secret not in r.text and "hint" not in r.text
+        teams = {t["teamId"]: t for t in r.json()["teams"]}
+        assert set(teams) == {owner["team"], admin["team"]}  # the outsider's webhook never appears
+        assert teams[owner["team"]]["webhooks"] == [
+            {"id": "wh1", "host": "hooks.example.com", "eventTypes": ["run.completed"], "active": True}]
+        assert [x["confinement"] for x in teams[owner["team"]]["runners"]] == ["docker"]
+        assert teams[admin["team"]]["siemSinks"] == [{"id": "sk1", "label": "Splunk", "host": "siem.example.com",
+                                                      "state": "blocked", "active": True, "lastError": "http_500"}]
+        assert teams[admin["team"]]["githubWriteProjects"] == [{"id": "p1", "name": "repo"}]
+    assert (await c.get(f"/api/v1/orgs/{org}/integrations", headers=member["h"])).status_code == 403
+    assert (await c.get(f"/api/v1/orgs/{org}/integrations", headers=outsider["h"])).status_code == 404

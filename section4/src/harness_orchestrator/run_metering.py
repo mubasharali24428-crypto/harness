@@ -140,6 +140,64 @@ def resolve_engine_model(engine: Any, result: dict[str, Any]) -> str:
     return "stub"
 
 
+# Part 57: an engine attempt's spend is booked only when it settles, so while it runs every
+# budget gate (S4 check_budget, S3 budget_guard, the spend views) would see none of it. A hold
+# row in cost_ledger makes it count; record_run_cost removes it and books the real usage.
+INFLIGHT_HOLD_ROLE = "inflight_hold"
+
+
+async def _release_holds(factory: Any, run_id: str | None) -> None:
+    """Delete the run's hold rows; never raises (a leftover hold over-counts, never under)."""
+    if not run_id:
+        return
+    try:
+        from sqlalchemy import text
+
+        async with factory() as db:
+            await db.execute(
+                text("DELETE FROM cost_ledger WHERE run_id = :r AND agent_role = :role"),
+                {"r": run_id, "role": INFLIGHT_HOLD_ROLE},
+            )
+            await db.commit()
+    except Exception:  # noqa: BLE001 — metering must never break the run path
+        logger.warning("in-flight hold release failed for run %s", run_id, exc_info=True)
+
+
+async def hold_inflight_spend(service: Any, run_data: dict[str, Any], plan: Any) -> None:
+    """Book the plan's estimated cost as a hold while the engine attempt runs.
+
+    ponytail: the hold is the plan estimate, not live usage; the SDK emits no usage
+    chunks mid-run (measured 2026-10-29), so exact in-flight spend is not observable.
+    One hold per run: an earlier attempt's hold is replaced, never stacked.
+    """
+    factory = getattr(service, "run_queue_factory", None) or getattr(
+        service, "session_factory", None
+    )
+    run_id = str(run_data.get("runId") or "") or None
+    estimate = float(getattr(plan, "estimatedCostUsd", 0) or 0) if plan is not None else 0.0
+    if factory is None or run_id is None or estimate <= 0:
+        return
+    try:
+        from harness_contracts.cost_ledger import record_usage
+
+        team_id = await service._team_for_run(run_data)
+        if not team_id:
+            return
+        await _release_holds(factory, run_id)
+        await record_usage(
+            factory,
+            team_id=team_id,
+            model=resolve_engine_model(getattr(service, "engine", None), {}),
+            input_tokens=0,
+            output_tokens=0,
+            cost_usd=estimate,
+            run_id=run_id,
+            agent_role=INFLIGHT_HOLD_ROLE,
+        )
+    except Exception:  # noqa: BLE001 — metering must never break the run path
+        logger.warning("in-flight hold failed for run %s", run_id, exc_info=True)
+
+
 async def record_run_cost(
     service: Any, run_data: dict[str, Any], plan: Any, *, allow_estimate: bool = True
 ) -> None:
@@ -231,6 +289,9 @@ async def record_run_cost(
             run_data.get("runId"),
             exc_info=True,
         )
+    finally:
+        # After the booking, so the run's spend is never counted as zero in between.
+        await _release_holds(factory, str(run_data.get("runId") or "") or None)
 
 
 async def record_engine_tool_calls(
@@ -291,6 +352,7 @@ __all__ = [
     "estimate_tokens",
     "fold_usage",
     "record_engine_tool_calls",
+    "hold_inflight_spend",
     "record_run_cost",
     "resolve_engine_model",
 ]

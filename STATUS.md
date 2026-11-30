@@ -81,6 +81,19 @@ it recorded but cannot undo one; a module is only as trustworthy as the resolver
 host hands it; Section 4 still cannot pin a multi-file program until `WorkflowRequest`
 carries a program digest; and the track adds no approval surface of its own.
 
+## 2026-11-29 — matrix 55/61 verified (90.2%); verdict unchanged: NOT READY
+
+The 61-part matrix was re-counted from its rows: verified 55 (54 plus row 37 at cap 8) · implemented 0 ·
+partial 4 · missing 0 · blocked 2; 55+0+4+0+2 = 61, 55/61 = 90.2% (was 50/61 = 82.0%). Owner ruling 2026-11-29: a
+row is `verified` only when every directive is closed or out of scope. Rows 26, 31, 51, 55 and 57 met that bar,
+each with a full directive map, invariant tests and fresh runs: fresh `run_smoke.py --otp` plus the 2026-10-25 `--real`
+pass (26); data map for every table, participant notice and S3 Object Lock legal holds drilled on MinIO (31); org
+integrations console, filtered audit view and the org-admin/session-leader boundary (51); dashboards looked at in
+Grafana with two defects fixed and a support runbook (55); in-flight spend held in the ledger, org usage view and
+plan-gate estimate (57). Still partial: 52, 53, 58 (external caps) and 56; blocked: 03, 61. The 90% is a matrix
+metric, not readiness. Evidence: `docs/briefs/evidence/s13-2026-11-29/`. Not committed or deployed. P-D7 DEFERRED.
+Verdict unchanged: **NOT READY**.
+
 ## 2026-11-25 (later) — Sprint 5 gap-close, cloud lane: D3 done, CI `changes` job fixed, D2 pending
 
 On `w28-s2-sprints1-4` (PR #27, not merged), commits `48c2ccf`..`92d2ca3`: **D3** shipped — `GET /teams/{id}/members` returns `userId`; team settings Remove/role-change use it (cloud tests green; live not run). **CI** now runs on PR #27 (the earlier "blocked by billing" note was wrong): the `changes` job had a shell-quoting bug, fixed in `bce3aa8`; at `356d7fe` every job is green except `readiness drift` (manifest 0076 vs disk 0081, expected until the owner redeploys; commands in `docs/briefs/evidence/sprint5-gap-close/task-45-readiness-drift.md`).

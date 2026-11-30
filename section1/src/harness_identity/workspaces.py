@@ -87,6 +87,12 @@ def validate_residency(v: Any) -> str:
     allowed = allowed_residency()
     if not isinstance(v, str) or v.lower() not in allowed:
         raise _err(422, "VALIDATION_ERROR", f"dataResidency must be one of {allowed}")
+    # Part 51: this deployment holds data in one declared region (unset = none declared).
+    region = os.environ.get("HARNESS_DEPLOYMENT_REGION", "").strip().lower()
+    if region and v.lower() != region:
+        raise _err(422, "WORKSPACE_RESIDENCY_MISMATCH",
+                   f"this deployment keeps data in '{region}'; dataResidency '{v.lower()}' "
+                   "needs a deployment in that region")
     return v.lower()
 
 

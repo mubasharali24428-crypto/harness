@@ -501,5 +501,17 @@ A team admin can place a retention hold on a run (`run_retention_holds`, migrati
 backup, so **no backup is expired while any hold exists**: `deploy/runners/backup.sh` (`WALG_RETENTION_KEEP`) and
 `deploy/backup/backup.sh` (`BACKUP_KEEP`) check the table before they delete and skip expiry when a hold is active.
 They fail closed: if `psql` cannot read the table the prune is skipped, and `backup.sh retention` exits non-zero. A base
-backup itself still succeeds when its prune is skipped. A database without the table (before 0056) has no holds. Backups
-that other tooling expires (bucket lifecycle rules, `rsync --delete` mirrors) are not covered and need the same check.
+backup itself still succeeds when its prune is skipped. A database without the table (before 0056) has no holds.
+
+**Bucket lifecycle rules (2026-11-29).** A lifecycle rule expires objects without asking the scripts. For an S3 target,
+create the bucket with Object Lock enabled (it can only be enabled at creation; it turns on versioning) and set
+`WALG_OBJECT_LOCK=1`. Then `backup.sh holds`, also run after every `base`, lists **every object version** under
+`WALG_S3_PREFIX`. While holds are active or unreadable, it puts an S3 legal hold on each version, including data versions
+an Expiration rule already hid behind a delete marker. Once no hold remains it lifts them. S3 refuses to delete a version
+under legal hold whoever asks, so neither a lifecycle rule nor a manual delete can remove held data. Run `holds` on a
+schedule shorter than the bucket's shortest lifecycle age, and after placing or releasing a hold. Drilled against MinIO on
+2026-11-29 (`docs/briefs/evidence/s13-2026-11-29/part31.md`).
+Limits: objects written between two `holds` passes are unheld until the next pass; a bucket without Object Lock gets a
+loud failure, not protection; a delete marker still hides the current object until the hold is released (the version is
+restorable); the image ships curl for this from 2026-11-29 and must be rebuilt; `rsync --delete` mirrors of file
+targets are still not covered.

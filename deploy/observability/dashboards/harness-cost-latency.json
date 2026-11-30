@@ -357,7 +357,7 @@
     "metering"
   ],
   "templating": {
-    "list": []
+    "list": [{"name": "DS_PROMETHEUS", "label": "Prometheus", "type": "datasource", "query": "prometheus", "current": {}, "hide": 0}]
   },
   "time": {
     "from": "now-24h",

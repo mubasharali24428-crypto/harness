@@ -157,7 +157,8 @@ The pilot alerts (`harness-pilot` group) are proven to fire by `deploy/observabi
 
 ## 6. Evidence before expanding
 
-Directive 010 is a human decision. Inputs: dated `pilot_metrics` reports, the
+Directive 010 is a human decision; before each stage, also run the cost, performance and incident trend review in
+`support.md` section 4, and file feedback "no"s against matrix rows per its section 3. Inputs: dated `pilot_metrics` reports, the
 per-task feedback records, incident log, `docs/briefs/evidence/s2/`
 (`acceptance-core-flow.md`, lane evidence files), alert history from
 `http://localhost:9090/alerts`. Fewer than five valid observations per side is

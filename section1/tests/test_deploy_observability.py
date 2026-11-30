@@ -610,6 +610,23 @@ def test_operations_dashboard_is_importable_and_covers_key_signals():
         assert metric in expressions, f"dashboard does not cover {metric}"
 
 
+def test_every_dashboard_declares_the_variables_its_panels_use():
+    """Row 55 (2026-11-29): imported into Grafana 11.3, every panel failed with
+    "Data source not found" because ``${DS_PROMETHEUS}`` was never declared."""
+    for path in sorted(_DASHBOARD.parent.glob("*.json")):
+        dashboard = json.loads(path.read_text())
+        declared = {v["name"] for v in dashboard["templating"]["list"]}
+        declared |= {i["name"] for i in dashboard.get("__inputs", [])}
+        used = set(re.findall(r"\$\{(\w+)\}", path.read_text()))
+        assert used <= declared, f"{path.name} uses undeclared {sorted(used - declared)}"
+        ds_vars = [v for v in dashboard["templating"]["list"] if v["name"] == "DS_PROMETHEUS"]
+        assert ds_vars and ds_vars[0]["type"] == "datasource" and ds_vars[0]["query"] == "prometheus"
+    # With no 5xx series at all the ratio must read 0, not "No data" (seen live 2026-11-29).
+    overview = json.loads(_DASHBOARD.read_text())
+    (ratio,) = [p for p in overview["panels"] if p["title"] == "HTTP 5xx ratio"]
+    assert " or 0 * sum by (instance)" in ratio["targets"][0]["expr"]
+
+
 def test_env_knobs_pass_through_compose():
     compose = yaml.safe_load(_COMPOSE.read_text())
     env_anchor = compose.get("x-backend-env", {})
@@ -634,6 +651,7 @@ def test_every_backend_service_inherits_the_pricing_and_budget_knobs():
     anchor = compose["x-backend-env"]
     shared = (
         "HARNESS_RATE_CARD_JSON",
+        "HARNESS_DEPLOYMENT_REGION",
         "HARNESS_TEAM_RUN_START_LIMIT",
         "HARNESS_TEAM_MODEL_CALL_LIMIT",
     )

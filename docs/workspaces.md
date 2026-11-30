@@ -59,7 +59,12 @@ Visibility is explicit: `private` (workspace members + team admins), `team` (def
 `org` (whole team, plus read-only `GET` for teams with the same `org_id`; requires the team to be in
 an organization). Data residency is required at create (or from a template) and must be in
 `HARNESS_WORKSPACE_ALLOWED_RESIDENCY` (default `us,eu,uk,ap,ca`), stored lowercase.
-**Not enforced:** residency is a validated, audited label. Nothing moves or pins data to a region.
+**Declared region (2026-11-29):** when the operator sets `HARNESS_DEPLOYMENT_REGION` (for example `eu`), a workspace
+whose residency names another region cannot be created or changed to it (422 `WORKSPACE_RESIDENCY_MISMATCH`), and an
+existing one accepts no new runs, claims or resumes (409 `WORKSPACE_RESIDENCY_MISMATCH`, audited as
+`workspace.run_refused` with state `residency_mismatch`; unreadable residency refuses). Unset, residency stays a
+validated, audited label. Still not done: nothing moves, pins or replicates data by region (one deployment, one
+region); the region is declared, not detected; other writes into a workspace that predates the declaration are not refused.
 
 ## Lifecycle (007, 008)
 | action  | allowed from        | result   | who                    |

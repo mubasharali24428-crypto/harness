@@ -2,8 +2,10 @@
 
 Dashboard JSON: `deploy/observability/dashboards/harness-cost-latency.json`
 (uid `harness-cost-latency`). It is loaded the same way as the operations
-overview — import it in Grafana and bind the `DS_PROMETHEUS` template variable
-at import time.
+overview — import it in Grafana; the declared `DS_PROMETHEUS` data-source
+variable binds to the default Prometheus data source (before 2026-11-29 the
+variable was used but not declared, so a plain import showed "Data source not
+found" on every panel).
 
 **Verification status:** structurally checked in
 `section1/tests/test_deploy_observability.py`

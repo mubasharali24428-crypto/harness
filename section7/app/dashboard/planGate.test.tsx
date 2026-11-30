@@ -47,6 +47,7 @@ function view(opts: {
   error?: string | null;
   optimisticPending?: boolean;
   modelPicker?: React.ReactNode;
+  estimatedCostUsd?: number;
 }) {
   const allOn = { propose: true, approve: true, reject: true, start: true };
   const allOff = { propose: false, approve: false, reject: false, start: false };
@@ -56,7 +57,7 @@ function view(opts: {
       enabled={
         opts.role === "viewer" || opts.role === "guest" || opts.busy ? allOff : allOn
       }
-      plan={opts.goalDraft ? { goal: opts.goalDraft } : null}
+      plan={opts.goalDraft ? { goal: opts.goalDraft, estimatedCostUsd: opts.estimatedCostUsd } : null}
       goalDraft={opts.goalDraft ?? ""}
       onGoalDraftChange={() => {}}
       busyAction={opts.busy ? "approve" : null}
@@ -86,6 +87,16 @@ describe("PlanGateView — one action set per state", () => {
     expect(html).toContain('data-testid="reject-plan"');
     expect(html).not.toContain('data-testid="start-run"');
     expect(html).not.toContain('aria-label="Run goal"');
+  });
+
+  it("awaiting-approval shows the plan's cost estimate before Approve (part 57.004)", () => {
+    const html = view({ phase: "awaiting-approval", goalDraft: "g", estimatedCostUsd: 0.05 });
+    const at = html.indexOf('data-testid="plan-estimated-cost"');
+    expect(at).toBeGreaterThan(-1);
+    expect(at).toBeLessThan(html.indexOf('data-testid="approve-plan"'));
+    expect(html).toContain("$0.05");
+    expect(view({ phase: "awaiting-approval", goalDraft: "g" })).toContain("no estimate for this plan");
+    expect(view({ phase: "ready-to-start", goalDraft: "g", estimatedCostUsd: 0.05 })).not.toContain("plan-estimated-cost");
   });
 
   it("ready-to-start: Start only", () => {

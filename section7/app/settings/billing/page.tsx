@@ -8,6 +8,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import AppShell from "@/components/AppShell";
+import OrgUsagePanel from "./orgUsage";
 import { loadSession } from "@/lib/auth";
 import {
   BILLING_PLANS,
@@ -298,6 +299,7 @@ export default function BillingSettingsPage() {
               </p>
             </section>
           )}
+          <OrgUsagePanel token={loadSession()?.token ?? ""} />
         </>
       )}
     </AppShell>
