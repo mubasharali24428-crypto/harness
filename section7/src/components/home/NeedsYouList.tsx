@@ -113,6 +113,9 @@ export function NeedsYouView({ state, onRetry, onOpen, listRef }: NeedsYouViewPr
           Press Enter to open the first item, or Tab to a row.
         </p>
       ) : null}
+      <p className="ny-note" data-testid="needs-you-inbox">
+        Cross-run items also land in <Link href="/notifications">Notifications</Link>.
+      </p>
     </section>
   );
 }

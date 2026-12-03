@@ -86,14 +86,29 @@ export const diffHighlight: Extension = ViewPlugin.fromClass(
   { decorations: (v) => v.decorations },
 );
 
+/** Scroll a 0-based source line index in the unified-diff doc into view. */
+export function scrollDiffLine(view: EditorView, sourceLineIndex: number): void {
+  const lineNo = Math.max(1, Math.min(sourceLineIndex + 1, view.state.doc.lines));
+  const pos = view.state.doc.line(lineNo).from;
+  view.dispatch({ effects: EditorView.scrollIntoView(pos, { y: "center" }) });
+}
+
 /** Mounts a CodeMirror 6 EditorView into a ref'd container. Re-syncs `doc` from the
  *  outside only while the editor is unfocused, so it never clobbers active typing. */
 export function useEditorView(
   doc: string,
-  opts: { readOnly?: boolean; onChange?: (value: string) => void; extensions?: Extension[]; label?: string } = {},
+  opts: {
+    readOnly?: boolean;
+    onChange?: (value: string) => void;
+    extensions?: Extension[];
+    label?: string;
+    onView?: (view: EditorView | null) => void;
+  } = {},
 ) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const viewRef = useRef<EditorView | null>(null);
+  const onViewRef = useRef(opts.onView);
+  onViewRef.current = opts.onView;
   const onChangeRef = useRef(opts.onChange);
   onChangeRef.current = opts.onChange;
   // Latest doc, so a theme switch can rebuild the editor without losing content.
@@ -106,7 +121,7 @@ export function useEditorView(
 
     const mount = () => {
       viewRef.current?.destroy();
-      viewRef.current = new EditorView({
+      const view = new EditorView({
         parent,
         state: EditorState.create({
           doc: docRef.current,
@@ -124,6 +139,8 @@ export function useEditorView(
           ],
         }),
       });
+      viewRef.current = view;
+      onViewRef.current?.(view);
     };
 
     mount();
@@ -134,6 +151,7 @@ export function useEditorView(
       observer.disconnect();
       viewRef.current?.destroy();
       viewRef.current = null;
+      onViewRef.current?.(null);
     };
     // Intentionally mount-once: `doc` resync below handles external updates.
     // eslint-disable-next-line react-hooks/exhaustive-deps

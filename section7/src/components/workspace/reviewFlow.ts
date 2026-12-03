@@ -7,6 +7,23 @@ import { roleCanAct } from "../../../app/dashboard/planGateApi";
 // Same list as the standalone review page (app/review/page.tsx).
 const RISKY_FILES = ["auth/", "payment/", "migrations", ".env", "secrets"];
 
+export interface ReviewRiskRow {
+  path: string;
+  severity: string;
+  reason: string;
+}
+
+/** Structured risk rows for the severity grid (server flags only). */
+export function reviewRiskRows(review: ReviewDto | null): ReviewRiskRow[] {
+  if (!review) return [];
+  const flags = review.risk_flags ?? review.riskFlags ?? [];
+  return flags.map((f) => ({
+    path: f.path,
+    severity: f.severity?.trim() || "unknown",
+    reason: f.reason?.trim() || "no reason recorded",
+  }));
+}
+
 /** One line per risky thing in the pull request: recorded flags first, then sensitive paths. */
 export function reviewRisks(review: ReviewDto | null): string[] {
   if (!review) return [];

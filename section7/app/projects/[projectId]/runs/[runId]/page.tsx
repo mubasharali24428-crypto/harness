@@ -43,6 +43,8 @@ import { SynthesisSection } from "./synthesisPanel";
 import { SharedRunPanel } from "./sharedRunPanel";
 import { SessionSixWorkbench } from "./sessionSixWorkbench";
 import { GuidedDemoTour } from "@/components/GuidedDemoTour";
+import { HandoffWaitBlock } from "@/components/workspace/HandoffWaitBlock";
+import { LeaderWaitBlock } from "@/components/workspace/LeaderWaitBlock";
 
 export default function RunDetailPage({
   params,
@@ -234,7 +236,17 @@ export default function RunDetailPage({
           ) : view.status === "loading" ? (
             <LoadingState label="Loading run…" rows={4} />
           ) : (
-            <RunColumn view={view} hideVerdict={pane === "diff"} onOpenPane={selectPane} />
+            <>
+              {runId && token ? (
+                <>
+                  <HandoffWaitBlock runId={runId} token={token} selfId={selfId} refreshKey={agg}
+                    onOpenAdvanced={() => selectPane("advanced")} />
+                  <LeaderWaitBlock runId={runId} token={token} refreshKey={agg}
+                    onOpenAdvanced={() => selectPane("advanced")} />
+                </>
+              ) : null}
+              <RunColumn view={view} hideVerdict={pane === "diff"} onOpenPane={selectPane} />
+            </>
           )}
 
           {agg && runId && token && (

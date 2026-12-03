@@ -7,6 +7,8 @@
 import * as React from "react";
 import { useEffect, useRef, useState } from "react";
 import { VerdictCard, reviewVerdictFacts } from "../../../app/review/verdictCard";
+import { planApprovalSocialLines } from "@/lib/runSocialLines";
+import { RunSocialFeed } from "./RunSocialFeed";
 import { stepsToEvents, groupEvents } from "@/lib/runTimeline";
 import { formatTimestamp } from "@/lib/format";
 import { denialsFromSteps, nearBottom, workingActivity, type DenialFact } from "@/lib/runTranscript";
@@ -159,6 +161,7 @@ export function RunColumn({
   const finished = /^(pr_opened|done|completed|stopped|cancelled|failed)$/i.test(agg.state);
   const verdict = reviewVerdictFacts(review ?? null, agg);
   const denialById = new Map(denials.map((d) => [d.id, d]));
+  const social = planApprovalSocialLines(agg.steps, tick);
 
   const onStepKey = (e: React.KeyboardEvent<HTMLOListElement>) => {
     const rows = Array.from(e.currentTarget.querySelectorAll<HTMLElement>(".ws-step-line"));
@@ -202,6 +205,8 @@ export function RunColumn({
           Jump to live
         </button>
       ) : null}
+
+      <RunSocialFeed lines={social} />
 
       {blocks.length === 0 ? (
         <p className="ws-empty-note">No steps recorded for this run yet.</p>

@@ -28,7 +28,9 @@ export const LONG_RUN_STEPS = Array.from({ length: 40 }, (_, i) => ({
   seq: i + 1,
   type: i === 7 ? "tool_result" : i % 3 === 0 ? "tool_call" : "plan_approved",
   ts: "2026-12-01T00:00:00Z",
-  ...(i === 7
+  ...(i === 1
+    ? { detail: { approvedBy: "Sara" } }
+    : i === 7
     ? { reason: "path outside the approved scope", detail: { name: "bash", path: "src/secret.py", ok: false, error: "not in scope" } }
     : i % 3 === 0
       ? { detail: { callId: "c" + i, name: "bash", command: "pytest -q" } }
@@ -221,6 +223,137 @@ export async function installDemoSeedFixture(page: Page) {
       }),
     });
   });
+}
+
+const GUARD_PENDING_APPROVAL = {
+  id: "approval-guard-1",
+  runId: "run-0001",
+  action: "modify" as const,
+  paths: ["src/retry.py"],
+  summary: "Change retry backoff",
+  digest: "digest-guard",
+  state: "pending" as const,
+  requester: "user-bo",
+  decidedBy: null,
+  decidedAt: null,
+  outcome: null,
+  expiresAt: "2099-01-01T00:00:00Z",
+};
+
+/** E7: presence, roster, and a pending approval for multiplayer UI slices. */
+export async function installE7MultiplayerFixture(
+  page: Page,
+  runId = "run-0001",
+  opts: { handoffTo?: string } = {},
+) {
+  await page.route(`**/api/v1/orchestrator/runs/${runId}/presence`, (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      headers: cors(),
+      body: JSON.stringify({
+        mode: "full",
+        notice: "",
+        participants: [
+          {
+            userId: "user-ada",
+            role: "admin",
+            isLeader: true,
+            self: true,
+            announcement: "",
+            presence: { status: "online" },
+          },
+          {
+            userId: "user-bo",
+            role: "engineer",
+            isLeader: false,
+            self: false,
+            announcement: "typing direction in the composer",
+            presence: { status: "online" },
+          },
+        ],
+      }),
+    }),
+  );
+  await page.route(`**/api/v1/orchestrator/runs/${runId}/participants`, (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      headers: cors(),
+      body: JSON.stringify({
+        leader: "Sara",
+        participants: [
+          { userId: "user-ada", role: "leader" },
+          { userId: "user-bo", role: "participant" },
+        ],
+        pendingHandoff: opts.handoffTo
+          ? { id: "handoff-guard-1", from: "user-ada", to: opts.handoffTo }
+          : null,
+      }),
+    }),
+  );
+  await page.route(`**/api/v1/orchestrator/runs/${runId}/approvals`, (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      headers: cors(),
+      body: JSON.stringify({ approvals: [GUARD_PENDING_APPROVAL] }),
+    }),
+  );
+}
+
+/** E7: guest portal project list + runs visible only inside granted project. */
+export async function installPortalGuestFixture(page: Page) {
+  await page.route("**/api/v1/portal/projects", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      headers: cors(),
+      body: JSON.stringify({ items: [{ id: "p1", name: "Client project" }] }),
+    }),
+  );
+  await page.route(/\/api\/v1\/orchestrator\/runs\/run-other(\?.*)?$/, (route) =>
+    route.fulfill({
+      status: 404,
+      contentType: "application/json",
+      headers: cors(),
+      body: JSON.stringify({ message: "Run not found" }),
+    }),
+  );
+}
+
+/** E7: inbox unread count for the shell bell. */
+export async function installNotificationsFixture(page: Page) {
+  await page.route(/\/api\/v1\/notifications\/unread-count(\?.*)?$/, (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      headers: cors(),
+      body: JSON.stringify({ unread: 2, urgentUnread: 1 }),
+    }),
+  );
+  await page.route(/\/api\/v1\/notifications(\?.*)?$/, (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      headers: cors(),
+      body: JSON.stringify({
+        items: [
+          {
+            id: "n1",
+            kind: "approval",
+            state: "unread",
+            urgent: true,
+            summaryCode: "NEEDS_APPROVAL",
+            count: 1,
+            updatedAt: "2026-12-01T00:00:00Z",
+            delivery: "in_app",
+          },
+        ],
+        nextCursor: null,
+      }),
+    }),
+  );
 }
 
 /** E5: review service returns a two-file diff for the guard run page. */

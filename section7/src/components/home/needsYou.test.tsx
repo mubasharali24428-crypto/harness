@@ -83,11 +83,22 @@ describe("NeedsYouView: ready, empty and error states", () => {
     expect(textOf(rows[1])).toContain("Blocked:");
   });
 
+  it("always links the notifications inbox from home", () => {
+    const { nodes } = tree({ status: "ready", items: [] });
+    expect(nodes.map(textOf).join("")).toContain("Notifications");
+    expect(links(nodes).some((a) => a.props.href === "/notifications")).toBe(true);
+  });
+
   it("empty teaches next steps and links to runs, demo, and onboarding; no Retry", () => {
     const { nodes } = tree({ status: "ready", items: [] });
     const text = nodes.map(textOf).join("");
     expect(text).toContain("Nothing waiting");
-    expect(links(nodes).map((a) => a.props.href)).toEqual(["/runs", "/demo?start=1", "/onboarding"]);
+    expect(links(nodes).map((a) => a.props.href)).toEqual([
+      "/runs",
+      "/demo?start=1",
+      "/onboarding",
+      "/notifications",
+    ]);
     expect(findAll(nodes, (n) => n.type === "button")).toHaveLength(0);
   });
 
