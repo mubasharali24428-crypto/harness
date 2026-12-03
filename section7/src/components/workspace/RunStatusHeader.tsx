@@ -40,13 +40,15 @@ export interface RunStatusHeaderProps {
   /** Run controls and links that already sat in the header (Pause/Resume, presence, PR link). */
   controls?: React.ReactNode;
   note?: string | null;
+  /** E3: seconds until the next reconnect attempt, when reconnecting. */
+  reconnectSeconds?: number | null;
   now?: number;
 }
 
 const unknown = <span className="ws-unknown">unknown</span>;
 
 export function RunStatusHeader({
-  goal, state, planApproved = false, costUsd, estimatedCostUsd = null, startedAt, stale, onOpenPane, controls, note, now,
+  goal, state, planApproved = false, costUsd, estimatedCostUsd = null, startedAt, stale, onOpenPane, controls, note, now, reconnectSeconds = null,
 }: RunStatusHeaderProps) {
   const spend = formatMoneyUsd(costUsd ?? null);
   const estimate = formatMoneyUsd(estimatedCostUsd ?? null);
@@ -80,7 +82,11 @@ export function RunStatusHeader({
         <span>Started {startedAt ? formatRelativeTime(startedAt, now) : unknown}</span>
       </p>
       {note ? <p role="status" className="ws-conn-note">{note}</p> : null}
-      {stale ? <p role="status" className="ws-conn-note" data-conn="reconnecting">{RECONNECTING_TEXT}</p> : null}
+      {stale || reconnectSeconds !== null ? (
+        <p role="status" className="ws-conn-note" data-conn="reconnecting">
+          {RECONNECTING_TEXT}{reconnectSeconds !== null ? " Retry in " + reconnectSeconds + "s." : ""}
+        </p>
+      ) : null}
     </header>
   );
 }

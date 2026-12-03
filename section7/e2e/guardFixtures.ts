@@ -23,6 +23,18 @@ const MEMBERS = [
 
 export const PRINCIPAL = { userId: "user-ada", teamId: "team-1", role: "admin" };
 
+/** E3: a run with 40 recorded steps, one of them a refusal. */
+export const LONG_RUN_STEPS = Array.from({ length: 40 }, (_, i) => ({
+  seq: i + 1,
+  type: i === 7 ? "tool_result" : i % 3 === 0 ? "tool_call" : "plan_approved",
+  ts: "2026-12-01T00:00:00Z",
+  ...(i === 7
+    ? { reason: "path outside the approved scope", detail: { name: "bash", path: "src/secret.py", ok: false, error: "not in scope" } }
+    : i % 3 === 0
+      ? { detail: { callId: "c" + i, name: "bash", command: "pytest -q" } }
+      : { detail: { callId: "c" + i, name: "bash", ok: true } }),
+}));
+
 export const DEMO_RUNS = Array.from({ length: 10 }, (_, i) => ({
   id: `run-${String(i + 1).padStart(4, "0")}`,
   projectId: "p1",
@@ -34,6 +46,22 @@ export const DEMO_RUNS = Array.from({ length: 10 }, (_, i) => ({
 }));
 
 /** E2-only overrides, registered AFTER installMocks so they win. */
+export async function installRunDetailFixture(page: Page) {
+  await page.route(/\/api\/v1\/orchestrator\/runs\/run-\d+$/, (route) => {
+    const id = new URL(route.request().url()).pathname.split("/").pop() as string;
+    const body = id === "run-0001"
+      ? { runId: id, state: "executing", planId: "plan-1", planApproved: true, isHumanEditing: false,
+          executing: true, engineMode: "live", costUsd: 0.01, estimatedCostUsd: 0.02,
+          prId: null, url: null, steps: LONG_RUN_STEPS, budget: { degraded: false },
+          lifecycle: { phase: "executing", cancelConfirmed: false, mutationPossible: true, userStatus: "Working" } }
+      : { runId: id, state: "executing", planId: "plan-1", planApproved: true, isHumanEditing: false,
+          executing: true, engineMode: "live", costUsd: 0.01, estimatedCostUsd: 0.02,
+          prId: null, url: null, steps: [], budget: { degraded: false },
+          lifecycle: { phase: "executing", cancelConfirmed: false, mutationPossible: true, userStatus: "Working" } };
+    return route.fulfill({ status: 200, contentType: "application/json", headers: cors(), body: JSON.stringify(body) });
+  });
+}
+
 export async function installRunsFixtures(page: Page) {
   await page.route(/\/api\/v1\/orchestrator\/runs(\?.*)?$/, (route) => route.fulfill({
     status: 200, contentType: "application/json",

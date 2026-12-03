@@ -6,6 +6,11 @@ import type { EventEnvelope } from "@contracts/events";
 import { fetchWsTicket, IDENTITY_WS_BASE, replayEvents } from "./api";
 import { backoffDelay, exponentialDelay, BACKOFF_MAX_DELAY_MS } from "./backoff";
 
+/** E3: the ceiling of the wait currently scheduled for `attempt` (0 when none). */
+export function reconnectDelayMs(attempt: number): number {
+  return attempt > 0 ? exponentialDelay(attempt) : 0;
+}
+
 // ---------------------------------------------------------------------------
 // M15-W5-S2 (W5-C1): client-side ticket fingerprint.
 //
@@ -383,5 +388,7 @@ export function useEventStream(projectId: string | null, token: string | null) {
     };
   }, [projectId, token]);
 
-  return { events, connectionState, attempt };
+  // E3: the reconnect countdown reads this ceiling; the socket itself jitters inside it.
+  const nextDelayMs = connectionState === "reconnecting" ? reconnectDelayMs(attempt) : 0;
+  return { events, connectionState, attempt, nextDelayMs };
 }

@@ -29,6 +29,8 @@ import { showChangeReview, type DiffScope } from "@/lib/diffScope";
 import { ErrorState, LoadingState } from "@/components/States";
 import { Button } from "@/components/ui";
 import { clampPaneWidth, PANE_DEFAULT } from "@/lib/shellNav";
+import { useEventStream } from "@/lib/useEventStream";
+import { countdownSeconds } from "@/lib/runTranscript";
 const PANE_WIDTH_KEY = "harness.paneWidth";
 import { loadSession } from "@/lib/auth";
 // W4 gate repair: the presentational aggregate moved to ./runDetailAggregate
@@ -130,6 +132,16 @@ export default function RunDetailPage({
 
   const view = useRun(runId, token);
   const { agg } = view;
+  const { connectionState, nextDelayMs } = useEventStream(projectId, token);
+  const [reconnectSeconds, setReconnectSeconds] = useState(0);
+  useEffect(() => {
+    if (connectionState === "reconnecting") setReconnectSeconds(countdownSeconds(nextDelayMs));
+  }, [connectionState, nextDelayMs]);
+  useEffect(() => {
+    if (connectionState !== "reconnecting") return;
+    const id = window.setInterval(() => setReconnectSeconds((s) => Math.max(0, s - 1)), 1000);
+    return () => window.clearInterval(id);
+  }, [connectionState]);
 
   const [controlBusy, setControlBusy] = useState(false);
   const [controlNote, setControlNote] = useState<string | null>(null);
@@ -178,6 +190,7 @@ export default function RunDetailPage({
               estimatedCostUsd={agg.estimatedCostUsd}
               startedAt={agg.steps[0]?.ts ?? null}
               stale={view.stale}
+              reconnectSeconds={connectionState === "reconnecting" ? reconnectSeconds : null}
               note={controlNote}
               onOpenPane={selectPane}
               controls={
@@ -219,7 +232,7 @@ export default function RunDetailPage({
           ) : view.status === "loading" ? (
             <LoadingState label="Loading run…" rows={4} />
           ) : (
-            <RunColumn view={view} hideVerdict={pane === "diff"} />
+            <RunColumn view={view} hideVerdict={pane === "diff"} onOpenPane={selectPane} />
           )}
 
           {agg && runId && token && (
