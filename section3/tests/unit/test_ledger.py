@@ -29,10 +29,12 @@ class FakeLedgerPool:
         *,
         fail: bool = False,
         rows: list[tuple] | None = None,
+        run_rows: list[tuple] | None = None,
     ) -> None:
         self.calls: list[tuple[str, str, tuple]] = []
         self.fail = fail
         self.rows = rows or []
+        self.run_rows = run_rows or []
         self._seq = 0
 
     async def execute(self, sql: str, *params: object):
@@ -46,6 +48,8 @@ class FakeLedgerPool:
         self.calls.append(("fetch", sql, params))
         if self.fail:
             raise RuntimeError("simulated ledger outage")
+        if sql == ledger.SPEND_BY_RUN_SQL:
+            return list(self.run_rows)
         return list(self.rows)
 
 
@@ -340,6 +344,11 @@ def test_summarize_spend_empty_is_zeroed():
     assert out["byModel"] == [] and out["byDay"] == []
 
 
+def test_summarize_by_run_maps_rows():
+    rows = ledger.summarize_by_run([("run-1", Decimal("1.20"), "Fix login")])
+    assert rows == [{"runId": "run-1", "costUsd": 1.2, "goal": "Fix login"}]
+
+
 async def test_spend_summary_binds_filters_as_scalars_and_datetime():
     pool = FakeLedgerPool()
     await ledger.spend_summary(pool, team_id="team-1", project_id="proj-2", since_days=7)
@@ -355,6 +364,7 @@ async def test_spend_summary_no_filters_binds_nulls():
     pool = FakeLedgerPool()
     await ledger.spend_summary(pool)
     assert pool.calls[0][2] == (None, None, None)
+    assert pool.calls[1][2] == (None, None, None)
 
 
 async def test_unattributed_summary_is_explicit():
@@ -383,8 +393,10 @@ def test_spend_route_through_real_app():
     assert body["totals"] == {"inputTokens": 1500, "outputTokens": 700, "costUsd": 0.31}
     assert body["byModel"][0]["model"] == "openai/gpt-4o-mini"
     assert body["byDay"][0]["day"] == "2026-08-21"
+    assert body["byRun"] == []
 
     _, sql, params = pool.calls[-1]
+    assert sql == ledger.SPEND_BY_RUN_SQL
     assert params[0] == "team-9" and params[1] is None
     assert isinstance(params[2], datetime)
 

@@ -223,6 +223,12 @@ class SpendByDay(BaseModel):
     costUsd: float
 
 
+class SpendByRun(BaseModel):
+    runId: str
+    costUsd: float
+    goal: str | None = None
+
+
 class UnattributedSpend(BaseModel):
     """Ledger calls with no run; never presented as team-owned spend."""
 
@@ -246,6 +252,7 @@ class SpendSummaryResponse(BaseModel):
     totals: SpendTotals
     byModel: list[SpendByModel] = Field(default_factory=list)
     byDay: list[SpendByDay] = Field(default_factory=list)
+    byRun: list[SpendByRun] = Field(default_factory=list)
     unattributed: UnattributedSpend
     unwired: bool = False
 

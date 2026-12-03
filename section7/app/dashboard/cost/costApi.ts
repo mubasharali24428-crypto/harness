@@ -35,10 +35,18 @@ export interface SpendByDayEntry {
   costUsd: number;
 }
 
+/** Optional when the ledger exposes per-run totals (wire extension; omitted = not wired). */
+export interface SpendByRunEntry {
+  runId: string;
+  costUsd: number;
+  goal?: string | null;
+}
+
 export interface SpendSummary {
   totals: SpendTotals;
   byModel: SpendByModelEntry[];
   byDay: SpendByDayEntry[];
+  byRun?: SpendByRunEntry[];
 }
 
 export interface SpendQuery {

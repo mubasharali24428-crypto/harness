@@ -43,11 +43,8 @@ const ROUTES_WITHOUT_MAIN = new Set([
   "/auth/sso/callback",
   "/demo",
   "/dev/ui",
-  "/docs",
-  "/login",
   "/notifications/unsubscribe",
   "/portal",
-  "/pricing",
 ]);
 
 test.describe("E8 accessibility phone and polish", () => {
@@ -56,8 +53,8 @@ test.describe("E8 accessibility phone and polish", () => {
     const sheet = page.getByTestId("run-pane-sheet");
     await expect(sheet).toBeVisible();
     await expect(page.getByTestId("run-pane-sheet-body")).toBeVisible();
-    await expect(page.locator(".ws-pane-aside")).toHaveCount(0);
-    await page.getByRole("button", { name: "Close" }).click();
+    await expect(page.locator(".ws-pane-aside")).toBeHidden();
+    await sheet.getByRole("button", { name: "Close" }).click();
     await expect(sheet).toBeHidden();
     await ctx.close();
   });
@@ -81,6 +78,17 @@ test.describe("E8 accessibility phone and polish", () => {
     await page.goto("/");
     await page.getByTestId("shell-sidebar-toggle").click();
     await expect(page.locator("#app-sidebar")).toHaveClass(/open/);
+    await ctx.close();
+  });
+
+  test("public pages expose skip link and main landmark", async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: 375, height: 812 } });
+    const page = await ctx.newPage();
+    for (const route of ["/login", "/pricing", "/docs"]) {
+      await page.goto(route);
+      await expect(page.locator(".skip-link")).toBeVisible();
+      await expect(page.locator("#main-content")).toBeVisible();
+    }
     await ctx.close();
   });
 

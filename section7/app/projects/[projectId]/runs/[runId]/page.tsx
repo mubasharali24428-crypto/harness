@@ -169,7 +169,7 @@ export default function RunDetailPage({
   return (
     <AppShell active="/runs" runId={runId}>
       <div
-        className={`ws-run${pane ? " with-pane" : ""}`}
+        className={`ws-run${pane && !narrow ? " with-pane" : ""}`}
         style={{ "--pane-width": `${paneWidth}px` } as React.CSSProperties}
       >
         <div className="ws-centre">
@@ -278,9 +278,9 @@ export default function RunDetailPage({
           </div>
         ) : null}
 
-        {narrow ? (
+        <div className="ws-run-sheet">
           <Sheet
-            open={Boolean(pane)}
+            open={Boolean(pane) && narrow}
             onOpenChange={(open) => {
               if (!open) selectPane(null);
             }}
@@ -315,60 +315,57 @@ export default function RunDetailPage({
               ) : null}
             </div>
           </Sheet>
-        ) : (
-          <>
-            {pane && (
-              <div
-                className="ws-pane-resizer"
-                role="separator"
-                aria-orientation="vertical"
-                aria-label="Resize the side pane"
-                aria-valuenow={paneWidth}
-                aria-valuemin={320}
-                aria-valuemax={720}
-                tabIndex={0}
-                onPointerDown={startResize}
-                onKeyDown={(e) => {
-                  if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-                  e.preventDefault();
-                  savePaneWidth(clampPaneWidth(paneWidth + (e.key === "ArrowLeft" ? -20 : 20)));
-                }}
-              />
-            )}
-            <aside className="ws-pane ws-pane-aside" hidden={!pane} aria-label={paneLabel}>
-              <div className="ws-pane-head">
-                <h2 className="ws-pane-title">{paneLabel}</h2>
-                <button type="button" className="ws-pane-close" aria-label="Close the pane" onClick={() => selectPane(null)}>
-                  ✕
-                </button>
-              </div>
-              {paneReady && pane === "advanced" && runId ? (
-                <SharedRunPanel
-                  runId={runId}
-                  projectId={projectId ?? undefined}
-                  onStagedPendingChange={setStagedPending}
-                />
-              ) : null}
-              {paneReady && pane !== "advanced" && pane ? (
-                <RunSidePaneBody
-                  pane={pane}
-                  view={view}
-                  agg={agg!}
-                  token={token!}
-                  role={role!}
-                  projectId={projectId!}
-                  runId={runId!}
-                  diffScope={diffScope}
-                  setDiffScope={setDiffScope}
-                  stagedPending={stagedPending}
-                  scopePath={scopePath}
-                  setScopePath={setScopePath}
-                  terminal={terminal}
-                />
-              ) : null}
-            </aside>
-          </>
-        )}
+        </div>
+        {pane ? (
+          <div
+            className="ws-pane-resizer"
+            role="separator"
+            aria-orientation="vertical"
+            aria-label="Resize the side pane"
+            aria-valuenow={paneWidth}
+            aria-valuemin={320}
+            aria-valuemax={720}
+            tabIndex={0}
+            onPointerDown={startResize}
+            onKeyDown={(e) => {
+              if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+              e.preventDefault();
+              savePaneWidth(clampPaneWidth(paneWidth + (e.key === "ArrowLeft" ? -20 : 20)));
+            }}
+          />
+        ) : null}
+        <aside className="ws-pane ws-pane-aside" hidden={!pane} aria-label={paneLabel}>
+          <div className="ws-pane-head">
+            <h2 className="ws-pane-title">{paneLabel}</h2>
+            <button type="button" className="ws-pane-close" aria-label="Close the pane" onClick={() => selectPane(null)}>
+              ✕
+            </button>
+          </div>
+          {paneReady && pane === "advanced" && runId ? (
+            <SharedRunPanel
+              runId={runId}
+              projectId={projectId ?? undefined}
+              onStagedPendingChange={setStagedPending}
+            />
+          ) : null}
+          {paneReady && pane !== "advanced" && pane ? (
+            <RunSidePaneBody
+              pane={pane}
+              view={view}
+              agg={agg!}
+              token={token!}
+              role={role!}
+              projectId={projectId!}
+              runId={runId!}
+              diffScope={diffScope}
+              setDiffScope={setDiffScope}
+              stagedPending={stagedPending}
+              scopePath={scopePath}
+              setScopePath={setScopePath}
+              terminal={terminal}
+            />
+          ) : null}
+        </aside>
       </div>
     </AppShell>
   );

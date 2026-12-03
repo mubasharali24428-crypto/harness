@@ -52,6 +52,21 @@ INSERT_USAGE_SQL = (
 # "$n IS NULL OR ..." so a single prepared statement serves every
 # team/project/since combination. team/project arrive as text ids compared
 # against their uuid columns cast to text.
+SPEND_BY_RUN_SQL = (
+    "SELECT r.id::text AS run_id, "
+    "COALESCE(SUM(l.cost_usd), 0) AS cost_usd, "
+    "MAX(r.goal) AS goal "
+    "FROM cost_ledger l "
+    "INNER JOIN agent_runs r ON l.run_id = r.id "
+    "LEFT JOIN projects p ON r.project_id = p.id "
+    "WHERE ($1::text IS NULL OR p.team_id::text = $1) "
+    "AND ($2::text IS NULL OR p.id::text = $2) "
+    "AND ($3::timestamptz IS NULL OR l.created_at >= $3) "
+    "GROUP BY r.id "
+    "ORDER BY SUM(l.cost_usd) DESC "
+    "LIMIT 100"
+)
+
 SPEND_SQL = (
     "SELECT l.model AS model, "
     "COALESCE(SUM(l.input_tokens), 0) AS input_tokens, "
@@ -270,6 +285,14 @@ def summarize_spend(rows: list[tuple[Any, ...]]) -> dict[str, Any]:
     }
 
 
+def summarize_by_run(rows: list[tuple[Any, ...]]) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    for run_id, cost_usd, goal in rows:
+        wire = float(to_money(cost_usd).quantize(_MONEY_Q, rounding=ROUND_HALF_EVEN))
+        out.append({"runId": str(run_id), "costUsd": wire, "goal": goal})
+    return out
+
+
 async def spend_summary(
     pool: Any,
     *,
@@ -281,8 +304,12 @@ async def spend_summary(
 
     The cutoff is bound as a timezone-aware ``datetime`` (never an ISO string).
     """
-    rows = await pool.fetch(SPEND_SQL, team_id, project_id, _since_cutoff(since_days))
-    return summarize_spend([tuple(r) for r in rows])
+    cutoff = _since_cutoff(since_days)
+    rows = await pool.fetch(SPEND_SQL, team_id, project_id, cutoff)
+    summary = summarize_spend([tuple(r) for r in rows])
+    run_rows = await pool.fetch(SPEND_BY_RUN_SQL, team_id, project_id, cutoff)
+    summary["byRun"] = summarize_by_run([tuple(r) for r in run_rows])
+    return summary
 
 
 async def unattributed_summary(pool: Any) -> dict[str, Any]:
@@ -307,7 +334,9 @@ __all__ = [
     "INSERT_USAGE_SQL",
     "LedgerRow",
     "MONEY_MAX",
+    "SPEND_BY_RUN_SQL",
     "SPEND_SQL",
+    "summarize_by_run",
     "UNATTRIBUTED_SQL",
     "build_usage_params",
     "record_usage",

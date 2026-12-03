@@ -511,6 +511,10 @@ export async function installE9SpendFixture(page: Page) {
           { day: "2026-11-29", costUsd: 2.0 },
           { day: "2026-12-01", costUsd: 1.36 },
         ],
+        byRun: [
+          { runId: "run-0001", costUsd: 2.8, goal: "Fix the login bug" },
+          { runId: "run-0002", costUsd: 1.76, goal: null },
+        ],
       }),
     });
   });

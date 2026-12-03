@@ -224,6 +224,31 @@ export default function CostDashboardPage() {
             </span>
           </p>
 
+          {summary.byRun && summary.byRun.length > 0 ? (
+            <Card title="By run" aria-label="Spend by run" style={{ marginTop: 16 }} testId="cost-by-run">
+              <Table caption="Spend by run">
+                <thead>
+                  <tr>
+                    <th style={cellStyle}>Run</th>
+                    <th style={cellStyle}>Goal</th>
+                    <th style={cellStyle}>Cost</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {summary.byRun.map((r) => (
+                    <tr key={r.runId}>
+                      <td style={cellStyle}>
+                        <code>{r.runId}</code>
+                      </td>
+                      <td style={cellStyle}>{r.goal ?? "—"}</td>
+                      <td style={cellStyle}>{formatUsd(r.costUsd)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </Table>
+            </Card>
+          ) : null}
+
           <Card title="By model" aria-label="Spend by model" style={{ marginTop: 16 }}>
             <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
               {summary.byModel.map((m) => {

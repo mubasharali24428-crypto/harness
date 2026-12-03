@@ -27,6 +27,7 @@ import { savePendingSso, ssoRedirectUri } from "../../lib/sso";
 import { Button } from "@/components/ui";
 import { Notice } from "@/components/ui/Notice";
 import { Brand } from "@/components/ui/Brand";
+import { PublicPageChrome } from "@/components/PublicPageChrome";
 import type { Principal, Role } from "@contracts/roles";
 
 type Mode = "legacy" | "otp-code-sent" | "create-project" | "sso";
@@ -191,6 +192,7 @@ export default function Login() {
   }
 
   return (
+    <PublicPageChrome>
     <div style={{ display: "grid", placeItems: "center", minHeight: "100vh" }} data-testid="login-page">
       {sessionExpired && (
         // M12-E2: shown when the 401 interceptor bounces here with ?expired=1.
@@ -398,5 +400,6 @@ export default function Login() {
         </form>
       )}
     </div>
+    </PublicPageChrome>
   );
 }

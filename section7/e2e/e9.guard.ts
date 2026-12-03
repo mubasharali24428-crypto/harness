@@ -31,6 +31,7 @@ test.describe("E9 the rest of the house", () => {
     await expect(page.getByRole("img", { name: /Daily spend/i })).toBeVisible();
     await expect(page.getByTestId("export-csv")).toBeEnabled();
     await expect(page.getByText("stub-fast")).toBeVisible();
+    await expect(page.getByTestId("cost-by-run")).toContainText("run-0001");
     await ctx.close();
   });
 

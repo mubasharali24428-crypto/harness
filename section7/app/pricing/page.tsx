@@ -11,6 +11,7 @@
 import * as React from "react";
 import { cssVar, fontSize, radius, space } from "@/components/tokens";
 import { CAP_FIELDS, formatCap, pricing } from "@/lib/pricing";
+import { PublicPageChrome } from "@/components/PublicPageChrome";
 
 const page: React.CSSProperties = {
   minHeight: "100vh",
@@ -80,7 +81,8 @@ const link: React.CSSProperties = {
 
 export default function PricingPage() {
   return (
-    <main style={page} data-testid="pricing-page">
+    <PublicPageChrome>
+    <div style={page} data-testid="pricing-page">
       <div style={shell}>
         <p style={{ margin: 0, marginBottom: space.md }}>
           <a style={link} href="/">
@@ -211,6 +213,7 @@ export default function PricingPage() {
           nothing on this page is a quote.
         </p>
       </div>
-    </main>
+    </div>
+    </PublicPageChrome>
   );
 }

@@ -14,7 +14,7 @@ function subscribe(onStoreChange: () => void): () => void {
   return () => mq.removeEventListener("change", onStoreChange);
 }
 
-/** False during SSR and the first paint; tracks matchMedia thereafter. */
+/** Mobile-first during SSR/hydration (matches phone CLS budgets); tracks matchMedia thereafter. */
 export function useNarrowViewport(): boolean {
-  return useSyncExternalStore(subscribe, getSnapshot, () => false);
+  return useSyncExternalStore(subscribe, getSnapshot, () => true);
 }

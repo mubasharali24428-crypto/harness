@@ -8,6 +8,7 @@
 
 import * as React from "react";
 import { cssVar, fontSize, radius, space } from "@/components/tokens";
+import { PublicPageChrome } from "@/components/PublicPageChrome";
 
 const page: React.CSSProperties = {
   minHeight: "100vh",
@@ -66,7 +67,8 @@ function Step(props: { n: number; title: string; children: React.ReactNode }) {
 
 export default function DocsPage() {
   return (
-    <main style={page}>
+    <PublicPageChrome>
+    <div style={page}>
       <div style={shell}>
         <h1 style={h1} data-testid="docs-home">
           Documentation
@@ -158,6 +160,7 @@ HARNESS_TOKEN=<token> python3 scripts/migrate_agent_config.py --project-id <id> 
           disagree, the script is right.
         </p>
       </div>
-    </main>
+    </div>
+    </PublicPageChrome>
   );
 }
