@@ -258,7 +258,7 @@ export default function RunDetailPage({
             onKeyDown={(e) => {
               if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
               e.preventDefault();
-              savePaneWidth(clampPaneWidth(paneWidth + (e.key === "ArrowLeft" ? 20 : -20)));
+              savePaneWidth(clampPaneWidth(paneWidth + (e.key === "ArrowLeft" ? -20 : 20)));
             }}
           />
         )}

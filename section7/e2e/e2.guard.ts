@@ -80,6 +80,29 @@ test.describe("E2 shell, navigation and speed", () => {
     await ctx.close();
   });
 
+  test("right-pane width is remembered per viewer", async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    await installSession(ctx, "dark");
+    const page = await ctx.newPage();
+    await installMocks(page);
+    await installRunsFixtures(page);
+    await page.goto("/projects/p1/runs/run-0001?pane=diff");
+    const resizer = page.locator(".ws-pane-resizer");
+    await resizer.waitFor({ timeout: 20_000 });
+    await resizer.focus();
+    await page.keyboard.press("ArrowLeft");
+    await page.keyboard.press("ArrowLeft");
+    const width = await page.locator(".ws-run").evaluate((el) =>
+      getComputedStyle(el).getPropertyValue("--pane-width").trim());
+    expect(width).toBe("420px");
+    await expect.poll(() => page.evaluate(() => window.localStorage.getItem("harness.paneWidth"))).toBe("420");
+    await page.reload();
+    await resizer.waitFor({ timeout: 20_000 });
+    expect(await page.locator(".ws-run").evaluate((el) =>
+      getComputedStyle(el).getPropertyValue("--pane-width").trim())).toBe("420px");
+    await ctx.close();
+  });
+
   test("interaction latency on sidebar and palette stays under 200 ms", async ({ browser }) => {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     await installSession(ctx, "dark");
