@@ -38,7 +38,9 @@ describe("TerminalPanel", () => {
     expect(src).toContain('import { TerminalPanel } from "./TerminalPanel"');
     expect(src).toMatch(/<TerminalPanel\s+results=\{\[\]\}\s+lines=\{derived\.terminalLines\}/);
     const page = readFileSync(join(process.cwd(), "app", "projects", "[projectId]", "runs", "[runId]", "page.tsx"), "utf8");
-    expect(page).toContain("WorkingArea");
+    expect(page).toContain("RunSidePaneBody");
+    const paneBody = readFileSync(join(process.cwd(), "src", "components", "workspace", "RunSidePaneBody.tsx"), "utf8");
+    expect(paneBody).toContain("WorkingArea");
   });
 
   // H1: a result carries structured diagnostics, so the panel can show the

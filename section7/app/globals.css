@@ -1867,7 +1867,21 @@ a[href] {
 
   /* One thing at a time on a phone: an open pane replaces the step column;
      the header and the pane buttons stay. */
-  .ws-run.with-pane .ws-column { display: none; }
+  .ws-run.with-pane .ws-centre { display: none; }
+
+  .ws-pane-aside { display: none !important; }
+
+  .ws-dock {
+    padding-bottom: max(var(--space-3), env(safe-area-inset-bottom, 0px));
+  }
+
+  .phone-triage {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 var(--space-3);
+    box-sizing: border-box;
+  }
 
   .ws-run .ws-pane {
     padding-left: 0;
@@ -1883,6 +1897,12 @@ a[href] {
 
 /* Unstyled buttons inside the older panels render 21px tall; WCAG 2.2 wants 24. */
 .ws-pane button { min-height: 24px; }
+
+.ws-pane-sheet-body {
+  max-height: 70dvh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
 
 /* ==========================================================================
    R3: composer, pinned plan, inline approvals, next-step box.

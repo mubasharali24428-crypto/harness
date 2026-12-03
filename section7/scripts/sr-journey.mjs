@@ -6,11 +6,13 @@
  *
  * This is NOT a screen-reader recording. It shows what a screen reader would be
  * given, not how VoiceOver or NVDA speak it. Run: node scripts/sr-journey.mjs
+ * E8: full route inventory is also emitted by e2e/e8.guard.ts on the local build.
+ * Set G2_BASE_URL or E2E_BASE_URL for the stack (default RC :3011).
  */
 import { chromium } from "@playwright/test";
 import { writeFileSync } from "node:fs";
 
-const BASE = process.env.E2E_BASE_URL ?? "http://localhost:3011";
+const BASE = process.env.G2_BASE_URL ?? process.env.E2E_BASE_URL ?? "http://localhost:3011";
 const out = [];
 const findings = [];
 const say = (line) => { out.push(line); console.log(line); };

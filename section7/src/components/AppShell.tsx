@@ -188,6 +188,7 @@ export default function AppShell({
         <button
           type="button"
           className="sidebar-toggle"
+          data-testid="shell-sidebar-toggle"
           aria-controls="app-sidebar"
           aria-expanded={sidebarOpen}
           onClick={() => setSidebarOpen((v) => !v)}

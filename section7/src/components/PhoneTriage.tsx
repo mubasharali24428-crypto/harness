@@ -219,9 +219,9 @@ export function PhoneTriage({
   if (readsStorage && !hydrated) {
     return (
       <section
+        className="phone-triage"
         aria-labelledby="phone-triage-h"
         data-testid="phone-triage"
-        style={{ width: "100%", maxWidth: 480, margin: "0 auto" }}
       >
         <h2
           id="phone-triage-h"
@@ -237,9 +237,9 @@ export function PhoneTriage({
   if (!resolvedToken) {
     return (
       <section
+        className="phone-triage"
         aria-labelledby="phone-triage-h"
         data-testid="phone-triage"
-        style={{ width: "100%", maxWidth: 480, margin: "0 auto" }}
       >
         <h2 id="phone-triage-h">{strings.title}</h2>
         <EmptyState title={strings.emptyTitle} body="Sign in to see pending approvals." />
@@ -249,9 +249,9 @@ export function PhoneTriage({
 
   return (
     <section
+      className="phone-triage"
       aria-labelledby="phone-triage-h"
       data-testid="phone-triage"
-      style={{ width: "100%", maxWidth: 480, margin: "0 auto" }}
     >
       <h2
         id="phone-triage-h"

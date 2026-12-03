@@ -12,12 +12,9 @@ import { useCallback, useEffect, useState } from "react";
 // extension; Next's compiler accepts this import too, so one source fits both.
 import * as React from "react";
 import AppShell from "@/components/AppShell";
-import { WorkingArea } from "@/components/WorkingArea";
-import { ChangeReview } from "@/components/ChangeReview";
 import { RunColumn } from "@/components/workspace/RunColumn";
 import { RunStatusHeader } from "@/components/workspace/RunStatusHeader";
-import { ReviewPane } from "@/components/workspace/ReviewPane";
-import { RunEvidence } from "@/components/workspace/RunEvidence";
+import { RunSidePaneBody } from "@/components/workspace/RunSidePaneBody";
 import { PresenceAvatars } from "@/components/workspace/PresenceAvatars";
 import { useRun } from "@/components/workspace/useRun";
 import { Composer, COMPOSER_INPUT_ID } from "@/components/workspace/Composer";
@@ -25,9 +22,10 @@ import { PlanPin } from "@/components/workspace/PlanPin";
 import { InlineApprovals, NextStepBox } from "@/components/workspace/RunPrompts";
 import { LearnedRuleOffer } from "@/components/workspace/LearnedRuleOffer";
 import { PANES, paneFromSearch, searchWithPane, type PaneId } from "@/components/workspace/panes";
-import { showChangeReview, type DiffScope } from "@/lib/diffScope";
+import type { DiffScope } from "@/lib/diffScope";
 import { ErrorState, LoadingState } from "@/components/States";
-import { Button } from "@/components/ui";
+import { Button, Sheet } from "@/components/ui";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
 import { clampPaneWidth, PANE_DEFAULT } from "@/lib/shellNav";
 import { useEventStream } from "@/lib/useEventStream";
 import { countdownSeconds } from "@/lib/runTranscript";
@@ -37,11 +35,7 @@ import { loadSession } from "@/lib/auth";
 // (Next route modules may export ONLY the default). The page keeps the data
 // fetch; rendering helpers live with the component that uses them.
 import { pauseOrResumeRun, runSettled } from "../../../../runs/runsApi";
-import { RunDetailAggregate } from "./runDetailAggregate";
-import { ScopeRequestSection } from "./scopeRequestSection";
-import { SynthesisSection } from "./synthesisPanel";
 import { SharedRunPanel } from "./sharedRunPanel";
-import { SessionSixWorkbench } from "./sessionSixWorkbench";
 import { GuidedDemoTour } from "@/components/GuidedDemoTour";
 import { HandoffWaitBlock } from "@/components/workspace/HandoffWaitBlock";
 import { LeaderWaitBlock } from "@/components/workspace/LeaderWaitBlock";
@@ -168,6 +162,9 @@ export default function RunDetailPage({
 
   const terminal = runSettled(agg);
   const control = agg?.state === "executing" ? "pause" : agg?.state === "paused" ? "resume" : null;
+  const narrow = useNarrowViewport();
+  const paneLabel = pane ? (PANES.find((p) => p.id === pane)?.label ?? "Side pane") : "";
+  const paneReady = Boolean(pane && agg && token && runId && projectId && role);
 
   return (
     <AppShell active="/runs" runId={runId}>
@@ -271,90 +268,107 @@ export default function RunDetailPage({
 
         {/* Always mounted: the Advanced section feeds stagedPending into the
             Terminal controls, which must be right even if it was never opened. */}
-        {pane && (
-          <div
-            className="ws-pane-resizer"
-            role="separator"
-            aria-orientation="vertical"
-            aria-label="Resize the side pane"
-            aria-valuenow={paneWidth}
-            aria-valuemin={320}
-            aria-valuemax={720}
-            tabIndex={0}
-            onPointerDown={startResize}
-            onKeyDown={(e) => {
-              if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-              e.preventDefault();
-              savePaneWidth(clampPaneWidth(paneWidth + (e.key === "ArrowLeft" ? -20 : 20)));
-            }}
-          />
-        )}
-        <aside className="ws-pane" hidden={!pane} aria-label={PANES.find((p) => p.id === pane)?.label ?? "Side pane"}>
-          <div className="ws-pane-head">
-            <h2 className="ws-pane-title">{PANES.find((p) => p.id === pane)?.label}</h2>
-            <button type="button" className="ws-pane-close" aria-label="Close the pane" onClick={() => selectPane(null)}>
-              ✕
-            </button>
+        {paneReady && runId && view.status === "ready" && pane !== "advanced" ? (
+          <div hidden>
+            <SharedRunPanel
+              runId={runId}
+              projectId={projectId ?? undefined}
+              onStagedPendingChange={setStagedPending}
+            />
           </div>
+        ) : null}
 
-          {pane === "diff" && (
-            <>
-              {agg && token && (
-                <ReviewPane view={view} token={token} role={role} projectId={projectId} runKey={runId}
-                  onDiffScopeChange={setDiffScope} />
-              )}
-              {projectId && token && showChangeReview(pane, diffScope) && (
-                <ChangeReview projectId={projectId} token={token} quietWhenEmpty={Boolean(agg?.prId)} />
-              )}
-            </>
-          )}
-
-          {pane === "plan" && runId && token && (
-            // Approve, Reject, Edit and Start live on the pinned plan above the composer.
-            <SessionSixWorkbench runId={runId} token={token} />
-          )}
-
-          {pane === "terminal" && projectId && runId && (
-            <>
-              <WorkingArea projectId={projectId} runId={runId} stagedPending={stagedPending}
-                onScopeRequest={setScopePath} />
-              {scopePath !== null && token && (
-                <ScopeRequestSection runId={runId} token={token} requestedPath={scopePath}
-                  onClose={() => setScopePath(null)} />
-              )}
-            </>
-          )}
-
-          {pane === "evidence" && runId && (
-            <>
-              {agg && token && <RunEvidence agg={agg} token={token} />}
-              {agg && (
-                <RunDetailAggregate agg={agg} now={Date.now()} conn={view.stale ? "reconnecting" : "polling"}
-                  timelineLive={!terminal} />
-              )}
-              {/* W28: read-only delegated-children review; reveals itself only for a run with children. */}
-              {token && <SynthesisSection runId={runId} token={token} />}
-              {projectId && (
-                <p className="ws-evidence-links">
-                  <a className="ws-foot-link" href={`/projects/${projectId}/runs/${runId}/report`}>Read-only report →</a>
-                  <a className="ws-foot-link" href={`/projects/${projectId}/runs/${runId}/checkpoints`}>Checkpoints →</a>
-                  <a className="ws-foot-link" href={`/projects/${projectId}/tree`}>Repository files →</a>
-                  <a className="ws-foot-link" href={`/projects/${projectId}/planning`}>Assignment planning →</a>
-                </p>
-              )}
-            </>
-          )}
-
-          <div hidden={pane !== "advanced"}>
-            {runId && view.status === "ready" && (
-              <SharedRunPanel
-                runId={runId}
-                projectId={projectId ?? undefined}
-                onStagedPendingChange={setStagedPending}
+        {narrow ? (
+          <Sheet
+            open={Boolean(pane)}
+            onOpenChange={(open) => {
+              if (!open) selectPane(null);
+            }}
+            title={paneLabel}
+            side="bottom"
+            testId="run-pane-sheet"
+          >
+            <div className="ws-pane-sheet-body" data-testid="run-pane-sheet-body">
+              {paneReady && pane === "advanced" && runId ? (
+                <SharedRunPanel
+                  runId={runId}
+                  projectId={projectId ?? undefined}
+                  onStagedPendingChange={setStagedPending}
+                />
+              ) : null}
+              {paneReady && pane !== "advanced" && pane ? (
+                <RunSidePaneBody
+                  pane={pane}
+                  view={view}
+                  agg={agg!}
+                  token={token!}
+                  role={role!}
+                  projectId={projectId!}
+                  runId={runId!}
+                  diffScope={diffScope}
+                  setDiffScope={setDiffScope}
+                  stagedPending={stagedPending}
+                  scopePath={scopePath}
+                  setScopePath={setScopePath}
+                  terminal={terminal}
+                />
+              ) : null}
+            </div>
+          </Sheet>
+        ) : (
+          <>
+            {pane && (
+              <div
+                className="ws-pane-resizer"
+                role="separator"
+                aria-orientation="vertical"
+                aria-label="Resize the side pane"
+                aria-valuenow={paneWidth}
+                aria-valuemin={320}
+                aria-valuemax={720}
+                tabIndex={0}
+                onPointerDown={startResize}
+                onKeyDown={(e) => {
+                  if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+                  e.preventDefault();
+                  savePaneWidth(clampPaneWidth(paneWidth + (e.key === "ArrowLeft" ? -20 : 20)));
+                }}
               />
             )}
-          </div>
-        </aside>
+            <aside className="ws-pane ws-pane-aside" hidden={!pane} aria-label={paneLabel}>
+              <div className="ws-pane-head">
+                <h2 className="ws-pane-title">{paneLabel}</h2>
+                <button type="button" className="ws-pane-close" aria-label="Close the pane" onClick={() => selectPane(null)}>
+                  ✕
+                </button>
+              </div>
+              {paneReady && pane === "advanced" && runId ? (
+                <SharedRunPanel
+                  runId={runId}
+                  projectId={projectId ?? undefined}
+                  onStagedPendingChange={setStagedPending}
+                />
+              ) : null}
+              {paneReady && pane !== "advanced" && pane ? (
+                <RunSidePaneBody
+                  pane={pane}
+                  view={view}
+                  agg={agg!}
+                  token={token!}
+                  role={role!}
+                  projectId={projectId!}
+                  runId={runId!}
+                  diffScope={diffScope}
+                  setDiffScope={setDiffScope}
+                  stagedPending={stagedPending}
+                  scopePath={scopePath}
+                  setScopePath={setScopePath}
+                  terminal={terminal}
+                />
+              ) : null}
+            </aside>
+          </>
+        )}
       </div>
     </AppShell>
   );
