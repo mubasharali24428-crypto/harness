@@ -68,7 +68,9 @@ export default function DocsPage() {
   return (
     <main style={page}>
       <div style={shell}>
-        <h1 style={h1}>Documentation</h1>
+        <h1 style={h1} data-testid="docs-home">
+          Documentation
+        </h1>
         <p style={lead}>
           From a checkout to a governed run you can read back: log in, seed a run, inspect its
           steps, see the events and the audit row. These are the same commands the stack&apos;s own

@@ -63,7 +63,7 @@ export function CheckpointsPanel({
   }
 
   return (
-    <section style={panelStyle}>
+    <section style={panelStyle} data-testid="checkpoints-panel">
       <h2 style={headingStyle}>Checkpoints</h2>
       {error && <p style={{ color: "var(--red)", fontSize: 13 }}>{error}</p>}
       {!error && items === null && (

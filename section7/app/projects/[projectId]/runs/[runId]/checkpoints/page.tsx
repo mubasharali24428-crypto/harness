@@ -9,6 +9,7 @@ import { useRouter } from "next/navigation";
 import { loadSession } from "@/lib/auth";
 import AppShell from "@/components/AppShell";
 import { CheckpointsPanel } from "@/components/CheckpointsPanel";
+import { LoadingState } from "@/components/States";
 
 export default function CheckpointsPage({
   params,
@@ -31,11 +32,13 @@ export default function CheckpointsPage({
   return (
     <AppShell active="/runs" runId={runId}>
       <p><a className="ws-foot-link" href={`/projects/${projectId}/runs/${runId}?pane=evidence`}>← Back to the run</a></p>
-      <h1 style={{ fontSize: 18, marginBottom: 16 }}>
+      <h1 style={{ fontSize: 18, marginBottom: 16 }} data-testid="checkpoints-page">
         Checkpoints{" "}
         <span style={{ color: "var(--muted)", fontWeight: 400 }}>· run {runId}</span>
       </h1>
-      {!token ? null : <CheckpointsPanel projectId={projectId} token={token} />}
+      {!token ? <LoadingState label="Loading session…" rows={2} /> : (
+        <CheckpointsPanel projectId={projectId} token={token} />
+      )}
     </AppShell>
   );
 }

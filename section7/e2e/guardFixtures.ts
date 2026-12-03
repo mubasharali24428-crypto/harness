@@ -492,6 +492,73 @@ export function watchHydration(page: Page): string[] {
   return errors;
 }
 
+/** E9: spend dashboard with headline, model bars, by-day chart, and CSV rows. */
+export async function installE9SpendFixture(page: Page) {
+  await page.route(/\/api\/v1\/models\/spend(\?.*)?$/, async (route) => {
+    await new Promise((r) => setTimeout(r, 80));
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      headers: cors(),
+      body: JSON.stringify({
+        totals: { inputTokens: 12_000, outputTokens: 34_000, costUsd: 4.56 },
+        byModel: [
+          { model: "stub-fast", costUsd: 3.1, tokens: 30_000 },
+          { model: "stub-deep", costUsd: 1.46, tokens: 16_000 },
+        ],
+        byDay: [
+          { day: "2026-11-28", costUsd: 1.2 },
+          { day: "2026-11-29", costUsd: 2.0 },
+          { day: "2026-12-01", costUsd: 1.36 },
+        ],
+      }),
+    });
+  });
+}
+
+const E9_CHECKPOINT = {
+  sha: "abc1234567890abcdef1234567890abcdef12",
+  message: "checkpoint: edit batch 1",
+  createdAt: "2026-12-01T12:00:00Z",
+  taskId: "run-0001",
+};
+
+/** E9: checkpoints list + diff text for the snapshots page. */
+export async function installE9CheckpointsFixture(page: Page, projectId = "p1") {
+  await page.route(
+    new RegExp(`/api/v1/sandbox/${projectId}/checkpoints/[^/]+/diff`),
+    (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: "text/plain",
+        headers: cors(),
+        body: "diff --git a/src/retry.py b/src/retry.py\n--- a/src/retry.py\n+++ b/src/retry.py\n",
+      }),
+  );
+  await page.route(new RegExp(`/api/v1/sandbox/${projectId}/checkpoints(\\?.*)?$`), (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      headers: cors(),
+      body: JSON.stringify({ items: [E9_CHECKPOINT] }),
+    }),
+  );
+}
+
+/** E9: register spend + checkpoint mocks (tree uses installTreeFixture). */
+export async function installE9HouseFixtures(page: Page, projectId = "p1") {
+  await installE9SpendFixture(page);
+  await installE9CheckpointsFixture(page, projectId);
+}
+
+export async function installSessionWithProject(context: BrowserContext, theme: "dark" | "light") {
+  await installSession(context, theme);
+  await context.addInitScript(() => {
+    window.localStorage.setItem("harness.projectId", "p1");
+    window.localStorage.setItem("harness.runId", "run-0001");
+  });
+}
+
 export async function installCls(page: Page) {
   await page.addInitScript(() => {
     const w = window as unknown as { __cls: number; __clsSources: unknown[] };
