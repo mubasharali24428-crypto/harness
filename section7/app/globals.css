@@ -1789,6 +1789,7 @@ a[href] {
 }
 
 .ws-commands .off { color: var(--muted); }
+.ws-commands .sel { color: var(--text); background: var(--panel-2); border-radius: 6px; }
 .ws-sent li { display: flex; flex-direction: column; border-left: 2px solid var(--border); padding-left: var(--space-2); }
 .ws-sent-status { font-size: var(--text-xs); color: var(--muted); }
 

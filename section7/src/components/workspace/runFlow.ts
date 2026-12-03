@@ -16,6 +16,13 @@ export const COMMANDS = [
   { name: "pause", hint: "Pause the agent", ok: (s: string) => s === "executing", why: "the run is not executing" },
   { name: "resume", hint: "Resume a paused run", ok: (s: string) => s === "paused" || s === "blocked", why: "the run is not paused" },
   { name: "stop", hint: "Stop the run", ok: (s: string) => LIVE.has(s), why: "the run is not active" },
+  // E4: the rest of the menu. retry/checkpoint are honoured by the engine's own
+  // controls; model/effort open the picker; help lists the menu.
+  { name: "retry", hint: "Retry the run from its last checkpoint", ok: (s: string) => s === "failed" || s === "blocked", why: "only a failed or blocked run can be retried" },
+  { name: "checkpoint", hint: "Record a checkpoint of the workspace", ok: (s: string) => LIVE.has(s), why: "the run is not active" },
+  { name: "model", hint: "Change the model for this team", ok: () => true, why: "" },
+  { name: "effort", hint: "Change the reasoning effort", ok: () => true, why: "" },
+  { name: "help", hint: "Show the commands", ok: () => true, why: "" },
 ] as const;
 
 export type CommandName = (typeof COMMANDS)[number]["name"];
@@ -40,6 +47,61 @@ export function parseDraft(draft: string, state: string | null): ComposerAction 
     return { kind: "error", message: `/${command.name} does nothing now: ${state === null ? "there is no run yet" : command.why}.` };
   }
   return { kind: "command", name: command.name };
+}
+
+/** E4: the trailing "@partial" the caret sits in, or null. A mention token
+ *  starts at "@" and runs to whitespace, so "@src/ret" yields "src/ret". */
+export function activeMention(draft: string, caret = draft.length): { start: number; partial: string } | null {
+  const before = draft.slice(0, caret);
+  const at = before.lastIndexOf("@");
+  if (at < 0) return null;
+  const partial = before.slice(at + 1);
+  if (/\s/.test(partial)) return null;
+  return { start: at, partial };
+}
+
+/** E4: replace the trailing mention with the chosen path. */
+export function applyMention(draft: string, path: string, caret = draft.length): string {
+  const hit = activeMention(draft, caret);
+  if (!hit) return draft;
+  return draft.slice(0, hit.start) + "@" + path + " " + draft.slice(caret);
+}
+
+/** E4: fuzzy subsequence match used to rank file suggestions. */
+export function mentionScore(path: string, partial: string): number {
+  const p = partial.toLowerCase();
+  if (!p) return 0;
+  const v = path.toLowerCase();
+  let at = -1;
+  for (const ch of p) {
+    const hit = v.indexOf(ch, at + 1);
+    if (hit < 0) return -1;
+    at = hit;
+  }
+  return at + 1;
+}
+
+export function rankMentions(paths: string[], partial: string, cap = 8): string[] {
+  if (!partial) return paths.slice(0, cap);
+  return paths
+    .map((path, index) => ({ path, index, score: mentionScore(path, partial) }))
+    .filter((x) => x.score >= 0)
+    .sort((a, b) => a.score - b.score || a.index - b.index)
+    .slice(0, cap)
+    .map((x) => x.path);
+}
+
+/** E4: per-viewer input history. ↑ in an empty composer walks back through it. */
+export function historyStep(history: string[], index: number, key: "ArrowUp" | "ArrowDown"): number {
+  if (history.length === 0) return -1;
+  if (key === "ArrowUp") return Math.min(history.length - 1, index + 1);
+  return Math.max(-1, index - 1);
+}
+
+export function pushHistory(history: string[], text: string, limit = 50): string[] {
+  const trimmed = text.trim();
+  if (!trimmed) return history;
+  return [trimmed, ...history.filter((h) => h !== trimmed)].slice(0, limit);
 }
 
 export interface NextStep {

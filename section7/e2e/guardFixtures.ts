@@ -46,6 +46,17 @@ export const DEMO_RUNS = Array.from({ length: 10 }, (_, i) => ({
 }));
 
 /** E2-only overrides, registered AFTER installMocks so they win. */
+export async function installTreeFixture(page: Page) {
+  await page.route(/\/api\/v1\/sandbox\/[^/]+\/tree(\?.*)?$/, (route) => route.fulfill({
+    status: 200, contentType: "application/json", headers: cors(),
+    body: JSON.stringify({ path: "", entries: [
+      { name: "src", type: "dir", size: 0 },
+      { name: "retry.py", type: "file", size: 120 },
+      { name: "README.md", type: "file", size: 80 },
+    ] }),
+  }));
+}
+
 export async function installRunDetailFixture(page: Page) {
   await page.route(/\/api\/v1\/orchestrator\/runs\/run-\d+$/, (route) => {
     const id = new URL(route.request().url()).pathname.split("/").pop() as string;
@@ -107,7 +118,15 @@ export function bodyFor(path: string): unknown {
   if (path.includes("/api/v1/billing/state")) return { plan: "free", tier: "free" };
   if (path.includes("/api/v1/billing/plan")) return { tiers: [] };
   if (path.includes("/api/v1/notifications")) return { items: [], unread: 0 };
-  return { items: [], total: 0, count: 0, runs: [], projects: [], keys: [] };
+  return { items: [], total: 0, count: 0, runs: [], projects: [], keys: [],
+    approvals: [], participants: [], members: [], conflicts: [], events: [], reopened: [],
+    deliveredUpTo: 0, placements: [], proposal: { placements: [] },
+    control: { isHolder: false, holderUserId: null, leaseExpiresAt: null, queue: [] },
+    data: { conflicts: [] }, session: { ownerUserId: "user-ada", participants: [] },
+    isHolder: false, holderUserId: null, leaseExpiresAt: null, queue: [],
+    ownerUserId: "user-ada",
+    viewer: { userId: "user-ada", isHolder: false, canAcquire: false, canRequest: false, canSuggest: false, queuePosition: null },
+    suggestions: [], instructions: [], notes: [], tasks: [] };
 }
 
 export async function installMocks(page: Page) {
