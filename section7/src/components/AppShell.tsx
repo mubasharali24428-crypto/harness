@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 // Classic JSX transform (vitest/esbuild) needs React in scope for the .tsx
 // extension; Next's compiler accepts this import too, so one source fits both.
@@ -11,7 +11,9 @@ import { formatRelativeTime, formatTimestamp } from "@/lib/format";
 import { needsYouAction, needsYouHref } from "@/lib/triage";
 import { stateLabel } from "../../app/runs/runsApi";
 import { useRunList } from "@/components/workspace/useRunList";
-import { runRowTitle } from "@/components/workspace/runRows";
+import { groupRuns, runRowTitle } from "@/components/workspace/runRows";
+import { searchEmptyText, searchRuns, stepRowIndex, unreadRunIds } from "@/lib/shellNav";
+import { useEventStream } from "@/lib/useEventStream";
 // M14-F1b (raw-03 P2): skip-link behavior + the shared main-content landmark id.
 import { MAIN_CONTENT_ID, useSkipTarget } from "@/lib/focus";
 // Part 47: unread badge as a plain link (no sound, no popup); renders nothing without a session.
@@ -21,7 +23,7 @@ import CommandPalette from "@/components/CommandPalette";
 import { KeyTour } from "@/components/KeyTour";
 import { MENU, SETTINGS_PAGES } from "@/lib/commands";
 // E1: shell controls come from the design system (one face, one Toast region).
-import { Badge, Button, Select, TabNav, Toaster } from "@/components/ui";
+import { Badge, Button, Input, Select, TabNav, Toaster } from "@/components/ui";
 
 // R2: the sidebar is the run list. Everything that used to be a nav
 // destination lives in this footer menu and in the command palette.
@@ -35,6 +37,26 @@ const GROUPS = [
 
 // False for the first page of a visit, so a fresh load keeps the browser's own focus order.
 let arrivedByNavigation = false;
+
+// E2: per-viewer client state. Event timestamps come from the live event stream;
+// last-viewed times are stored in this browser only (never sent to the server).
+const EVENTS_KEY = "harness.runEvents";
+const VIEWED_KEY = "harness.runViewed";
+function readStore(key: string): Record<string, string> {
+  if (typeof window === "undefined") return {};
+  try {
+    return JSON.parse(window.localStorage.getItem(key) ?? "{}") as Record<string, string>;
+  } catch {
+    return {};
+  }
+}
+function writeStore(key: string, value: Record<string, string>): void {
+  try {
+    window.localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Storage can be unavailable (private mode); the in-memory state still works.
+  }
+}
 
 export default function AppShell({
   children,
@@ -69,6 +91,10 @@ export default function AppShell({
   // This boolean is the ONLY new JS in the shell — everything else about the
   // responsive behavior is pure CSS media queries in app/globals.css.
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
+  const [query, setQuery] = useState("");
+  const [lastEvents, setLastEvents] = useState<Record<string, string>>(() => readStore(EVENTS_KEY));
+  const [lastViewed, setLastViewed] = useState<Record<string, string>>(() => readStore(VIEWED_KEY));
   useEffect(() => {
     if (!getToken()) {
       router.push("/login");
@@ -94,8 +120,59 @@ export default function AppShell({
     return () => document.body.classList.remove("has-open-sidebar");
   }, [sidebarOpen]);
 
+  // E2: unread comes from client event timestamps, compared with this browser's
+  // last-visit time. No event timestamp exists on the runs DTO, so we use the
+  // real event stream rather than inventing one from createdAt.
+  const { events } = useEventStream(selected, getToken());
+  useEffect(() => {
+    if (events.length === 0) return;
+    setLastEvents((prev) => {
+      const next = { ...prev };
+      let changed = false;
+      for (const e of events) {
+        if (e.runId && (!next[e.runId] || e.ts > next[e.runId])) {
+          next[e.runId] = e.ts;
+          changed = true;
+        }
+      }
+      return changed ? next : prev;
+    });
+  }, [events]);
+  useEffect(() => writeStore(EVENTS_KEY, lastEvents), [lastEvents]);
+  useEffect(() => writeStore(VIEWED_KEY, lastViewed), [lastViewed]);
+  useEffect(() => {
+    if (!runId) return;
+    setLastViewed((prev) => ({ ...prev, [runId]: new Date().toISOString() }));
+  }, [runId]);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "b") {
+        e.preventDefault();
+        setCollapsed((v) => !v);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  const filteredRuns = useMemo(() => searchRuns(list.runs, query), [list.runs, query]);
+  const grouped = useMemo(() => groupRuns(filteredRuns), [filteredRuns]);
+  const unread = useMemo(
+    () => new Set(unreadRunIds(list.runs, lastEvents, lastViewed)),
+    [list.runs, lastEvents, lastViewed],
+  );
+  const projectOptions = useMemo(() => {
+    const options = projects.map((prj) => ({ value: prj.id, label: prj.name }));
+    // A demo-seeded project may not be in /projects yet: keep the switcher
+    // showing the current selection instead of a blank box.
+    if (selected && !options.some((o) => o.value === selected)) {
+      options.push({ value: selected, label: "This project" });
+    }
+    return options;
+  }, [projects, selected]);
+
   return (
-    <div className="shell">
+    <div className={`shell${collapsed ? " shell-collapsed" : ""}`}>
       {/* M14-F1b (raw-03 P2): skip link is the FIRST element of the shell so
           it is the very first Tab stop on every page. Hidden until focused
           (see .skip-link in globals.css); lands focus on the main region. */}
@@ -133,6 +210,15 @@ export default function AppShell({
           globals.css). */}
       <aside id="app-sidebar" className={`sidebar${sidebarOpen ? " open" : ""}`}>
         <div className="brand">HARNESS</div>
+        <button
+          type="button"
+          className="sidebar-collapse"
+          aria-expanded={!collapsed}
+          aria-label={collapsed ? "Expand sidebar (Command B)" : "Collapse sidebar (Command B)"}
+          onClick={() => setCollapsed((v) => !v)}
+        >
+          {collapsed ? "»" : "«"}
+        </button>
         <Select
           id="project-select"
           label="Project"
@@ -140,24 +226,50 @@ export default function AppShell({
           value={selected ?? ""}
           onChange={(e) => list.selectProject(e.target.value)}
           placeholder={projects.length === 0 ? "(no projects yet)" : undefined}
-          options={projects.map((prj) => ({ value: prj.id, label: prj.name }))}
+          options={projectOptions}
+        />
+        <Input
+          id="run-search"
+          label="Search loaded runs"
+          hideLabel
+          placeholder="Search loaded runs"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
         />
         <Link href="/" className={`nav-item${active === "/" ? " active" : ""}`}>
           New run
         </Link>
-        <div className="ws-groups" role="navigation" aria-label="Run list">
+        <div
+          className={`ws-groups${list.loaded ? "" : " is-loading"}`}
+          role="navigation"
+          aria-label="Run list"
+          onKeyDown={(e) => {
+            if (e.key !== "j" && e.key !== "k") return;
+            e.preventDefault();
+            const rows = Array.from((e.currentTarget as HTMLElement).querySelectorAll<HTMLAnchorElement>(".ws-row"));
+            const next = stepRowIndex(rows.indexOf(document.activeElement as HTMLAnchorElement), e.key, rows.length);
+            if (next >= 0) rows[next]?.focus();
+          }}
+        >
           {list.error ? (
             <p className="ws-group-empty" role="alert">
               The run list didn’t load: {list.error}{" "}
               <Button onClick={list.retry}>Try again</Button>
             </p>
           ) : !list.loaded ? (
-            <p className="ws-group-empty" role="status">
-              Loading runs…
-            </p>
+            <>
+              <p className="ws-group-empty" role="status">
+                Loading runs…
+              </p>
+              {Array.from({ length: 10 }, (_, i) => (
+                <div key={i} className="ws-row-skeleton" aria-hidden="true" />
+              ))}
+            </>
+          ) : query.trim() && filteredRuns.length === 0 ? (
+            <p className="ws-group-empty" role="status">{searchEmptyText(list.runs.length)}</p>
           ) : (
             GROUPS.map((g) => {
-              const items = list.groups[g.key];
+              const items = grouped[g.key];
               return (
                 <section key={g.key} className="ws-group" aria-labelledby={`ws-group-${g.key}`}>
                   <h2 id={`ws-group-${g.key}`} className="ws-group-label">
@@ -180,10 +292,17 @@ export default function AppShell({
                               className={`ws-row${run.id === runId ? " active" : ""}`}
                               aria-current={run.id === runId ? "page" : undefined}
                               title={goal ?? undefined}
+                              onMouseEnter={() => router.prefetch(needsYouHref(run))}
+                              onFocus={() => router.prefetch(needsYouHref(run))}
                             >
                               <span className="ws-row-title">{runRowTitle(goal)}</span>
                               <span className="ws-row-meta">
                                 <span className={`ws-dot ${run.status}`} aria-hidden="true" />
+                                {unread.has(run.id) && (
+                                  <span className="ws-unread" title="New activity since your last visit">
+                                    <span aria-hidden="true">●</span><span className="sr-only">New activity</span>
+                                  </span>
+                                )}
                                 {needsYouAction(run) ?? stateLabel(run.status)}
                                 <span aria-hidden="true">·</span>
                                 <time dateTime={when} title={formatTimestamp(when)}>

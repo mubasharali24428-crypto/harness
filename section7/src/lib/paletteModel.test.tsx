@@ -4,11 +4,13 @@
 // and accessible text asserted here are the ones the dialog renders.
 import { describe, expect, it, vi } from "vitest";
 import * as React from "react";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { expand, findAll, press, textOf } from "../../tests/support/elementTree";
 import { MENU, NAV_COMMANDS, SETTINGS_PAGES, shortcutText, stepShortcut } from "./commands";
-import { PALETTE_ACTIONS, paletteGroups, roleMay, type PaletteEntry } from "./paletteModel";
+import {
+  PALETTE_ACTIONS, fuzzyScore, paletteGroups, pushRecent, rankEntries, roleMay, type PaletteEntry,
+} from "./paletteModel";
 import { TOUR_KEYS } from "@/components/KeyTour";
 import { PaletteGroups } from "@/components/CommandPalette";
 
@@ -113,5 +115,45 @@ describe("role-gated actions", () => {
     expect(byId(null, "theme")).toBeTruthy();
     expect(all(null).some((e) => e.id === "signout")).toBe(false);
     expect(all(null, { canSignOut: true }).some((e) => e.id === "signout")).toBe(true);
+  });
+});
+
+describe("E2: recent, fuzzy and full route coverage", () => {
+  it("ranks subsequence matches and leaves non-matches behind", () => {
+    expect(fuzzyScore("All runs", "al runs")).toBeGreaterThan(0);
+    expect(fuzzyScore("All runs", "zz")).toBe(-1);
+    const ranked = rankEntries([{ value: "Team and invites" }, { value: "All runs" }], "runs");
+    expect(ranked[0].value).toBe("All runs");
+    expect(rankEntries([{ value: "b" }, { value: "a" }], "")).toEqual([{ value: "b" }, { value: "a" }]);
+  });
+
+  it("shows recent items once, at the top, and caps the remembered list", () => {
+    expect(pushRecent(["a", "b"], "b")).toEqual(["b", "a"]);
+    expect(pushRecent(["a", "b"], "c", 2)).toEqual(["c", "a"]);
+    const groups = paletteGroups("admin", { recentIds: ["settings-team", "runs"] });
+    expect(groups[0].heading).toBe("Recent");
+    expect(groups[0].entries.map((e) => e.id)).toEqual(["settings-team", "runs"]);
+    expect(groups.flatMap((g) => g.entries).filter((e) => e.id === "runs")).toHaveLength(1);
+  });
+
+  it("reaches every shipped product route", () => {
+    const appDir = join(__dirname, "../../app");
+    const pages = (dir: string, base = ""): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+      if (entry.isDirectory()) return pages(join(dir, entry.name), base + "/" + entry.name);
+      return entry.name === "page.tsx" ? [base || "/"] : [];
+    });
+    const internal = new Set(["/auth/sso/callback", "/notifications/unsubscribe", "/dev/ui"]);
+    const product = pages(appDir).filter((r) => !internal.has(r));
+    const workingHref = "/projects/p/runs/r";
+    const hrefs = new Set(all("admin", { workingHref }).map((e) => e.href));
+    const concrete: Record<string, string> = {
+      "/projects/[projectId]/runs/[runId]": workingHref,
+      "/projects/[projectId]/runs/[runId]/report": workingHref + "/report",
+      "/projects/[projectId]/runs/[runId]/checkpoints": workingHref + "/checkpoints",
+      "/projects/[projectId]/planning": "/projects/p/planning",
+      "/projects/[projectId]/tree": "/projects/p/tree",
+    };
+    expect(product.length).toBeGreaterThan(20);
+    expect(product.filter((r) => !hrefs.has(concrete[r] ?? r))).toEqual([]);
   });
 });

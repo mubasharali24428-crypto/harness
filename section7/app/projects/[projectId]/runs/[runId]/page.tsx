@@ -28,6 +28,8 @@ import { PANES, paneFromSearch, searchWithPane, type PaneId } from "@/components
 import { showChangeReview, type DiffScope } from "@/lib/diffScope";
 import { ErrorState, LoadingState } from "@/components/States";
 import { Button } from "@/components/ui";
+import { clampPaneWidth, PANE_DEFAULT } from "@/lib/shellNav";
+const PANE_WIDTH_KEY = "harness.paneWidth";
 import { loadSession } from "@/lib/auth";
 // W4 gate repair: the presentational aggregate moved to ./runDetailAggregate
 // (Next route modules may export ONLY the default). The page keeps the data
@@ -54,6 +56,7 @@ export default function RunDetailPage({
   // marker server-side.
   const [isDemoLanding, setIsDemoLanding] = useState(false);
   const [pane, setPane] = useState<PaneId | null>(null);
+  const [paneWidth, setPaneWidth] = useState<number>(PANE_DEFAULT);
   const [stagedPending, setStagedPending] = useState(false);
   // A tool denial names a path; the editor is opened by a person, never by the event.
   const [scopePath, setScopePath] = useState<string | null>(null);
@@ -61,6 +64,35 @@ export default function RunDetailPage({
   // decided), the snapshot history below it would repeat the same hunks.
   const [diffScope, setDiffScope] = useState<DiffScope | null>(null);
   useEffect(() => setDiffScope(null), [runId]);
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(PANE_WIDTH_KEY);
+      if (saved !== null) setPaneWidth(clampPaneWidth(Number(saved)));
+    } catch {
+      // Private mode: the default width still works.
+    }
+  }, []);
+  const savePaneWidth = (value: number) => {
+    setPaneWidth(value);
+    try {
+      window.localStorage.setItem(PANE_WIDTH_KEY, String(value));
+    } catch {
+      // In-memory width is enough for this visit.
+    }
+  };
+  const startResize = (e: React.PointerEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    const startX = e.clientX;
+    const start = paneWidth;
+    const move = (ev: PointerEvent) => setPaneWidth(clampPaneWidth(start + startX - ev.clientX));
+    const up = (ev: PointerEvent) => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      savePaneWidth(clampPaneWidth(start + startX - ev.clientX));
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+  };
 
   // Next 15 hands route params as a Promise; accept both shapes so tests can
   // construct the component without awaiting a fake Promise.
@@ -124,7 +156,10 @@ export default function RunDetailPage({
 
   return (
     <AppShell active="/runs" runId={runId}>
-      <div className={`ws-run${pane ? " with-pane" : ""}`}>
+      <div
+        className={`ws-run${pane ? " with-pane" : ""}`}
+        style={{ "--pane-width": `${paneWidth}px` } as React.CSSProperties}
+      >
         <div className="ws-centre">
           {isDemoLanding && (
             // M19-N4 honest marker: this run is REPLAYED RECORDING, not a live execution.
@@ -209,6 +244,24 @@ export default function RunDetailPage({
 
         {/* Always mounted: the Advanced section feeds stagedPending into the
             Terminal controls, which must be right even if it was never opened. */}
+        {pane && (
+          <div
+            className="ws-pane-resizer"
+            role="separator"
+            aria-orientation="vertical"
+            aria-label="Resize the side pane"
+            aria-valuenow={paneWidth}
+            aria-valuemin={320}
+            aria-valuemax={720}
+            tabIndex={0}
+            onPointerDown={startResize}
+            onKeyDown={(e) => {
+              if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+              e.preventDefault();
+              savePaneWidth(clampPaneWidth(paneWidth + (e.key === "ArrowLeft" ? 20 : -20)));
+            }}
+          />
+        )}
         <aside className="ws-pane" hidden={!pane} aria-label={PANES.find((p) => p.id === pane)?.label ?? "Side pane"}>
           <div className="ws-pane-head">
             <h2 className="ws-pane-title">{PANES.find((p) => p.id === pane)?.label}</h2>

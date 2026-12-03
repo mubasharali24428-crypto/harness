@@ -13,6 +13,8 @@ import { groupRuns, type GroupedRuns } from "./runRows";
 
 export interface RunList {
   projects: ProjectDto[];
+  /** Loaded runs, for E2 client-side search (no extra fetch). */
+  runs: RunDto[];
   selectedProjectId: string | null;
   selectProject: (id: string) => void;
   groups: GroupedRuns;
@@ -80,5 +82,5 @@ export function useRunList(currentRunId: string | null = null): RunList {
   }, []);
   const retry = useCallback(() => setReloadKey((k) => k + 1), []);
 
-  return { projects, selectedProjectId, selectProject, groups, goals, loaded, error, retry };
+  return { projects, runs, selectedProjectId, selectProject, groups, goals, loaded, error, retry };
 }

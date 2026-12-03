@@ -79,6 +79,38 @@ samp,
   overflow-y: auto;
 }
 
+/* E2: collapsible sidebar (⌘B) and unread marker. The collapsed state only
+   applies on desktop; on phones the sidebar is already a drawer. */
+.sidebar-collapse {
+  align-self: flex-start;
+  min-width: 32px;
+  min-height: 32px;
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  background: var(--panel-2);
+  color: var(--text-2);
+  cursor: pointer;
+}
+@media (min-width: 901px) {
+  .shell-collapsed .sidebar {
+    width: 56px;
+    padding-inline: 8px;
+  }
+  .shell-collapsed .content {
+    margin-left: 56px;
+  }
+  .shell-collapsed .sidebar > :not(.brand):not(.sidebar-collapse) {
+    display: none;
+  }
+  .shell-collapsed .sidebar .brand {
+    font-size: 0;
+  }
+}
+.ws-unread {
+  color: var(--accent-strong);
+  margin-right: 4px;
+}
+
 .brand {
   display: flex;
   align-items: center;
@@ -991,6 +1023,14 @@ a[href] {
   padding: 2px var(--space-1);
 }
 
+.ws-groups.is-loading { min-height: 600px; }
+.ws-row-skeleton {
+  height: 44px;
+  border-radius: var(--radius-sm);
+  background: var(--panel-2);
+  margin-bottom: 2px;
+}
+
 .ws-rows {
   list-style: none;
   margin: 0;
@@ -1542,8 +1582,21 @@ a[href] {
 }
 
 .ws-run.with-pane {
-  grid-template-columns: minmax(0, 1fr) minmax(360px, 520px);
+  /* E2: the remembered per-viewer width replaces the fixed band. */
+  grid-template-columns: minmax(0, 1fr) 6px var(--pane-width, 460px);
 }
+
+.ws-pane-resizer {
+  width: 6px;
+  min-height: 80px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--border-soft);
+  cursor: col-resize;
+  touch-action: none;
+}
+.ws-pane-resizer:hover,
+.ws-pane-resizer:focus-visible { background: var(--accent-strong); outline: none; }
 
 .ws-run .ws-centre { padding: 0; }
 
@@ -1610,6 +1663,7 @@ a[href] {
 
 @media (max-width: 900px) {
   .ws-run.with-pane { grid-template-columns: minmax(0, 1fr); }
+  .ws-pane-resizer { display: none; }
 
   /* One thing at a time on a phone: an open pane replaces the step column;
      the header and the pane buttons stay. */
@@ -1812,3 +1866,8 @@ a[href] {
 .ny-meta { font-size: var(--text-xs); color: var(--muted); font-variant-numeric: tabular-nums; }
 .ny-kind { color: var(--text-2); font-weight: 600; }
 .ny-open { flex: none; text-decoration: none; }
+
+/* E2: the collapse control is desktop-only; phones already use a drawer. */
+@media (max-width: 900px) {
+  .sidebar-collapse { display: none; }
+}

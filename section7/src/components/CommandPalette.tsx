@@ -3,14 +3,23 @@
 // U0 command palette: Cmd/Ctrl+K opens it, "g then letter" jumps straight to a section.
 // cmdk supplies the dialog, focus trap, filtering and listbox semantics.
 import * as React from "react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Command } from "cmdk";
 import { isTypingTarget, stepShortcut } from "@/lib/commands";
-import { paletteGroups, type PaletteEntry, type PaletteGroup } from "@/lib/paletteModel";
+import { paletteGroups, pushRecent, rankEntries, type PaletteEntry, type PaletteGroup } from "@/lib/paletteModel";
 import { applyTheme, nextTheme, normalizeTheme } from "@/lib/theme";
 
 const KBD = "rounded border border-border bg-panel-2 px-1.5 py-0.5 font-mono text-[11px] text-muted";
+const RECENT_KEY = "harness.paletteRecent";
+function readRecent(): string[] {
+  try {
+    const value = JSON.parse(window.localStorage.getItem(RECENT_KEY) ?? "[]") as unknown;
+    return Array.isArray(value) ? value.filter((x): x is string => typeof x === "string") : [];
+  } catch {
+    return [];
+  }
+}
 
 export interface PaletteProject {
   id: string;
@@ -79,6 +88,8 @@ export default function CommandPalette({
 }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
+  const [search, setSearch] = useState("");
+  const [recentIds, setRecentIds] = useState<string[]>(() => readRecent());
   const pending = useRef(false);
 
   useEffect(() => {
@@ -119,10 +130,21 @@ export default function CommandPalette({
     setOpen(false);
     fn();
   };
-  const groups = paletteGroups(role, {
-    workingHref, projects, selectedProject, canSwitchProject: Boolean(onSelectProject), canSignOut: Boolean(onSignOut),
-  });
+  const groups = useMemo(() => paletteGroups(role, {
+    workingHref, projects, selectedProject, canSwitchProject: Boolean(onSelectProject),
+    canSignOut: Boolean(onSignOut), recentIds,
+  }).map((g) => ({ ...g, entries: rankEntries(g.entries, search) })),
+  [role, workingHref, projects, selectedProject, onSelectProject, onSignOut, recentIds, search]);
   const select = (e: PaletteEntry) => {
+    setRecentIds((prev) => {
+      const next = pushRecent(prev, e.id);
+      try {
+        window.localStorage.setItem(RECENT_KEY, JSON.stringify(next));
+      } catch {
+        // Storage may be unavailable; the session still gets recent items.
+      }
+      return next;
+    });
     if (e.href) return go(e.href);
     if (e.run === "theme") {
       return run(() => applyTheme(nextTheme(normalizeTheme(document.documentElement.dataset.theme) ?? "dark")));
@@ -157,6 +179,8 @@ export default function CommandPalette({
         contentClassName="fixed left-1/2 top-[18vh] z-[91] w-[min(560px,calc(100vw-32px))] -translate-x-1/2 overflow-hidden rounded-xl border border-border bg-panel shadow-2xl"
       >
         <Command.Input
+          value={search}
+          onValueChange={setSearch}
           placeholder="Where to?"
           className="w-full border-0 border-b border-border-soft bg-transparent px-4 py-3 text-[15px] text-text outline-none placeholder:text-muted"
         />

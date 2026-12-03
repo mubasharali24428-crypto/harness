@@ -53,6 +53,8 @@ export const OTHER_PAGES: Array<Pick<Command, "id" | "label" | "href" | "keyword
   { id: "demo", label: "Demo", href: "/demo", keywords: "replay sample" },
   { id: "docs", label: "Docs", href: "/docs", keywords: "help reference" },
   { id: "pricing", label: "Pricing", href: "/pricing", keywords: "plans" },
+  { id: "portal", label: "Read-only portal", href: "/portal", keywords: "guest report share" },
+  { id: "login", label: "Sign in", href: "/login", keywords: "login otp sign-in" },
 ];
 
 /** True when a key press belongs to the page, not to something the user is typing into. */

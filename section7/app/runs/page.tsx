@@ -279,7 +279,18 @@ export default function RunsPage() {
         />
       )}
 
-      {loading && !page && !error && <LoadingState label="Loading runs…" rows={5} />}
+      {/* E2: keep the card's height stable while the first page arrives so a
+          populated table does not push the page down (CLS ≤ 0.05 on /runs). */}
+      {loading && !page && !error && (
+        <section className="card" style={{ ...cardStyle, height: 482 }} aria-busy="true">
+          <LoadingState label="Loading runs…" rows={2} />
+          <div aria-hidden="true">
+            {Array.from({ length: 10 }, (_, i) => (
+              <div key={i} style={{ height: 36, borderBottom: "1px solid var(--border-soft)" }} />
+            ))}
+          </div>
+        </section>
+      )}
 
       {noResults && (
         <EmptyState
@@ -299,7 +310,7 @@ export default function RunsPage() {
         />
       )}
 
-      {!noResults && (
+      {!noResults && !(loading && !page && !error) && (
       <section className="card" style={cardStyle} aria-busy={loading}>
         <RunsTable runs={runs} now={now} projectNames={projectNames} />
 

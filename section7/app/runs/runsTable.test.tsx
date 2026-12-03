@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { RunDto } from "./runsApi";
-import { runDetailHref } from "./runsApi";
+import { runDetailHref, stateLabel } from "./runsApi";
 // M14-F1b (raw-03 P2): keyboard contract exports under test below.
 import { isRowActivateKey, RunsTable } from "./runsTable";
 
@@ -64,7 +64,8 @@ describe("RunsTable click-through rendering", () => {
   ])("shows the home action for %s", (status, action) => {
     const html = renderToStaticMarkup(<RunsTable runs={[run({ status })]} now={NOW} />);
     expect(html).toContain(action.replaceAll("'", "&#x27;"));
-    expect(html).toContain(status);
+    expect(html).toContain(stateLabel(status)); // E2: plain words, never raw state
+    expect(html).not.toContain(status);
   });
 
   it("uses the run's approval and block reason", () => {
@@ -80,7 +81,8 @@ describe("RunsTable click-through rendering", () => {
 
   it("does not invent a pending action for an unknown status", () => {
     const html = renderToStaticMarkup(<RunsTable runs={[run({ status: "unknown" })]} now={NOW} />);
-    expect(html).toContain("unknown");
+    expect(html).toContain("Unknown");
+    expect(html).not.toContain("unknown");
     expect(html).not.toContain("Approve or reject the plan");
   });
 

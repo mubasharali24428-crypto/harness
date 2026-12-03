@@ -23,6 +23,28 @@ const MEMBERS = [
 
 export const PRINCIPAL = { userId: "user-ada", teamId: "team-1", role: "admin" };
 
+export const DEMO_RUNS = Array.from({ length: 10 }, (_, i) => ({
+  id: `run-${String(i + 1).padStart(4, "0")}`,
+  projectId: "p1",
+  status: "executing",
+  goal: i === 0 ? "Fix the login bug" : `Improve report ${i + 1}`,
+  createdAt: "2026-12-01T00:00:00Z",
+  startedAt: "2026-12-01T00:01:00Z",
+  finishedAt: null,
+}));
+
+/** E2-only overrides, registered AFTER installMocks so they win. */
+export async function installRunsFixtures(page: Page) {
+  await page.route(/\/api\/v1\/orchestrator\/runs(\?.*)?$/, (route) => route.fulfill({
+    status: 200, contentType: "application/json",
+    headers: cors(), body: JSON.stringify({ items: DEMO_RUNS, nextCursor: null }),
+  }));
+  await page.route(/\/api\/v1\/projects(\?.*)?$/, (route) => route.fulfill({
+    status: 200, contentType: "application/json",
+    headers: cors(), body: JSON.stringify({ items: [{ id: "p1", name: "Demo project" }] }),
+  }));
+}
+
 export async function installSession(context: BrowserContext, theme: "dark" | "light") {
   await context.addInitScript((t) => {
     window.localStorage.setItem("harness.session", JSON.stringify({
@@ -102,11 +124,24 @@ export function watchHydration(page: Page): string[] {
 
 export async function installCls(page: Page) {
   await page.addInitScript(() => {
-    (window as unknown as { __cls: number }).__cls = 0;
+    const w = window as unknown as { __cls: number; __clsSources: unknown[] };
+    w.__cls = 0;
+    w.__clsSources = [];
     new PerformanceObserver((list) => {
       for (const entry of list.getEntries()) {
-        const shift = entry as PerformanceEntry & { hadRecentInput?: boolean; value: number };
-        if (!shift.hadRecentInput) (window as unknown as { __cls: number }).__cls += shift.value;
+        const shift = entry as PerformanceEntry & {
+          hadRecentInput?: boolean; value: number;
+          sources?: Array<{ node?: Element | null; previousRect: DOMRectReadOnly; currentRect: DOMRectReadOnly }>;
+        };
+        if (shift.hadRecentInput) continue;
+        w.__cls += shift.value;
+        if (shift.value > 0.005) {
+          w.__clsSources.push({ value: shift.value, sources: (shift.sources ?? []).map((s) => ({
+            cls: String(s.node?.className ?? "").slice(0, 80),
+            tag: s.node?.tagName ?? "",
+            from: [s.previousRect.y, s.previousRect.height], to: [s.currentRect.y, s.currentRect.height],
+          })) });
+        }
       }
     }).observe({ type: "layout-shift", buffered: true });
   });

@@ -47,11 +47,24 @@ export interface PaletteOptions {
   selectedProject?: string | null;
   canSwitchProject?: boolean;
   canSignOut?: boolean;
+  /** Entry ids this viewer chose recently, most recent first (E2). */
+  recentIds?: string[];
 }
 
 export function paletteGroups(role: string | null | undefined, o: PaletteOptions = {}): PaletteGroup[] {
+  // E2: sub-routes of the run the viewer is already on are reachable from the
+  // palette too, by extending the remembered working href (no invented ids).
+  const runBase = o.workingHref?.replace(/\/$/, "") ?? "";
+  const projectBase = runBase.split("/runs/")[0];
+  const contextPages: PaletteEntry[] = !runBase ? [] : [
+    { id: "run-report", label: "Read-only report of this run", value: "run report read only", href: runBase + "/report" },
+    { id: "run-checkpoints", label: "Checkpoints of this run", value: "run checkpoints snapshots", href: runBase + "/checkpoints" },
+    { id: "run-planning", label: "Assignment planning for this project", value: "project planning assignment", href: projectBase + "/planning" },
+    { id: "run-tree", label: "Repository files for this project", value: "project repository tree files", href: projectBase + "/tree" },
+  ];
   const goTo: PaletteEntry[] = [
     ...(o.workingHref ? [{ id: "working", label: "Working (current run)", value: "Working current run", href: o.workingHref }] : []),
+    ...contextPages,
     ...NAV_COMMANDS.map((c) => ({
       id: c.id,
       label: c.label,
@@ -88,5 +101,45 @@ export function paletteGroups(role: string | null | undefined, o: PaletteOptions
     });
   }
   groups.push({ heading: "Actions", entries: actions });
-  return groups;
+  if (!o.recentIds?.length) return groups;
+  // Recent entries move to their own group and are removed from the original
+  // one: an id appears once in the dialog, so tests and tab order stay sane.
+  const byId = new Map(groups.flatMap((g) => g.entries).map((e) => [e.id, e]));
+  const recent = o.recentIds.map((id) => byId.get(id)).filter((e): e is PaletteEntry => !!e).slice(0, 5);
+  if (recent.length === 0) return groups;
+  const recentIds = new Set(recent.map((e) => e.id));
+  return [
+    { heading: "Recent", entries: recent },
+    ...groups.map((g) => ({ ...g, entries: g.entries.filter((e) => !recentIds.has(e.id)) })),
+  ].filter((g) => g.entries.length > 0);
+}
+
+/** Subsequence match: every query character must appear in order. Used to
+ *  rank cmdk results before cmdk applies its own filtering. */
+export function fuzzyScore(value: string, query: string): number {
+  const q = query.trim().toLowerCase();
+  if (!q) return 0;
+  const v = value.toLowerCase();
+  let at = -1;
+  let score = 0;
+  for (const ch of q) {
+    const hit = v.indexOf(ch, at + 1);
+    if (hit < 0) return -1;
+    score += hit === at + 1 ? 2 : 1;
+    at = hit;
+  }
+  return score - q.length * 0.01; // prefix matches sort first
+}
+
+/** Stable ranking by fuzzy score; entries with no match keep their order. */
+export function rankEntries<T extends { value: string }>(entries: T[], query: string): T[] {
+  if (!query.trim()) return entries;
+  return entries
+    .map((entry, index) => ({ entry, index, score: fuzzyScore(entry.value, query) }))
+    .sort((a, b) => b.score - a.score || a.index - b.index)
+    .map((x) => x.entry);
+}
+
+export function pushRecent(ids: string[], id: string, limit = 8): string[] {
+  return [id, ...ids.filter((x) => x !== id)].slice(0, limit);
 }

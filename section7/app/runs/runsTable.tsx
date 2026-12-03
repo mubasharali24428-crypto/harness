@@ -12,7 +12,7 @@
 // wide viewports honest.
 
 import type { RunDto } from "./runsApi";
-import { runDetailHref, shortId } from "./runsApi";
+import { runDetailHref, shortId, stateLabel } from "./runsApi";
 import { formatRelativeTime, formatTimestamp } from "@/lib/format";
 import { needsYouAction } from "@/lib/triage";
 // Classic JSX transform (vitest/esbuild) needs React in scope for the .tsx
@@ -98,7 +98,7 @@ export function RunsTable({
                   unknown statuses degrade to the neutral blue pill. The
                   needs-you line names the action, so a row is readable
                   without opening it (U1 inbox rule). */}
-              <StatusPill status={r.status}>{r.status}</StatusPill>
+              <StatusPill status={r.status}>{stateLabel(r.status)}</StatusPill>
               {needsYouAction(r) ? (
                 <span
                   style={{
