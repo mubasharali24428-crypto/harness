@@ -83,11 +83,11 @@ describe("NeedsYouView: ready, empty and error states", () => {
     expect(textOf(rows[1])).toContain("Blocked:");
   });
 
-  it("empty says Nothing waiting and links to Runs; it has no Retry", () => {
+  it("empty teaches next steps and links to runs, demo, and onboarding; no Retry", () => {
     const { nodes } = tree({ status: "ready", items: [] });
     const text = nodes.map(textOf).join("");
     expect(text).toContain("Nothing waiting");
-    expect(links(nodes).map((a) => a.props.href)).toEqual(["/runs"]);
+    expect(links(nodes).map((a) => a.props.href)).toEqual(["/runs", "/demo?start=1", "/onboarding"]);
     expect(findAll(nodes, (n) => n.type === "button")).toHaveLength(0);
   });
 

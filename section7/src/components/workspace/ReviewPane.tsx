@@ -20,7 +20,8 @@ import { Button } from "@/components/ui";
 import { joinRun, sendRedirect } from "../../../app/projects/[projectId]/runs/[runId]/collabApi";
 import { takesEffectText } from "../../../app/projects/[projectId]/runs/[runId]/collabModel";
 import { composerMode } from "./runFlow";
-import { approveBlock, commentAsDirection, reviewRisks, type DiffComment } from "./reviewFlow";
+import { approveBlock, commentAsDirection, reviewRiskRows, reviewRisks, type DiffComment } from "./reviewFlow";
+import { ReviewRiskGrid } from "./ReviewRiskGrid";
 
 export function ReviewPane({ view, token, role, projectId = null, runKey, onDiffScopeChange }: {
   view: RunView;
@@ -76,7 +77,7 @@ export function ReviewPane({ view, token, role, projectId = null, runKey, onDiff
     if (!prId) return;
     let alive = true;
     listReviewComments(prId, token)
-      .then((c) => alive && setComments(c))
+      .then((c) => alive && setComments(Array.isArray(c) ? c : []))
       .catch(() => {}); // the list is a convenience; the diff and decision still work
     return () => {
       alive = false;
@@ -86,6 +87,7 @@ export function ReviewPane({ view, token, role, projectId = null, runKey, onDiff
   if (!agg) return null;
   const ready = reviewState === "ready" && review !== null && prId !== null;
   const facts = reviewVerdictFacts(reviewState === "ready" ? review : null, agg);
+  const riskRows = reviewRiskRows(ready ? review : null);
   const risks = reviewRisks(ready ? review : null);
   const blocked = approveBlock({ role, risks, acknowledged });
   const canDecide = approveBlock({ role, risks: [], acknowledged: true }) === null;
@@ -133,16 +135,16 @@ export function ReviewPane({ view, token, role, projectId = null, runKey, onDiff
 
   return (
     <div className="ws-review" data-testid="preview-review">
-      <section className="ws-verdict" aria-label="Verdict — recorded facts">
+      <section className="ws-verdict" aria-label="Verdict — recorded facts" data-testid="preview-verdict-section">
         <dl className="ws-verdict-grid">
           {facts.map((fact) => (
             <div key={fact.key} className={`ws-verdict-fact${fact.unknown ? " unknown" : ""}`} data-testid={`preview-verdict-${fact.key}`}>
               <dt>{fact.label}</dt>
               <dd>
                 {fact.value}
-                {fact.details.length > 0 ? (
+                {(fact.details ?? []).length > 0 ? (
                   <ul>
-                    {fact.details.map((d, i) => (
+                    {(fact.details ?? []).map((d, i) => (
                       <li key={i}>{d}</li>
                     ))}
                   </ul>
@@ -157,13 +159,17 @@ export function ReviewPane({ view, token, role, projectId = null, runKey, onDiff
       {ready && (
         <section className="ws-decide" aria-label="Your decision" data-testid="review-decide">
           <h3>Your decision</h3>
-          {risks.length > 0 && (
+          {(riskRows.length > 0 || risks.length > 0) && (
             <>
-              <ul data-testid="review-risks">
-                {risks.map((r) => (
-                  <li key={r}>{r}</li>
-                ))}
-              </ul>
+              {riskRows.length > 0 ? (
+                <ReviewRiskGrid risks={riskRows} />
+              ) : (
+                <ul data-testid="review-risks">
+                  {risks.map((r) => (
+                    <li key={r}>{r}</li>
+                  ))}
+                </ul>
+              )}
               {canDecide && (
                 <label>
                   <input type="checkbox" checked={acknowledged} onChange={(e) => setAcknowledged(e.target.checked)}
@@ -193,9 +199,9 @@ export function ReviewPane({ view, token, role, projectId = null, runKey, onDiff
           {decision && <p role="status">{decision}</p>}
           {status && <p role="status">{status}</p>}
           {error && <p role="alert">{error}</p>}
-          {comments.length > 0 && (
+          {(comments ?? []).length > 0 && (
             <>
-              <h3>Comments ({comments.length})</h3>
+              <h3>Comments {(comments ?? []).length}</h3>
               <ul data-testid="review-comments">
                 {comments.map((c) => (
                   <li key={c.id}>
@@ -211,7 +217,7 @@ export function ReviewPane({ view, token, role, projectId = null, runKey, onDiff
       <div ref={diffRef} data-testid="review-diff-observed" data-diff-counts={counts ? "true" : "false"}>
         <IterationDiffScope key={runKey ?? runId ?? ""} projectId={projectId} runId={runId} token={token} compact
           onDiffScopeChange={onScope} onIterationFiles={setIterationFiles}>
-          <DiffPane view={view} compact onComment={ready && canDecide ? comment : undefined} />
+          <DiffPane view={view} onComment={ready && canDecide ? comment : undefined} />
         </IterationDiffScope>
       </div>
     </div>

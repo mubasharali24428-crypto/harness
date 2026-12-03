@@ -42,6 +42,7 @@ import { ScopeRequestSection } from "./scopeRequestSection";
 import { SynthesisSection } from "./synthesisPanel";
 import { SharedRunPanel } from "./sharedRunPanel";
 import { SessionSixWorkbench } from "./sessionSixWorkbench";
+import { GuidedDemoTour } from "@/components/GuidedDemoTour";
 
 export default function RunDetailPage({
   params,
@@ -179,6 +180,7 @@ export default function RunDetailPage({
               REPLAY · a recorded session, clearly labeled. No provider keys, no live execution.
             </p>
           )}
+          {isDemoLanding ? <GuidedDemoTour onOpenPane={selectPane} /> : null}
 
           {agg && (
             // Operability slice 2: status first — goal, state, spend or "unknown", one next action.
@@ -288,11 +290,6 @@ export default function RunDetailPage({
               {agg && token && (
                 <ReviewPane view={view} token={token} role={role} projectId={projectId} runKey={runId}
                   onDiffScopeChange={setDiffScope} />
-              )}
-              {agg?.prId && (
-                <a className="ws-foot-link" href={`/review?pr=${encodeURIComponent(agg.prId)}`}>
-                  Approve or request changes →
-                </a>
               )}
               {projectId && token && showChangeReview(pane, diffScope) && (
                 <ChangeReview projectId={projectId} token={token} quietWhenEmpty={Boolean(agg?.prId)} />

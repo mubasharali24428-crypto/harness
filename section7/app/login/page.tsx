@@ -191,7 +191,7 @@ export default function Login() {
   }
 
   return (
-    <div style={{ display: "grid", placeItems: "center", minHeight: "100vh" }}>
+    <div style={{ display: "grid", placeItems: "center", minHeight: "100vh" }} data-testid="login-page">
       {sessionExpired && (
         // M12-E2: shown when the 401 interceptor bounces here with ?expired=1.
         // M16-X4: Notice(boxed) carries the banner face verbatim (role=alert).

@@ -71,7 +71,7 @@ export function RunStatusHeader({
           {stateLabel(state)}
         </span>
         <span aria-hidden="true">·</span>
-        <span data-field="spend" title="Metered spend for this run (cost ledger)">
+        <span data-field="spend" data-testid="run-spend" title="Metered spend for this run (cost ledger)">
           Spend {spend === "unknown" ? unknown : spend}
         </span>
         <span aria-hidden="true">·</span>

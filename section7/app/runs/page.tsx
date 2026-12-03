@@ -298,13 +298,20 @@ export default function RunsPage() {
           body={
             filtersActive
               ? "Nothing has run with this project and status. Clear the filters to see the full history."
-              : "Start from the Command Center: describe a goal, approve the plan, and the run shows up here with its cost and state."
+              : "Start from the Command Center: describe a goal, approve the plan, and the run shows up here with its cost and state. You can also watch the recorded demo or finish setup first."
           }
           action={
             filtersActive ? undefined : (
-              <a className="btn" href="/">
-                Open the Command Center
-              </a>
+              <div data-testid="runs-empty-next">
+                <a className="btn" href="/">
+                  Open the Command Center
+                </a>
+                <p className="ws-diff-note" style={{ marginTop: 10 }}>
+                  <a href="/demo?start=1">Watch the recorded demo</a>
+                  {" · "}
+                  <a href="/onboarding">Finish setup</a>
+                </p>
+              </div>
             )
           }
         />

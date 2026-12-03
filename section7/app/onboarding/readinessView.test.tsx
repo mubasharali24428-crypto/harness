@@ -25,7 +25,7 @@ describe("ReadinessCard", () => {
   it("names the failing component and says the project is not ready", () => {
     const html = renderToStaticMarkup(<ReadinessCard projectId="p1" report={STALE} error={null} />);
     expect(html).toContain('data-testid="readiness-check-worker"');
-    expect(html).toContain("worker-daemon");
+    expect(html).toContain("Run worker");
     expect(html).toContain("rejected the orchestrator");
     expect(html).toContain("Not ready");
     // unknown is shown as unknown, never as a pass

@@ -134,13 +134,18 @@ export default function OnboardingPage() {
 
   return (
     <AppShell active="/onboarding">
-      <h1>Onboarding</h1>
-      <p style={{ color: "var(--muted)", marginTop: 0 }}>
-        First-run checklist, in the frozen brief order. A step completes itself the moment its
-        real-world condition exists — connect GitHub, add a key, or start a run elsewhere and
-        this list catches up when you come back. Nothing here pretends progress: an unreadable
-        signal shows as unknown instead of done.
-      </p>
+      <header style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "baseline", justifyContent: "space-between" }}>
+        <div>
+          <h1 style={{ marginBottom: 4 }}>Onboarding</h1>
+          <p style={{ color: "var(--muted)", marginTop: 0, maxWidth: 640 }}>
+            Connect a provider key, pick a project, and start your first goal — or skip and come
+            back later; each step completes itself when its real condition exists.
+          </p>
+        </div>
+        <a href="/runs" className="btn" data-testid="onboarding-skip">
+          Skip for now
+        </a>
+      </header>
 
       {error && (
         <ErrorState

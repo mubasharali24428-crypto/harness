@@ -169,7 +169,7 @@ export function LandingView() {
               <a href="/login" style={{ ...primaryCta, padding: `${space.md}px ${space.xl * 2}px` }}>
                 Enter the harness
               </a>
-              <a href="/demo" style={{ ...navLink, padding: `${space.md}px ${space.xl * 2}px` }}>
+              <a href="/demo?start=1" data-testid="landing-demo-cta" style={{ ...navLink, padding: `${space.md}px ${space.xl * 2}px` }}>
                 Watch a recorded run
               </a>
             </div>
@@ -230,7 +230,7 @@ export function LandingView() {
               review and cost. Two clicks, no signup key required.
             </p>
             <div style={{ marginTop: space.xl }}>
-              <a href="/demo" style={{ ...primaryCta, padding: `${space.md}px ${space.xl * 2}px` }}>
+              <a href="/demo?start=1" data-testid="landing-demo-cta-closing" style={{ ...primaryCta, padding: `${space.md}px ${space.xl * 2}px` }}>
                 Watch the recorded run
               </a>
             </div>

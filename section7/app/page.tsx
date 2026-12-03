@@ -30,8 +30,9 @@ export default function Home() {
             focuses the list when nothing else holds focus. */}
         <NeedsYouList token={session.token} />
         <h1 className="ws-run-title">New run</h1>
-        <p className="ws-run-meta">
-          Describe the goal. The agent proposes a plan, and nothing runs before you approve it.
+        <p className="ws-run-meta" data-testid="home-next-hint">
+          Describe the goal. The agent proposes a plan, and nothing runs before you approve it. New
+          here? <a href="/onboarding">Finish setup</a> or <a href="/demo?start=1">watch the recorded demo</a> first.
         </p>
         <Composer runId={null} projectId={getProjectId()} token={session.token}
           role={session.principal.role} state={null} />

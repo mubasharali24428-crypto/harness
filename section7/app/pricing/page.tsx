@@ -80,8 +80,13 @@ const link: React.CSSProperties = {
 
 export default function PricingPage() {
   return (
-    <main style={page}>
+    <main style={page} data-testid="pricing-page">
       <div style={shell}>
+        <p style={{ margin: 0, marginBottom: space.md }}>
+          <a style={link} href="/">
+            ← Home
+          </a>
+        </p>
         <h1 style={h1}>Pricing</h1>
         <p style={lead}>
           Self-hosted: every tier runs the same stack on your infrastructure. A tier buys rights
@@ -194,12 +199,16 @@ export default function PricingPage() {
           </p>
         </div>
 
-        <p style={{ ...lead, marginTop: space.xl }}>
-          Start with the <a style={link} href="/docs">quickstart</a>, or go straight to{" "}
-          <a style={link} href="/login">
-            sign in
-          </a>
-          . Dollar amounts are under counsel review; nothing on this page is a quote.
+        <p style={{ ...lead, marginTop: space.xl }} data-testid="pricing-next">
+          New here?{" "}
+          <a style={link} href="/demo?start=1">
+            Watch the recorded demo
+          </a>{" "}
+          (clearly labelled replay, no API keys). Or read the{" "}
+          <a style={link} href="/docs">quickstart</a>,{" "}
+          <a style={link} href="/onboarding">finish setup</a>, or{" "}
+          <a style={link} href="/login">sign in</a>. Dollar amounts are under counsel review;
+          nothing on this page is a quote.
         </p>
       </div>
     </main>

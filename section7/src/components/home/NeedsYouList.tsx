@@ -62,8 +62,11 @@ export function NeedsYouView({ state, onRetry, onOpen, listRef }: NeedsYouViewPr
           </button>
         </div>
       ) : state.items.length === 0 ? (
-        <p className="ny-note">
-          Nothing waiting. <Link href="/runs">See all runs</Link>
+        <p className="ny-note" data-testid="needs-you-empty">
+          Nothing waiting on you — describe a goal in the composer below, or{" "}
+          <Link href="/runs">browse runs</Link>,{" "}
+          <Link href="/demo?start=1">watch the recorded demo</Link>, or{" "}
+          <Link href="/onboarding">finish setup</Link>.
         </p>
       ) : (
         <ul

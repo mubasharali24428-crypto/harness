@@ -57,14 +57,97 @@ export async function installTreeFixture(page: Page) {
   }));
 }
 
-export async function installRunDetailFixture(page: Page) {
+const GUARD_PR_ID = "pr-guard-1";
+
+const GUARD_UNIFIED_DIFF = [
+  "diff --git a/src/retry.py b/src/retry.py",
+  "--- a/src/retry.py",
+  "+++ b/src/retry.py",
+  "@@ -1,3 +1,4 @@",
+  " def retry():",
+  "-    return 1",
+  "+    return 2",
+  "@@ -8,3 +9,4 @@",
+  " def other():",
+  "-    return 0",
+  "+    return 3",
+  "diff --git a/README.md b/README.md",
+  "--- a/README.md",
+  "+++ b/README.md",
+  "@@ -1,2 +1,2 @@",
+  "-old",
+  "+new",
+].join("\n");
+
+const GUARD_PLAN = {
+  goal: "Fix the login bug",
+  steps: ["Read the auth module", "Patch retry logic"],
+};
+
+/** Run-page polls that must return real shapes (not the generic bodyFor stub). */
+export async function installRunCollabFixture(page: Page, runId = "run-0001", projectId = "p1") {
+  await page.route(`**/api/v1/orchestrator/runs/${runId}/presence`, (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      headers: cors(),
+      body: JSON.stringify({ mode: "off", notice: "", participants: [] }),
+    }),
+  );
+  await page.route(`**/api/v1/orchestrator/runs/${runId}/synthesis`, (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      headers: cors(),
+      body: JSON.stringify({ children: [], conflicts: [] }),
+    }),
+  );
+  await page.route(`**/api/v1/orchestrator/runs/${runId}/approvals`, (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      headers: cors(),
+      body: JSON.stringify({ approvals: [] }),
+    }),
+  );
+  await page.route(`**/api/v1/orchestrator/runs/${runId}/plan/versions`, (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      headers: cors(),
+      body: JSON.stringify({ versions: [], latestVersion: null }),
+    }),
+  );
+  await page.route(new RegExp(`/api/v1/sandbox/${projectId}/checkpoints(\\?.*)?$`), (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      headers: cors(),
+      body: JSON.stringify({ items: [] }),
+    }),
+  );
+}
+
+export async function installRunDetailFixture(page: Page, opts: { prId?: string | null; settled?: boolean } = {}) {
+  const prId = opts.prId === undefined ? null : opts.prId;
+  const settled = opts.settled === true;
+  await page.route(/\/api\/v1\/orchestrator\/runs\/run-\d+\/plan$/, (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      headers: cors(),
+      body: JSON.stringify(GUARD_PLAN),
+    }),
+  );
   await page.route(/\/api\/v1\/orchestrator\/runs\/run-\d+$/, (route) => {
     const id = new URL(route.request().url()).pathname.split("/").pop() as string;
     const body = id === "run-0001"
-      ? { runId: id, state: "executing", planId: "plan-1", planApproved: true, isHumanEditing: false,
-          executing: true, engineMode: "live", costUsd: 0.01, estimatedCostUsd: 0.02,
-          prId: null, url: null, steps: LONG_RUN_STEPS, budget: { degraded: false },
-          lifecycle: { phase: "executing", cancelConfirmed: false, mutationPossible: true, userStatus: "Working" } }
+      ? { runId: id, state: settled ? "completed" : "executing", planId: "plan-1", planApproved: true,
+          isHumanEditing: false, executing: !settled, engineMode: "replay", costUsd: settled ? 0.42 : 0.01,
+          estimatedCostUsd: settled ? 0.5 : 0.02, prId, url: prId ? "https://example.test/pull/1" : null,
+          steps: LONG_RUN_STEPS, budget: { degraded: false },
+          lifecycle: { phase: settled ? "completed" : "executing", cancelConfirmed: false, mutationPossible: !settled,
+            userStatus: settled ? "Done" : "Working" } }
       : { runId: id, state: "executing", planId: "plan-1", planApproved: true, isHumanEditing: false,
           executing: true, engineMode: "live", costUsd: 0.01, estimatedCostUsd: 0.02,
           prId: null, url: null, steps: [], budget: { degraded: false },
@@ -73,10 +156,106 @@ export async function installRunDetailFixture(page: Page) {
   });
 }
 
+/** E6: POST /demo/seed returns a completed replay graph (no live stack). */
+/** E6: onboarding checklist + signal probes return stable shapes. */
+export async function installOnboardingFixture(page: Page) {
+  await page.route("**/api/v1/onboarding/checklist", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      headers: cors(),
+      body: JSON.stringify({
+        items: [
+          { id: "connect_github", title: "Connect GitHub", description: "Link the repo.", done: false },
+          { id: "api_key_added", title: "Add a provider key", description: "Keys live in settings.", done: false },
+          { id: "first_run", title: "Start your first run", description: "Propose a goal on home.", done: false },
+          { id: "guided_demo", title: "Open the guided demo", description: "Recorded replay.", done: false },
+        ],
+      }),
+    }),
+  );
+  await page.route("**/api/v1/github/connection", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      headers: cors(),
+      body: JSON.stringify({ connected: false }),
+    }),
+  );
+  await page.route(/\/api\/v1\/keys(\?.*)?$/, (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      headers: cors(),
+      body: JSON.stringify({ items: [] }),
+    }),
+  );
+  await page.route(/\/api\/v1\/teams\/[^/]+\/members$/, (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      headers: cors(),
+      body: JSON.stringify({ items: [{ id: "m1" }] }),
+    }),
+  );
+}
+
+export async function installDemoSeedFixture(page: Page) {
+  await page.route("**/api/v1/orchestrator/demo/seed", async (route) => {
+    if (route.request().method() !== "POST") return route.continue();
+    await route.fulfill({
+      status: 201,
+      contentType: "application/json",
+      headers: cors(),
+      body: JSON.stringify({
+        projectId: "p1",
+        projectName: "Guard demo",
+        repoFullName: "local/demo-repo",
+        runId: "run-0001",
+        state: "completed",
+        planId: "plan-1",
+        prId: GUARD_PR_ID,
+        prUrl: "https://example.test/pull/1",
+        costUsd: 0.42,
+        replay: true,
+      }),
+    });
+  });
+}
+
+/** E5: review service returns a two-file diff for the guard run page. */
+export async function installReviewDiffFixture(page: Page, prId = GUARD_PR_ID) {
+  await page.route(`**/api/v1/reviews/${prId}`, (route) => {
+    if (route.request().method() !== "GET") return route.continue();
+    return route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      headers: cors(),
+      body: JSON.stringify({
+        prId,
+        prUrl: "https://example.test/pull/1",
+        reviewStatus: "pending",
+        approvedBy: null,
+        changedFiles: [
+          { path: "src/retry.py", additions: 1, deletions: 1 },
+          { path: "README.md", additions: 1, deletions: 1 },
+        ],
+        riskFlags: [],
+        testResults: [{ name: "npm test", status: "pass", pass_count: 1, fail_count: 0, summary: "" }],
+        summary: { sections: [{ label: "Summary", text: "Guard fixture." }] },
+        diff: GUARD_UNIFIED_DIFF,
+      }),
+    });
+  });
+  await page.route(`**/api/v1/reviews/${prId}/comments`, (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", headers: cors(), body: "[]" }),
+  );
+}
+
 export async function installRunsFixtures(page: Page) {
   await page.route(/\/api\/v1\/orchestrator\/runs(\?.*)?$/, (route) => route.fulfill({
     status: 200, contentType: "application/json",
-    headers: cors(), body: JSON.stringify({ items: DEMO_RUNS, nextCursor: null }),
+    headers: cors(), body: JSON.stringify({ items: DEMO_RUNS, nextCursor: null, total: DEMO_RUNS.length }),
   }));
   await page.route(/\/api\/v1\/projects(\?.*)?$/, (route) => route.fulfill({
     status: 200, contentType: "application/json",
@@ -95,6 +274,16 @@ export async function installSession(context: BrowserContext, theme: "dark" | "l
 }
 
 export function bodyFor(path: string): unknown {
+  if (/\/api\/v1\/orchestrator\/runs\/[^/]+\/presence$/.test(path)) {
+    return { mode: "off", notice: "", participants: [] };
+  }
+  if (/\/api\/v1\/orchestrator\/runs\/[^/]+\/synthesis$/.test(path)) {
+    return { children: [], conflicts: [] };
+  }
+  if (/\/api\/v1\/orchestrator\/runs\/[^/]+\/approvals$/.test(path)) {
+    return { approvals: [] };
+  }
+  if (/\/api\/v1\/orchestrator\/runs\/[^/]+\/plan$/.test(path)) return GUARD_PLAN;
   if (/\/api\/v1\/teams\/[^/]+\/members$/.test(path)) return { items: MEMBERS };
   if (/\/api\/v1\/teams\/[^/]+\/invites/.test(path)) return { items: [] };
   if (path.includes("/api/v1/models/spend")) {
@@ -114,6 +303,7 @@ export function bodyFor(path: string): unknown {
   if (path.includes("/api/v1/review-kpi/blind-approval")) {
     return { window: 100, minSample: 5, overall: bucket, byRendering: { technical: bucket } };
   }
+  if (/\/api\/v1\/reviews\/[^/]+\/comments$/.test(path)) return [];
   if (path.includes("/api/v1/onboarding/checklist")) return { items: [] };
   if (path.includes("/api/v1/billing/state")) return { plan: "free", tier: "free" };
   if (path.includes("/api/v1/billing/plan")) return { tiers: [] };

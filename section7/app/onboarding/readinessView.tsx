@@ -6,6 +6,7 @@
 // react-dom/server, like checklistView.tsx); the page owns the fetch.
 import * as React from "react";
 import type { ReadinessCheck, ReadinessReport } from "@/lib/api";
+import { readinessComponentLabel } from "./readinessLabels";
 
 const LABELS: Record<ReadinessCheck["status"], { text: string; pill: string; icon: string }> = {
   ok: { text: "OK", pill: "pill green", icon: "✅" },
@@ -56,7 +57,7 @@ export function ReadinessCard({
                   <span aria-hidden="true">{label.icon}</span> <strong>{c.check}</strong>{" "}
                   <span className={label.pill}>{label.text}</span>{" "}
                   <span style={{ color: "var(--muted)" }}>
-                    {c.component}: {c.detail}
+                    {readinessComponentLabel(c.component)}: {c.detail}
                   </span>
                 </li>
               );
