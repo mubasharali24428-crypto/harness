@@ -94,7 +94,7 @@ export function PrefsView(p: {
 
           {/* E1: the four-column table scrolls inside its own box at phone widths
               instead of pushing the whole page sideways (117 px at 375). */}
-          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Notification settings by event type, scrolls sideways">
+          <div className="table-scroll" tabIndex={0} role="region" aria-label="Notification settings by event type">
           <table style={{ width: "100%", fontSize: 13, margin: "8px 0" }}>
             <caption style={{ textAlign: "left", ...legend }}>By type of event</caption>
             <thead><tr><th scope="col" align="left">Type</th><th scope="col" align="left">In the app</th><th scope="col" align="left">Email</th><th scope="col" align="left">Result now</th></tr></thead>

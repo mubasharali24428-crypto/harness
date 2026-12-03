@@ -253,9 +253,9 @@ export function MembersTable({
       <thead>
         <tr>
           <th style={cellStyle}>Name</th>
+          <th style={cellStyle}>Role</th>
           <th style={cellStyle}>Email</th>
           <th style={cellStyle}>Type</th>
-          <th style={cellStyle}>Role</th>
           {isAdmin && <th style={cellStyle}>Actions</th>}
         </tr>
       </thead>
@@ -263,8 +263,6 @@ export function MembersTable({
         {members.map((m) => (
           <tr key={m.id}>
             <td style={cellStyle}>{m.displayName}</td>
-            <td style={cellStyle}>{m.email ?? "—"}</td>
-            <td style={cellStyle}>{m.memberType}</td>
             <td style={cellStyle}>
               {isAdmin && m.userId ? (
                 <select
@@ -290,6 +288,8 @@ export function MembersTable({
                 <StatusPill status={m.role}>{m.role}</StatusPill>
               )}
             </td>
+            <td style={cellStyle}>{m.email ?? "—"}</td>
+            <td style={cellStyle}>{m.memberType}</td>
             {isAdmin && (
               <td style={cellStyle}>
                 {!m.userId ? (

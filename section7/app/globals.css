@@ -714,6 +714,28 @@ ul {
     font-size: 15px;
   }
 
+  /* G1 (2026-12-03): data tables fit a 375 px screen. The base rule above
+     forces a 640 px table and a sideways scroll; on phones every column wraps
+     in place, so the state column is visible without panning. Native table
+     semantics (thead/tbody/row/cell roles) are untouched. */
+  .table-scroll {
+    overflow-x: hidden;
+  }
+  .table-scroll table {
+    min-width: 0;
+    table-layout: fixed;
+  }
+  .table-scroll th,
+  .table-scroll td {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    padding: 6px;
+  }
+  .table-scroll th:first-child,
+  .table-scroll td:first-child {
+    position: static;
+  }
+
   /* Comfortable tap targets on touch screens (≥44px hit area without
      changing the visual size of compact non-interactive badges). */
   .btn,

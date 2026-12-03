@@ -418,7 +418,7 @@ export default function GovernanceSettingsPage() {
               <Button type="submit" variant="primary">Create invitation</Button>
             </form>
             {inviteToken && <p role="status">One-time invite token: <code>{inviteToken}</code></p>}
-            <div style={{ overflowX: "auto" }}>
+            <div className="table-scroll" tabIndex={0} role="region" aria-label="Organization members and roles">
               <table>
                 <caption>Organization members and roles</caption>
                 <thead><tr><th scope="col">Email</th><th scope="col">Role</th><th scope="col">Expires</th><th scope="col">Change role</th></tr></thead>

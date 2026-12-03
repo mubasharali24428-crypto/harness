@@ -74,7 +74,9 @@ describe("member list and invites show email and role from the fixture", () => {
     const h = rosterHarness();
     const r = rows(h.render());
     expect(r).toHaveLength(3);
-    expect(cells(r[1]).slice(0, 2)).toEqual(["Bo", "bo@x.com"]);
+    // G1: Role is deliberately second on phones; the email moved to third.
+    expect(cells(r[1]).slice(0, 1)).toEqual(["Bo"]);
+    expect(cells(r[1])).toContain("bo@x.com");
     const select = findAll([r[1]], (n) => n.type === "select")[0];
     expect(select.props.value).toBe("engineer");
     expect(select.props["aria-label"]).toBe("Role for Bo");
