@@ -1065,7 +1065,8 @@ a[href] {
 
 .ws-foot-link {
   font-size: var(--text-xs);
-  color: var(--muted);
+  /* G2: --muted failed 4.5:1 on the portal footer in dark theme. */
+  color: var(--text);
   text-decoration: none;
 }
 

@@ -103,6 +103,7 @@ export default function PricingPage() {
 
         <h2 style={sectionTitle}>What varies by tier</h2>
         <div style={card}>
+          <div className="table-scroll" tabIndex={0} role="region" aria-label="Limits by tier">
           <table style={table}>
             <thead>
               <tr>
@@ -133,6 +134,7 @@ export default function PricingPage() {
               })}
             </tbody>
           </table>
+          </div>
           <p style={{ color: cssVar("muted"), fontSize: fontSize.xs, marginTop: space.md }}>
             An enforced cap is refused at the door: the 21st run of a day answers 402 with an
             upgrade prompt, and the index refuses to store past its ceiling. A declared limit has
@@ -142,6 +144,7 @@ export default function PricingPage() {
 
         <h2 style={sectionTitle}>Every deployment</h2>
         <div style={card}>
+          <div className="table-scroll" tabIndex={0} role="region" aria-label="Deployment limits">
           <table style={table}>
             <tbody>
               <tr>
@@ -166,6 +169,7 @@ export default function PricingPage() {
               </tr>
             </tbody>
           </table>
+          </div>
           <p style={{ color: cssVar("muted"), fontSize: fontSize.xs, marginTop: space.md }}>
             Concurrency is one deploy-wide setting, not a tier lever; raise it with the hardware.
           </p>
@@ -173,6 +177,7 @@ export default function PricingPage() {
 
         <h2 style={sectionTitle}>Team tier only</h2>
         <div style={card}>
+          <div className="table-scroll" tabIndex={0} role="region" aria-label="Team tier limits">
           <table style={table}>
             <tbody>
               {pricing.teamOnly.map((row) => (
@@ -183,6 +188,7 @@ export default function PricingPage() {
               ))}
             </tbody>
           </table>
+          </div>
           <p style={{ color: cssVar("muted"), fontSize: fontSize.xs, marginTop: space.md }}>
             These are refused with 403 PLAN_REQUIRED on any other plan — real gates, not marketing.
           </p>

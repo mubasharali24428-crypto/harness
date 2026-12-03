@@ -1,0 +1,121 @@
+/**
+ * G2 guard fixtures — one file, shared by every .guard.ts spec. Local
+ * production build only: no compose stack, no paid model, no real login.
+ * API origins are fulfilled from Node with a 400 ms delay (E1's fixture
+ * timing) and CORS headers so the browser never sees a cross-origin refusal.
+ */
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import type { BrowserContext, Page } from "@playwright/test";
+
+const manifest = JSON.parse(readFileSync(join(process.cwd(), ".next", "prerender-manifest.json"), "utf8"));
+// E1's static-route inventory: icon and Next's internal 404 are not product
+// routes. /dev/ui is kept to match E1's 26-route count (404 in production).
+export const ROUTES: string[] = Object.keys(manifest.routes)
+  .filter((r) => r !== "/icon.svg" && r !== "/_not-found")
+  .sort();
+export const SETTINGS_ROUTES = ROUTES.filter((r) => r.startsWith("/settings"));
+
+const MEMBERS = [
+  { id: "mem-1", userId: "user-ada", displayName: "Ada", email: "ada@example.dev", memberType: "human", role: "admin", createdAt: "2026-01-01T00:00:00Z" },
+  { id: "mem-2", userId: "user-bo", displayName: "Bo", email: "bo@example.dev", memberType: "human", role: "engineer", createdAt: "2026-01-02T00:00:00Z" },
+];
+
+export const PRINCIPAL = { userId: "user-ada", teamId: "team-1", role: "admin" };
+
+export async function installSession(context: BrowserContext, theme: "dark" | "light") {
+  await context.addInitScript((t) => {
+    window.localStorage.setItem("harness.session", JSON.stringify({
+      token: "g2-local",
+      principal: { userId: "user-ada", teamId: "team-1", role: "admin" },
+    }));
+    window.localStorage.setItem("harness.theme", t);
+  }, theme);
+}
+
+export function bodyFor(path: string): unknown {
+  if (/\/api\/v1\/teams\/[^/]+\/members$/.test(path)) return { items: MEMBERS };
+  if (/\/api\/v1\/teams\/[^/]+\/invites/.test(path)) return { items: [] };
+  if (path.includes("/api/v1/models/spend")) {
+    return {
+      totals: { inputTokens: 100, outputTokens: 50, costUsd: 0.01 },
+      byModel: [{ model: "stub", costUsd: 0.01, tokens: 150 }],
+      byDay: [{ day: "2026-12-01", costUsd: 0.01 }],
+    };
+  }
+  if (path.includes("/api/v1/models/catalog")) {
+    return [{ name: "local", kind: "local", label: "Local", protocol: "openai", models: ["stub"] }];
+  }
+  if (path.includes("/api/v1/models/prefs")) {
+    return { primaryModel: "stub", reviewerModel: "stub", reasoningEffort: "medium" };
+  }
+  const bucket = { decisions: 10, approvals: 8, withSignal: 8, blind: 0, unknownSignal: 0, rate: 0 };
+  if (path.includes("/api/v1/review-kpi/blind-approval")) {
+    return { window: 100, minSample: 5, overall: bucket, byRendering: { technical: bucket } };
+  }
+  if (path.includes("/api/v1/onboarding/checklist")) return { items: [] };
+  if (path.includes("/api/v1/billing/state")) return { plan: "free", tier: "free" };
+  if (path.includes("/api/v1/billing/plan")) return { tiers: [] };
+  if (path.includes("/api/v1/notifications")) return { items: [], unread: 0 };
+  return { items: [], total: 0, count: 0, runs: [], projects: [], keys: [] };
+}
+
+export async function installMocks(page: Page) {
+  await page.routeWebSocket(/\/api\/v1\/(ws|events|collab)/, (ws) => ws.close());
+  await page.route(/(localhost|127\.0\.0\.1):(8001|8002|8003|8004|8005|8006|8008)\//, async (route) => {
+    const url = new URL(route.request().url());
+    if (route.request().method() === "OPTIONS") {
+      await route.fulfill({ status: 204, headers: cors() });
+      return;
+    }
+    await new Promise((r) => setTimeout(r, 400));
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      headers: cors(),
+      body: JSON.stringify(bodyFor(url.pathname)),
+    });
+  });
+}
+
+function cors() {
+  return {
+    "access-control-allow-origin": "*",
+    "access-control-allow-headers": "*",
+    "access-control-allow-methods": "GET,POST,PUT,PATCH,DELETE,OPTIONS",
+  };
+}
+
+export function watchHydration(page: Page): string[] {
+  const errors: string[] = [];
+  page.on("console", (m) => {
+    if (m.type() !== "error") return;
+    const text = m.text();
+    if (/#418|hydrat|did not match|Text content does not match/i.test(text)) errors.push(text);
+  });
+  page.on("pageerror", (e) => {
+    const text = String(e);
+    if (/#418|hydrat|did not match/i.test(text)) errors.push(text);
+  });
+  return errors;
+}
+
+export async function installCls(page: Page) {
+  await page.addInitScript(() => {
+    (window as unknown as { __cls: number }).__cls = 0;
+    new PerformanceObserver((list) => {
+      for (const entry of list.getEntries()) {
+        const shift = entry as PerformanceEntry & { hadRecentInput?: boolean; value: number };
+        if (!shift.hadRecentInput) (window as unknown as { __cls: number }).__cls += shift.value;
+      }
+    }).observe({ type: "layout-shift", buffered: true });
+  });
+}
+
+export async function readCls(page: Page): Promise<number> {
+  return page.evaluate(() => (window as unknown as { __cls: number }).__cls ?? 0);
+}
+
+export async function overflow(page: Page): Promise<number> {
+  return page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+}
