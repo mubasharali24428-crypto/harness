@@ -10,6 +10,52 @@ Mission 23 / Z3 polish lane (2026-08-26). Migration numbers refer to files in
 
 ## [Unreleased]
 
+### Matrix 56/61 (91.8%): row 56 verified, s15 starts on the named limits (2026-12-01)
+
+* **Row 56 (accessibility) is `verified`.** All 30 routes are walked by
+  `a11y.e2e.ts` (3/3 on the real stack with the demo seed) and re-walked by the
+  rewritten `browser-check.mjs` at 320/375/640/768/1280 px; a keyboard pass
+  records every stop, accessible name, visible focus, trap and the skip-link
+  landing on each route; 200% and 400% reflow screenshots. Four defects were
+  found and fixed, each pinned by an e2e check that fails when the fix is
+  reverted: `/docs` `<pre>` blocks were not keyboard reachable (now `tabIndex=0`);
+  `.pill.red` was 4.39:1 on its background (`--red` `#b33a3a` → `#a52f2f`,
+  5.16:1); `/meeting` overflowed to 357 px at a 320 px viewport (`.grid` now
+  `minmax(0, 1fr)`); the integrations `select#webhook-format` was 332 px wide
+  (shared `min-width: 0`). Localization is out of scope by the 2026-11-29 owner
+  ruling; one residual limit stands and the owner accepted it on 2026-12-01 —
+  the VoiceOver run got no phrase for the history log, which renders inside a
+  hidden pane. Counts move 55/4/2 → **56 verified / 3 partial / 2 blocked**;
+  the matrix metric is not readiness.
+* **Limit 44 closed: a run that times out no longer loses what the engine did.**
+  `on_progress` `call`/`result` records are folded into
+  `{callId, tool, target, outcome}` and written before the cost is recorded, so
+  the calls a deadline interrupted are listed instead of vanishing.
+  `section4/tests/unit/test_timeout_tool_calls.py` pins it; removing the wiring
+  fails the test.
+* **Limit 11 closed: the audit anchor file can be checked for tampering.**
+  Anchor lines are signed with `HARNESS_AUDIT_ANCHOR_KEY` (`prevMac`/`mac`
+  chain), so `verify_audit_chain.py` names the line that was changed, deleted or
+  reordered, and exits 2 "cannot verify" when the file is signed and the key is
+  unset. The key is read from the environment only — never the command line,
+  which `ps` exposes. The five storage limits that remain (newest-line removal,
+  a key holder re-signing, no rotation, advisory `flock`, whole-file deletion)
+  are written down in `docs/audit-and-events.md`.
+* **The other three limits are investigated, not coded.** 40, 42 and 49 each
+  have a named next step in
+  `docs/briefs/evidence/s15-2026-12-01/uncapped-limits-plan.md`; 42 (workspace
+  path confinement) should not be built on the current base before G1/G2 are
+  decided.
+* **Docs truth.** `capability-matrix.md`, `PROJECT-STATE.md` and
+  `final-deliverables.md` carry the new counts and keep the sentence that
+  separates the metric from the verdict (still **NOT READY**, section 10
+  unchanged). The brief link scanner no longer reads text inside a fenced block
+  or an inline code span as a link — two quoted-evidence false positives — and
+  three genuinely broken links in `evidence/mp/` were retargeted. `.openclaw/`
+  is ignored.
+* Suites at this commit: section1 1,330 passed / 67 skipped; section4 2,479
+  passed / 62 skipped; section4 `test_program_docs.py` 22 passed.
+
 ### P-19 compliance evidence pack + P-23 denial-learning loop (2026-11-21)
 
 * **One-click compliance pack** (`GET /api/v1/audit/pack`): a single bounded
