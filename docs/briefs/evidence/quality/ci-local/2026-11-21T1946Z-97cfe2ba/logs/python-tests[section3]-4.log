@@ -1,0 +1,6 @@
+cd section3 && ./.venv/bin/python -m pytest tests/ -q
+ERROR: file or directory not found: folder
+
+
+no tests ran in 0.00s
+make[1]: *** [test-section3] Error 4

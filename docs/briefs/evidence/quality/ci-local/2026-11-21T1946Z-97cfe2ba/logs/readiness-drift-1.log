@@ -1,0 +1,5 @@
+python3 scripts/ops/readiness_drift.py --ci --manifest docs/briefs/evidence/90day/image-manifest-vv90r6-deployed.json
+Readiness drift (CI mode: manifest vs HEAD) — docs/briefs/evidence/90day/image-manifest-vv90r6-deployed.json
+ok   manifest git_head 0d9da4a is on HEAD's lineage (HEAD is 22 commit(s) ahead; a redeploy refreshes the manifest)
+ok   migrations: disk 74|0076 = manifest
+drift: 0 item(s)

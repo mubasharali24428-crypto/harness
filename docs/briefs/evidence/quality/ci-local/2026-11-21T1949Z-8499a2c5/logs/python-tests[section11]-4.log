@@ -1,0 +1,15 @@
+cd section11 && ./.venv/bin/python -m pytest tests/ -q
+............................................................             [100%]
+=============================== warnings summary ===============================
+tests/test_api.py: 7 warnings
+tests/test_chunking_ast.py: 3 warnings
+tests/test_ingestion.py: 5 warnings
+tests/test_search.py: 4 warnings
+tests/test_tiers.py: 5 warnings
+tests/test_w19_index_isolation.py: 4 warnings
+tests/test_w19_replica_admission.py: 4 warnings
+  /private/tmp/claude-501/-Users-user--claude-spares-spare-ivbRuO/ffc3acf2-1950-41d4-a630-f2ed0e6197fc/scratchpad/q1/wt2/section11/.venv/lib/python3.13/site-packages/aiosqlite/core.py:63: DeprecationWarning: The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    result = function()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+60 passed, 32 warnings in 10.88s

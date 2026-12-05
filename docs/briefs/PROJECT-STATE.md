@@ -43,8 +43,8 @@ hy4 batches 1 to 4 are committed (`57b466e` to `7cdd365`). Open from them: secur
 
 ## 3. Where the matrix stands
 
-Counts (re-audited row by row 2026-11-29): verified 55 · implemented 0 · partial 4 · missing 0 · blocked 2; 55+0+4+0+2 = 61, 55/61 = 90.2%. Owner ruling 2026-11-29: `verified` needs every directive closed or out of scope (row text alone is not the bar); rows 26, 31, 51, 55, 57 met it that day, each with a full directive map (`evidence/s13-2026-11-29/README.md`). The 90% is the matrix metric, not readiness.
-Partial: 52 (capped), 53 (capped), 56, 58 (capped). Blocked: 03, 61.
+Counts (re-audited 2026-11-29, row 56 closed 2026-12-01): verified 56 · implemented 0 · partial 3 · missing 0 · blocked 2; 56+0+3+0+2 = 61, 56/61 = 91.8%. Owner ruling 2026-11-29: `verified` needs every directive closed or out of scope (row text alone is not the bar); rows 26, 31, 51, 55, 57 met it that day, each with a full directive map (`evidence/s13-2026-11-29/README.md`); row 56 was closed 2026-12-01 with a documented residual limit (`evidence/s14-2026-11-30/part56.md`). The 90% is the matrix metric, not readiness.
+Partial: 52 (capped), 53 (capped), 58 (capped). Blocked: 03, 61.
 Readiness: **NO-GO** for broad rollout (`docs/briefs/final-deliverables.md`, section 10).
 
 ## 4. Open work, in order
@@ -58,7 +58,7 @@ Readiness: **NO-GO** for broad rollout (`docs/briefs/final-deliverables.md`, sec
    (2026-11-14).
 2. Row 26 (verified 2026-11-29): real-engine leg is the 2026-10-25 `--real` run; a fresh real-engine run needs the owner's key.
 3. Row 55 (verified 2026-11-29): Grafana is not deployed by the repo; an operator imports the dashboards.
-4. Row 56: no screen reader; only two pages walked by the browser check; English only (contrast and target size closed 2026-10-21).
+4. Row 56 (verified 2026-12-01): all 30 routes axe/keyboard/reflow-walked at five widths and four defects fixed with mutation checks (`evidence/s14-2026-11-30/part56.md`); a real VoiceOver run was made and the direction step was captured; no VoiceOver phrase for the history log was obtained (the log renders inside a hidden pane), which the owner accepted as a residual limit on 2026-12-01. English-only is an owner ruling (2026-11-29), not a gap; contrast and target size closed 2026-10-21.
 5. Parts 51/57 (verified 2026-11-29): one region per deployment; the in-flight hold is an estimate (limits in their evidence files).
 6. Part 31 (verified 2026-11-29): Object Lock legal holds are drilled on MinIO; production needs an Object Lock bucket, `WALG_OBJECT_LOCK=1`, a `holds` schedule and a rebuilt walg image (owner step). Part 58: counsel review.
 7. Multi-replica (closed 2026-10-21 on one host, `evidence/s12/part54.md`): artifacts, exports and diffs share one Docker volume

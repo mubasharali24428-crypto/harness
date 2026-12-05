@@ -1,0 +1,30 @@
+"""DRAFT ONLY — do NOT add to any test tree.
+
+Runtime version of the Y1 leak probe: an autouse conftest fixture that FAILS the
+test when a connection_worker thread is born during it and still alive at teardown.
+
+It would have caught all five leaky files in unfixed HEAD (16+11/12+7+5+2 tests):
+each leaked test creates an aiosqlite worker thread that is still alive when the
+probe runs. It is deliberately not installed in the tree: this hand-back is
+tests-and-review only, and no conftest.py is edited.
+"""
+import threading
+
+import pytest
+
+
+def _workers():
+    return [
+        t for t in threading.enumerate()
+        if t.is_alive() and "connection_worker" in t.name
+    ]
+
+
+@pytest.fixture(autouse=True)
+def fail_on_leaked_connection_worker(request):
+    before = {id(t) for t in _workers()}
+    yield
+    new = [t for t in _workers() if id(t) not in before]
+    assert not new, (
+        f"{request.node.nodeid} left {len(new)} aiosqlite worker thread(s) alive"
+    )

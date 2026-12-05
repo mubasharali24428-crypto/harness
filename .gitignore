@@ -41,3 +41,6 @@ task0/sessions/
 # macOS Finder metadata
 .DS_Store
 clients/vscode/*.vsix
+
+# local agent scratch (route scans, session tmp)
+.openclaw/

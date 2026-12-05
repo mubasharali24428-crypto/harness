@@ -1,0 +1,154 @@
+--- /private/tmp/hy4-b20/probe-unfixed/section1/tests/test_notifications.py	2026-11-29 18:10:29
++++ /private/tmp/hy4-b20/probe-fixed/section1/tests/test_notifications.py	2026-11-29 18:12:08
+@@ -7,6 +7,7 @@
+ """
+ 
+ import asyncio
++import pytest
+ from pathlib import Path
+ from types import SimpleNamespace
+ from unittest.mock import patch
+@@ -59,13 +60,25 @@
+ # ---------------------------------------------------------------- fixtures
+ 
+ 
++_ENGINES = []
++
++
+ async def _make_factory():
+     engine = create_async_engine("sqlite+aiosqlite://")
++    _ENGINES.append(engine)
+     async with engine.begin() as conn:
+         await conn.run_sync(Base.metadata.create_all)
+     return async_sessionmaker(engine, expire_on_commit=False)
+ 
+ 
++@pytest.fixture(autouse=True)
++async def _dispose_engines():
++    yield
++    for engine in _ENGINES:
++        await engine.dispose()
++    _ENGINES.clear()
++
++
+ # ------------------------------------------------------------- templates
+ 
+ 
+--- /private/tmp/hy4-b20/probe-unfixed/section1/tests/test_notification_rules.py	2026-11-29 18:10:29
++++ /private/tmp/hy4-b20/probe-fixed/section1/tests/test_notification_rules.py	2026-11-29 18:12:08
+@@ -7,6 +7,7 @@
+ """
+ 
+ import asyncio
++import pytest
+ from types import SimpleNamespace
+ 
+ from harness_contracts.events import EventEnvelope, EventType
+@@ -34,13 +35,25 @@
+ DEV_SETTINGS = SimpleNamespace(smtp_host="", smtp_port=587, smtp_from="harness@test.local")
+ 
+ 
++_ENGINES = []
++
++
+ async def _make_factory():
+     engine = create_async_engine("sqlite+aiosqlite://")
++    _ENGINES.append(engine)
+     async with engine.begin() as conn:
+         await conn.run_sync(Base.metadata.create_all)
+     return async_sessionmaker(engine, expire_on_commit=False)
+ 
+ 
++@pytest.fixture(autouse=True)
++async def _dispose_engines():
++    yield
++    for engine in _ENGINES:
++        await engine.dispose()
++    _ENGINES.clear()
++
++
+ async def _outbox_rows(factory):
+     async with factory() as session:
+         rows = (
+--- /private/tmp/hy4-b20/probe-unfixed/section1/tests/test_slim_bus.py	2026-11-29 18:10:29
++++ /private/tmp/hy4-b20/probe-fixed/section1/tests/test_slim_bus.py	2026-11-29 18:12:08
+@@ -31,15 +31,27 @@
+ )
+ 
+ 
++_ENGINES = []
++
++
+ async def make_factory():
+     from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+ 
+     from harness_identity.models import Base
+ 
+     eng = create_async_engine("sqlite+aiosqlite://")
++    _ENGINES.append(eng)
+     async with eng.begin() as conn:
+         await conn.run_sync(Base.metadata.create_all)
+     return async_sessionmaker(eng)
++
++
++@pytest.fixture(autouse=True)
++async def _dispose_engines():
++    yield
++    for engine in _ENGINES:
++        await engine.dispose()
++    _ENGINES.clear()
+ 
+ 
+ # ---------------------------------------------------------------------------
+--- /private/tmp/hy4-b20/probe-unfixed/section1/tests/test_section1.py	2026-11-29 18:10:29
++++ /private/tmp/hy4-b20/probe-fixed/section1/tests/test_section1.py	2026-11-29 18:12:08
+@@ -9,17 +9,29 @@
+ from tests.helpers import auth, login
+ 
+ 
++_ENGINES = []
++
++
+ async def make_factory():
+     from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+ 
+     from harness_identity.models import Base
+ 
+     eng = create_async_engine("sqlite+aiosqlite://")
++    _ENGINES.append(eng)
+     async with eng.begin() as conn:
+         await conn.run_sync(Base.metadata.create_all)
+     return async_sessionmaker(eng)
+ 
+ 
++@pytest.fixture(autouse=True)
++async def _dispose_engines():
++    yield
++    for engine in _ENGINES:
++        await engine.dispose()
++    _ENGINES.clear()
++
++
+ async def test_login_solo_team(client_ownership_off):
+     client = client_ownership_off
+     data = await login(client)
+--- /private/tmp/hy4-b20/probe-unfixed/section1/tests/test_scim_envelope.py	2026-11-29 18:10:29
++++ /private/tmp/hy4-b20/probe-fixed/section1/tests/test_scim_envelope.py	2026-11-29 18:12:08
+@@ -48,10 +48,13 @@
+             )
+         )
+         await db.commit()
+-    async with AsyncClient(
+-        transport=ASGITransport(app=app), base_url="http://test"
+-    ) as c:
+-        yield c, {"Authorization": f"Bearer {raw}"}
++    try:
++        async with AsyncClient(
++            transport=ASGITransport(app=app), base_url="http://test"
++        ) as c:
++            yield c, {"Authorization": f"Bearer {raw}"}
++    finally:
++        await engine.dispose()
+ 
+ 
+ async def test_scim_404_reaches_the_client_as_a_scim_error(app_client):
