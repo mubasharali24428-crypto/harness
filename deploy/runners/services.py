@@ -514,11 +514,14 @@ def app_orchestrator():
         # write (harness_identity.audit_anchor); HARNESS_AUDIT_ANCHOR_PATH unset turns it off.
         anchor_path = os.environ.get("HARNESS_AUDIT_ANCHOR_PATH", "")
         anchor_every = float(os.environ.get("HARNESS_AUDIT_ANCHOR_SECONDS", "300"))
+        # An empty key (the default) keeps the unsigned three-field lines of session 12.
+        anchor_key = os.environ.get("HARNESS_AUDIT_ANCHOR_KEY", "")
         if anchor_path and anchor_every > 0:
             from harness_identity.audit_anchor import anchor_head
 
             background.append(asyncio.create_task(run_periodically(
-                "audit-anchor", lambda: anchor_head(factory, anchor_path), anchor_every)))
+                "audit-anchor", lambda: anchor_head(factory, anchor_path, key=anchor_key),
+                anchor_every)))
 
     @app.on_event("shutdown")
     async def _stop_run_queue_worker():

@@ -671,7 +671,7 @@ export declare class IdentityClient {
     retire(agent_id: string, body?: harness_identity__agents__ReasonBody): Promise<Record<string, unknown>>;
     /** List Audit
      *  GET /api/v1/audit */
-    list_audit(limit?: number): Promise<Record<string, unknown>>;
+    list_audit(limit?: number, action?: string, actor?: string, target_id?: string): Promise<Record<string, unknown>>;
     /** Export Audit
      *  GET /api/v1/audit/export */
     export_audit(stream?: string, after_seq?: number, limit?: number, run_id?: string, format?: string): Promise<Record<string, unknown>>;
@@ -804,6 +804,9 @@ export declare class IdentityClient {
     /** Org History
      *  GET /api/v1/orgs/{org_id}/history */
     org_history(org_id: string, limit?: number): Promise<Record<string, unknown>>;
+    /** Org Integrations
+     *  GET /api/v1/orgs/{org_id}/integrations */
+    org_integrations(org_id: string): Promise<Record<string, unknown>>;
     /** List Invites
      *  GET /api/v1/orgs/{org_id}/invites */
     list_invites(org_id: string): Promise<Record<string, unknown>>;
@@ -837,6 +840,9 @@ export declare class IdentityClient {
     /** Remove From Team
      *  DELETE /api/v1/orgs/{org_id}/teams/{team_id}/members/{user_id} */
     remove_from_team(org_id: string, team_id: string, user_id: string): Promise<unknown>;
+    /** Org Usage
+     *  GET /api/v1/orgs/{org_id}/usage */
+    org_usage(org_id: string): Promise<Record<string, unknown>>;
     /** Assign Role
      *  POST /api/v1/policy/orgs/{org_id}/assignments */
     assign_role(org_id: string, body: harness_identity__policy__AssignBody): Promise<Record<string, unknown>>;

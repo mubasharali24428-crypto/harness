@@ -397,6 +397,69 @@ async def _billing_manager(db, principal: Principal) -> bool:
     return await org_role(db, str(org_id), principal.userId) in {"owner", "billing_admin"}
 
 
+_ORG_USAGE_SQL = (
+    "SELECT p.team_id AS team_id, t.name AS team_name, p.workspace_id AS workspace_id,"
+    " l.run_id AS run_id, l.agent_role AS agent_role,"
+    " SUM(l.cost_usd) AS usd, COUNT(*) AS rows_n"
+    " FROM cost_ledger l JOIN agent_runs r ON r.id = l.run_id"
+    " JOIN projects p ON p.id = r.project_id JOIN teams t ON t.id = p.team_id"
+    f" WHERE t.org_id = :org AND l.{MONTH_WINDOW_SQL}"
+    " GROUP BY p.team_id, t.name, p.workspace_id, l.run_id, l.agent_role"
+)
+ORG_USAGE_TOP_RUNS = 50
+
+
+def _usd(value: Decimal) -> float:
+    return float(value.quantize(Decimal("0.000001")))
+
+
+@router.get("/orgs/{org_id}/usage")
+async def org_usage(
+    org_id: str,
+    request: Request,
+    principal: Annotated[Principal, Depends(get_principal)],
+) -> dict:
+    """Part 57.002/.007: this month's spend across one organization, by team, workspace, run and
+    agent role, from the same ledger attribution the budget gate uses. Org owners and billing
+    admins only; anyone else, member or not, gets the same 404 (no oracle)."""
+    from .orgs import org_role
+
+    async with request.app.state.session_factory() as db:
+        if await org_role(db, org_id, principal.userId) not in {"owner", "billing_admin"}:
+            raise HTTPException(
+                status_code=404, detail=error_body("NOT_FOUND", "organization not found")
+            )
+        rows = (await db.execute(text(_ORG_USAGE_SQL), {"org": org_id})).all()
+    total = Decimal(0)
+    teams: dict[str, dict] = {}
+    workspaces: dict[str | None, Decimal] = {}
+    runs: dict[str, list] = {}
+    roles: dict[str, Decimal] = {}
+    for r in rows:
+        usd = Decimal(str(r.usd or 0))
+        total += usd
+        team = teams.setdefault(r.team_id, {"teamId": r.team_id, "name": r.team_name, "usd": Decimal(0)})
+        team["usd"] += usd
+        workspaces[r.workspace_id] = workspaces.get(r.workspace_id, Decimal(0)) + usd
+        run = runs.setdefault(r.run_id, [r.team_id, Decimal(0)])
+        run[1] += usd
+        roles[r.agent_role] = roles.get(r.agent_role, Decimal(0)) + usd
+    top = sorted(runs.items(), key=lambda kv: kv[1][1], reverse=True)[:ORG_USAGE_TOP_RUNS]
+    return {
+        "orgId": org_id,
+        "window": "this month (database clock, the budget gate's window)",
+        "totalUsd": _usd(total),
+        "byTeam": sorted(({**v, "usd": _usd(v["usd"])} for v in teams.values()),
+                         key=lambda v: -v["usd"]),
+        "byWorkspace": [{"workspaceId": k, "usd": _usd(v)} for k, v in
+                        sorted(workspaces.items(), key=lambda kv: -kv[1])],
+        "byAgentRole": [{"agentRole": k, "usd": _usd(v)} for k, v in
+                        sorted(roles.items(), key=lambda kv: -kv[1])],
+        "topRuns": [{"runId": k, "teamId": v[0], "usd": _usd(v[1])} for k, v in top],
+        "runCount": len(runs),
+    }
+
+
 def _configured_warn_percent() -> float:
     raw = os.environ.get("HARNESS_TEAM_BUDGET_WARN_PCT", "").strip()
     try:

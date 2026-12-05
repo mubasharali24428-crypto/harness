@@ -58,9 +58,9 @@ export class IdentityClient {
     }
     /** List Audit
      *  GET /api/v1/audit */
-    list_audit(limit) {
+    list_audit(limit, action, actor, target_id) {
         const _path = `/api/v1/audit`;
-        const params = { "limit": limit };
+        const params = { "limit": limit, "action": action, "actor": actor, "targetId": target_id };
         return this.http.request(this.baseUrl, _path, "GET", undefined, params);
     }
     /** Export Audit
@@ -332,6 +332,12 @@ export class IdentityClient {
         const params = { "limit": limit };
         return this.http.request(this.baseUrl, _path, "GET", undefined, params);
     }
+    /** Org Integrations
+     *  GET /api/v1/orgs/{org_id}/integrations */
+    org_integrations(org_id) {
+        const _path = `/api/v1/orgs/${encodeURIComponent(org_id)}/integrations`;
+        return this.http.request(this.baseUrl, _path, "GET", undefined);
+    }
     /** List Invites
      *  GET /api/v1/orgs/{org_id}/invites */
     list_invites(org_id) {
@@ -397,6 +403,12 @@ export class IdentityClient {
     remove_from_team(org_id, team_id, user_id) {
         const _path = `/api/v1/orgs/${encodeURIComponent(org_id)}/teams/${encodeURIComponent(team_id)}/members/${encodeURIComponent(user_id)}`;
         return this.http.request(this.baseUrl, _path, "DELETE", undefined);
+    }
+    /** Org Usage
+     *  GET /api/v1/orgs/{org_id}/usage */
+    org_usage(org_id) {
+        const _path = `/api/v1/orgs/${encodeURIComponent(org_id)}/usage`;
+        return this.http.request(this.baseUrl, _path, "GET", undefined);
     }
     /** Assign Role
      *  POST /api/v1/policy/orgs/{org_id}/assignments */

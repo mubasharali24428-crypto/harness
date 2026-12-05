@@ -1,0 +1,2 @@
+cd packages/language && ./.venv/bin/ruff check src tests scripts
+All checks passed!

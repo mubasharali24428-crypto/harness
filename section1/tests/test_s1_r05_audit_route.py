@@ -204,3 +204,35 @@ async def test_audit_route_shows_rows_written_by_s4_raw_sql(db, client):
     items = res.json()["items"]
     assert items[0]["action"] == "run.stopped"
     assert items[0]["detail"]["runId"] == "run-s4"  # parsed JSON text
+
+
+@pytest.mark.asyncio
+async def test_audit_filters_narrow_the_team_scope_and_carry_actor_details(db, client):
+    """Part 51.005 (2026-11-29): action prefix, actor and target filters; actor name and role.
+    A filter can only narrow the team's rows; it never reaches another team's."""
+    team_id = await _seed_team(db, "filter-team")
+    admin = await _seed_member(db, team_id, "fadmin@audit.test", role="admin")
+    eng = await _seed_member(db, team_id, "feng@audit.test", role="engineer")
+    other = await _seed_team(db, "filter-other")
+    foreign = await _seed_member(db, other, "fforeign@audit.test", role="admin")
+    async with db() as session:
+        for actor, action, target in ((admin, "policy.saved", "p1"), (eng, "run.stopped", "r1"),
+                                      (eng, "policy.previewed", "p2"), (foreign, "policy.saved", "p1")):
+            session.add(AuditLog(actor_member_id=actor["memberId"], actor_kind="human", action=action,
+                                 target_type="x", target_id=target, detail={"teamId": team_id}))
+        await session.commit()
+
+    async def get(**q):
+        res = await client.get("/api/v1/audit", params=q, headers=_bearer(admin["token"]))
+        assert res.status_code == 200, res.text
+        return res.json()["items"]
+
+    rows = await get(action="policy.")
+    assert sorted(r["action"] for r in rows) == ["policy.previewed", "policy.saved"]  # foreign policy.saved excluded
+    rows = await get(actor=eng["memberId"])
+    assert {r["action"] for r in rows} == {"run.stopped", "policy.previewed"}
+    assert {(r["actorName"], r["actorRole"]) for r in rows} == {("feng", "engineer")}
+    rows = await get(targetId="p1")
+    assert [(r["action"], r["actorMemberId"]) for r in rows] == [("policy.saved", admin["memberId"])]
+    assert await get(actor=foreign["memberId"]) == []  # another team's actor: nothing, not an error
+    assert await get(action="%") != []  # a wildcard is stripped, not a way around the scope

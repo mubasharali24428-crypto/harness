@@ -1,0 +1,17 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3000/login
+Call log:
+[2m  - navigating to "http://localhost:3000/login", waiting until "networkidle"[22m
+
+    at signIn (/Users/user/untitled folder 2/harness/section7/scripts/browser-check.mjs:209:14)
+    at async file:///Users/user/untitled%20folder%202/harness/section7/scripts/browser-check.mjs:251:25 {
+  log: [
+    '  - navigating to "http://localhost:3000/login", waiting until "networkidle"'
+  ],
+  name: 'Error'
+}
+
+Node.js v22.22.3

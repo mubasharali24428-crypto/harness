@@ -781,9 +781,9 @@ export class IdentityClient {
 
   /** List Audit
    *  GET /api/v1/audit */
-  list_audit(limit?: number): Promise<Record<string, unknown>> {
+  list_audit(limit?: number, action?: string, actor?: string, target_id?: string): Promise<Record<string, unknown>> {
     const _path = `/api/v1/audit`;
-    const params: Record<string, unknown> = {"limit": limit};
+    const params: Record<string, unknown> = {"limit": limit, "action": action, "actor": actor, "targetId": target_id};
     return this.http.request<Record<string, unknown>>(this.baseUrl, _path, "GET", undefined, params);
   }
 
@@ -1100,6 +1100,13 @@ export class IdentityClient {
     return this.http.request<Record<string, unknown>>(this.baseUrl, _path, "GET", undefined, params);
   }
 
+  /** Org Integrations
+   *  GET /api/v1/orgs/{org_id}/integrations */
+  org_integrations(org_id: string): Promise<Record<string, unknown>> {
+    const _path = `/api/v1/orgs/${encodeURIComponent(org_id)}/integrations`;
+    return this.http.request<Record<string, unknown>>(this.baseUrl, _path, "GET", undefined);
+  }
+
   /** List Invites
    *  GET /api/v1/orgs/{org_id}/invites */
   list_invites(org_id: string): Promise<Record<string, unknown>> {
@@ -1175,6 +1182,13 @@ export class IdentityClient {
   remove_from_team(org_id: string, team_id: string, user_id: string): Promise<unknown> {
     const _path = `/api/v1/orgs/${encodeURIComponent(org_id)}/teams/${encodeURIComponent(team_id)}/members/${encodeURIComponent(user_id)}`;
     return this.http.request<unknown>(this.baseUrl, _path, "DELETE", undefined);
+  }
+
+  /** Org Usage
+   *  GET /api/v1/orgs/{org_id}/usage */
+  org_usage(org_id: string): Promise<Record<string, unknown>> {
+    const _path = `/api/v1/orgs/${encodeURIComponent(org_id)}/usage`;
+    return this.http.request<Record<string, unknown>>(this.baseUrl, _path, "GET", undefined);
   }
 
   /** Assign Role

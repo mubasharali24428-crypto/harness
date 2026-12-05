@@ -1,0 +1,213 @@
+pg-up: using the caller-supplied Postgres (HARNESS_TEST_PG_EXTERNAL=1)
+cd section1 && HARNESS_TEST_PG=1 HARNESS_DATABASE_URL="postgresql+asyncpg://harness:harness@127.0.0.1:55499/harness" HARNESS_TEST_PG_DSN="postgresql://harness:harness@127.0.0.1:55499/harness" HARNESS_TEST_PG_CONTAINER="${HARNESS_TEST_PG_CONTAINER:-$(docker compose -f "/private/tmp/claude-501/-Users-user--claude-spares-spare-ivbRuO/ffc3acf2-1950-41d4-a630-f2ed0e6197fc/scratchpad/q1/wt2/deploy/docker-compose.yml" ps -q db)}" ./.venv/bin/python -m pytest tests/ -q
+........................................................................ [  5%]
+........................................................................ [ 10%]
+.........F.............................................................. [ 16%]
+........................................................................ [ 21%]
+........................................................................ [ 26%]
+........................................................................ [ 32%]
+........................................................................ [ 37%]
+........................................................................ [ 43%]
+........................................................................ [ 48%]
+........................................................................ [ 53%]
+........................................................................ [ 59%]
+........................................................................ [ 64%]
+........................................................................ [ 70%]
+........................................................................ [ 75%]
+........................................................................ [ 80%]
+........................................................................ [ 86%]
+........................................................................ [ 91%]
+........................................................................ [ 97%]
+.......................................                                  [100%]
+=================================== FAILURES ===================================
+______________ test_matrix_covers_every_route_and_pins_the_cells _______________
+
+matrix_env = (<fastapi.applications.FastAPI object at 0x120edafd0>, {'admin': 'tok-alpha-admin', 'engineer': 'tok-alpha-engineer', ...burn-alpha-admin', 'engineer': 'burn-alpha-engineer', 'viewer': 'burn-alpha-viewer', 'guest': 'burn-alpha-guest', ...})
+
+    async def test_matrix_covers_every_route_and_pins_the_cells(matrix_env):
+        app, tokens, sqlite_only, burners = matrix_env
+        paths = app.openapi()["paths"]
+        assert len(paths) > 100, f"spec walk found only {len(paths)} paths — walker broken?"
+        headers = {
+            "anonymous": {},
+            "guest": {"Authorization": f"Bearer {tokens['guest']}"},
+            "viewer": {"Authorization": f"Bearer {tokens['viewer']}"},
+            "engineer": {"Authorization": f"Bearer {tokens['engineer']}"},
+            "admin": {"Authorization": f"Bearer {tokens['admin']}"},
+            "foreign": {"Authorization": f"Bearer {tokens['foreign']}"},
+        }
+        unclassified: list[str] = []
+        violations: list[str] = []
+        async with await _client(app) as client:
+            sanity = await client.get("/api/v1/me",
+                                      headers={"Authorization": f"Bearer {tokens['admin']}"})
+            assert sanity.status_code == 200, (
+                f"fixture sessions broken before the walk: /me gave {sanity.status_code} "
+                f"{sanity.text[:120]}")
+            for path, operations in sorted(paths.items()):
+                for method, _op in sorted(operations.items()):
+                    if method.upper() == "OPTIONS":
+                        continue
+                    route_class = classify(method.upper(), path)
+                    if route_class is None:
+                        unclassified.append(f"{method.upper()} {path}")
+                        continue
+                    for actor, hdr in headers.items():
+                        if SELF_REVOKING.match(path):
+                            # A probe here would consume the actor's real session;
+                            # the burner proves the route answers, nothing more.
+                            # Anonymous has no session to burn: probe without one.
+                            if actor != "anonymous":
+                                hdr = {"Authorization": f"Bearer {burners[actor]}"}
+                        response = await _send(client, method, path, hdr)
+                        status = response.status_code if response is not None else 500
+                        if status >= 500 and sqlite_only:
+                            continue  # migrated-table handler 500s are a sqlite artifact
+                        ok, why = _check(route_class, actor, method.upper(), status)
+                        if not ok:
+                            body = ""
+                            if response is not None and status == 401 and path == "/api/v1/me":
+                                try:
+                                    body = response.text[:150]
+                                except Exception:
+                                    pass
+                            violations.append(f"{method.upper()} {path} as {actor}: "
+                                              f"got {status} {body}, expected {why} ({route_class})")
+        assert not unclassified, f"routes with no pinned expectation: {unclassified}"
+>       assert not violations, f"{len(violations)} matrix violations:\n" + "\n".join(violations[:40])
+E       AssertionError: 340 matrix violations:
+E         GET /api/v1/agents as foreign: got 200 , expected no 2xx on alpha-scoped routes (read)
+E         GET /api/v1/notifications as foreign: got 200 , expected no 2xx on alpha-scoped routes (read)
+E         GET /api/v1/notifications/preferences as foreign: got 200 , expected no 2xx on alpha-scoped routes (read)
+E         POST /api/v1/notifications/read-all as viewer: got 200 , expected viewer writes: no 2xx (write)
+E         POST /api/v1/notifications/read-all as foreign: got 200 , expected no 2xx on alpha-scoped routes (write)
+E         GET /api/v1/notifications/unread-count as foreign: got 200 , expected no 2xx on alpha-scoped routes (read)
+E         GET /api/v1/orgs as foreign: got 200 , expected no 2xx on alpha-scoped routes (read)
+E         DELETE /api/v1/orgs/me/identity as viewer: got 204 , expected viewer writes: no 2xx (write)
+E         DELETE /api/v1/orgs/me/identity as foreign: got 204 , expected no 2xx on alpha-scoped routes (write)
+E         GET /api/v1/orgs/service/whoami as viewer: got 401 , expected sessioned alpha principal must not be 401 (read)
+E         GET /api/v1/orgs/service/whoami as engineer: got 401 , expected sessioned alpha principal must not be 401 (read)
+E         GET /api/v1/orgs/service/whoami as admin: got 401 , expected sessioned alpha principal must not be 401 (read)
+E         DELETE /api/v1/orgs/{org_id} as engineer: got 401 , expected no 401, no 5xx (write)
+E         DELETE /api/v1/orgs/{org_id} as admin: got 401 , expected no 401, no 5xx (write)
+E         GET /api/v1/orgs/{org_id} as viewer: got 401 , expected sessioned alpha principal must not be 401 (read)
+E         GET /api/v1/orgs/{org_id} as engineer: got 401 , expected sessioned alpha principal must not be 401 (read)
+E         GET /api/v1/orgs/{org_id} as admin: got 401 , expected sessioned alpha principal must not be 401 (read)
+E         PATCH /api/v1/orgs/{org_id} as engineer: got 401 , expected no 401, no 5xx (write)
+E         PATCH /api/v1/orgs/{org_id} as admin: got 401 , expected no 401, no 5xx (write)
+E         GET /api/v1/orgs/{org_id}/execution-control as viewer: got 401 , expected sessioned alpha principal must not be 401 (read)
+E         GET /api/v1/orgs/{org_id}/execution-control as engineer: got 401 , expected sessioned alpha principal must not be 401 (read)
+E         GET /api/v1/orgs/{org_id}/execution-control as admin: got 401 , expected sessioned alpha principal must not be 401 (read)
+E         PUT /api/v1/orgs/{org_id}/execution-control as engineer: got 401 , expected no 401, no 5xx (write)
+E         PUT /api/v1/orgs/{org_id}/execution-control as admin: got 401 , expected no 401, no 5xx (write)
+E         GET /api/v1/orgs/{org_id}/history as viewer: got 401 , expected sessioned alpha principal must not be 401 (read)
+E         GET /api/v1/orgs/{org_id}/history as engineer: got 401 , expected sessioned alpha principal must not be 401 (read)
+E         GET /api/v1/orgs/{org_id}/history as admin: got 401 , expected sessioned alpha principal must not be 401 (read)
+E         GET /api/v1/orgs/{org_id}/invites as viewer: got 401 , expected sessioned alpha principal must not be 401 (read)
+E         GET /api/v1/orgs/{org_id}/invites as engineer: got 401 , expected sessioned alpha principal must not be 401 (read)
+E         GET /api/v1/orgs/{org_id}/invites as admin: got 401 , expected sessioned alpha principal must not be 401 (read)
+E         POST /api/v1/orgs/{org_id}/invites as engineer: got 401 , expected no 401, no 5xx (write)
+E         POST /api/v1/orgs/{org_id}/invites as admin: got 401 , expected no 401, no 5xx (write)
+E         DELETE /api/v1/orgs/{org_id}/invites/{invite_id} as engineer: got 401 , expected no 401, no 5xx (write)
+E         DELETE /api/v1/orgs/{org_id}/invites/{invite_id} as admin: got 401 , expected no 401, no 5xx (write)
+E         GET /api/v1/orgs/{org_id}/members as viewer: got 401 , expected sessioned alpha principal must not be 401 (read)
+E         GET /api/v1/orgs/{org_id}/members as engineer: got 401 , expected sessioned alpha principal must not be 401 (read)
+E         GET /api/v1/orgs/{org_id}/members as admin: got 401 , expected sessioned alpha principal must not be 401 (read)
+E         DELETE /api/v1/orgs/{org_id}/members/{user_id} as engineer: got 401 , expected no 401, no 5xx (write)
+E         DELETE /api/v1/orgs/{org_id}/members/{user_id} as admin: got 401 , expected no 401, no 5xx (write)
+E         PATCH /api/v1/orgs/{org_id}/members/{user_id} as engineer: got 401 , expected no 401, no 5xx (write)
+E       assert not ['GET /api/v1/agents as foreign: got 200 , expected no 2xx on alpha-scoped routes (read)', 'GET /api/v1/notifications ...e)', 'GET /api/v1/notifications/unread-count as foreign: got 200 , expected no 2xx on alpha-scoped routes (read)', ...]
+
+tests/test_authz_matrix.py:290: AssertionError
+=============================== warnings summary ===============================
+tests/test_auth_verification.py:47
+  /private/tmp/claude-501/-Users-user--claude-spares-spare-ivbRuO/ffc3acf2-1950-41d4-a630-f2ed0e6197fc/scratchpad/q1/wt2/section1/tests/test_auth_verification.py:47: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient
+
+tests/test_account_erasure.py: 281 warnings
+tests/test_agents.py: 46 warnings
+tests/test_audit_export_and_collab_push.py: 25 warnings
+tests/test_audit_pack.py: 5 warnings
+tests/test_csp_rollout.py: 32 warnings
+tests/test_events_retention.py: 19 warnings
+tests/test_identity_expiry.py: 17 warnings
+tests/test_notifications_delivery.py: 190 warnings
+tests/test_notifications_inbox.py: 115 warnings
+tests/test_notifications_prefs.py: 93 warnings
+tests/test_orgs.py: 285 warnings
+tests/test_partitioned_retention.py: 13 warnings
+tests/test_policy_api.py: 37 warnings
+tests/test_policy_gate.py: 5 warnings
+tests/test_policy_sockets.py: 6 warnings
+tests/test_realtime.py: 43 warnings
+tests/test_runs_index_tuning.py: 3 warnings
+tests/test_session_owner_transfer.py: 14 warnings
+tests/test_sessions_core.py: 64 warnings
+tests/test_sessions_lifecycle.py: 168 warnings
+tests/test_team_budget.py: 8 warnings
+tests/test_workspaces_core.py: 105 warnings
+tests/test_workspaces_lifecycle.py: 128 warnings
+  /private/tmp/claude-501/-Users-user--claude-spares-spare-ivbRuO/ffc3acf2-1950-41d4-a630-f2ed0e6197fc/scratchpad/q1/wt2/section1/.venv/lib/python3.13/site-packages/aiosqlite/core.py:63: DeprecationWarning: The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    result = function()
+
+tests/test_backup_metrics_pg.py::test_backup_and_wal_series_come_from_postgres
+tests/test_backup_metrics_pg.py::test_cost_gauges_and_latency_quantiles_come_from_postgres
+tests/test_deploy_observability.py::test_orchestrator_domain_gauges_render
+tests/test_deploy_observability.py::test_orchestrator_domain_poll_works_over_deployed_async_factory
+tests/test_deploy_observability.py::test_cost_and_call_gauges_render_from_ledger
+  /private/tmp/claude-501/-Users-user--claude-spares-spare-ivbRuO/ffc3acf2-1950-41d4-a630-f2ed0e6197fc/scratchpad/q1/wt2/deploy/runners/observability.py:945: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("startup")
+
+tests/test_backup_metrics_pg.py: 4 warnings
+tests/test_deploy_observability.py: 10 warnings
+  /private/tmp/claude-501/-Users-user--claude-spares-spare-ivbRuO/ffc3acf2-1950-41d4-a630-f2ed0e6197fc/scratchpad/q1/wt2/section1/.venv/lib/python3.13/site-packages/fastapi/applications.py:4681: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    return self.router.on_event(event_type)  # ty: ignore[deprecated]
+
+tests/test_backup_metrics_pg.py::test_backup_and_wal_series_come_from_postgres
+tests/test_backup_metrics_pg.py::test_cost_gauges_and_latency_quantiles_come_from_postgres
+tests/test_deploy_observability.py::test_orchestrator_domain_gauges_render
+tests/test_deploy_observability.py::test_orchestrator_domain_poll_works_over_deployed_async_factory
+tests/test_deploy_observability.py::test_cost_and_call_gauges_render_from_ledger
+  /private/tmp/claude-501/-Users-user--claude-spares-spare-ivbRuO/ffc3acf2-1950-41d4-a630-f2ed0e6197fc/scratchpad/q1/wt2/deploy/runners/observability.py:954: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("shutdown")
+
+tests/test_deploy_observability.py::test_identity_app_serves_request_ids_and_metrics_over_real_factory
+tests/test_deploy_observability.py::test_identity_assembly_taps_run_terminal_events_for_notifications
+  /private/tmp/claude-501/-Users-user--claude-spares-spare-ivbRuO/ffc3acf2-1950-41d4-a630-f2ed0e6197fc/scratchpad/q1/wt2/deploy/runners/services.py:303: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("startup")
+
+tests/test_deploy_observability.py::test_identity_app_serves_request_ids_and_metrics_over_real_factory
+tests/test_deploy_observability.py::test_identity_assembly_taps_run_terminal_events_for_notifications
+  /private/tmp/claude-501/-Users-user--claude-spares-spare-ivbRuO/ffc3acf2-1950-41d4-a630-f2ed0e6197fc/scratchpad/q1/wt2/deploy/runners/services.py:309: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("shutdown")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_authz_matrix.py::test_matrix_covers_every_route_and_pins_the_cells
+1 failed, 1334 passed, 1731 warnings in 233.32s (0:03:53)
+make[1]: *** [pg-probe-s1] Error 1

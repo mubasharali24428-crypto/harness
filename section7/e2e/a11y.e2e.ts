@@ -7,10 +7,10 @@
  * Assertion law: a page passes only with zero axe violations. The walk does
  * not sample: every route listed in PAGES is checked on every run.
  *
- * F2 — PAGES now carries every static route from the U0 inventory
+ * F2 — PAGES carries every static route from the U0 inventory
  * (docs/briefs/evidence/ui/u0-inventory-2026-11-14.md, rev f7af86d); /login is
  * covered pre-auth by the login test, and the run test walks the inventory's
- * three dynamic routes resolved from the demo-seeded run.
+ * five dynamic routes resolved from the demo-seeded run.
  */
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
@@ -34,6 +34,7 @@ const PAGES = [
   "/notifications",
   "/notifications/unsubscribe",
   "/onboarding",
+  "/portal",
   "/pricing",
   "/review",
   "/runs",
@@ -47,6 +48,7 @@ const PAGES = [
   "/settings/notifications",
   "/settings/project",
   "/settings/team",
+  "/triage",
 ] as const;
 
 /** axe violations as "rule (impact) xN: help [first targets]" lines. */
@@ -86,19 +88,25 @@ test.describe("Part 56 accessibility walk (compose stack)", () => {
   });
 
   test("run page has no WCAG 2.2 A/AA violations", async ({ page }) => {
-    test.setTimeout(300_000); // demo seed + three dynamic run routes
+    test.setTimeout(600_000); // demo seed + five dynamic run routes
     // A fresh user has no runs; "Try the demo" seeds a replayed run for the signed-in team.
     await loginViaUi(page, journeyEmail());
     await page.goto("/demo");
     await page.getByTestId("demo-seed-button").click();
     await page.waitForURL(/\/projects\/[^/]+\/runs\/[^/?]+/, { timeout: 60_000 });
     await page.waitForLoadState("networkidle");
-    // F2: the inventory's dynamic routes, resolved from the seeded run —
-    // /projects/[projectId]/runs/[runId], its /checkpoints child, /projects/[projectId]/tree.
+    // Every dynamic route under app/projects/, resolved from the seeded run —
+    // the run page, its /checkpoints and /report children, /tree and /planning.
     const segments = new URL(page.url()).pathname.split("/").filter(Boolean); // projects <id> runs <runId>
     expect(segments[0], "demo seed landed on a project run page").toBe("projects");
     const runPath = `/projects/${segments[1]}/runs/${segments[3]}`;
-    const runPages = [runPath, `${runPath}/checkpoints`, `/projects/${segments[1]}/tree`];
+    const runPages = [
+    runPath,
+    `${runPath}/checkpoints`,
+    `${runPath}/report`,
+    `/projects/${segments[1]}/tree`,
+    `/projects/${segments[1]}/planning`,
+  ];
     // Every page is scanned even after one fails, so a single run lists all gaps.
     const failures: Record<string, string[]> = {};
     for (const path of runPages) {

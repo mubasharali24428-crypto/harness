@@ -1,8 +1,11 @@
 # Accessibility of the collaboration UI (master prompt part 56, collaboration scope)
 
 As built in session 5, lane X (`section7/`). This page describes what the code does and what has and has not been checked.
-It is not a conformance claim: **no screen reader was used**. A Chromium keyboard, reflow and axe run covered `/login` and the run page
-with synthetic data (`docs/briefs/evidence/s11/browser-check.md`); the other pages and the rest of "Not covered" were not checked. Part 56 outside the collaboration UI (the older pages) is out of scope here.
+It is not a conformance claim. On 2026-11-30 a real macOS VoiceOver pass was made and a Chromium
+keyboard/reflow/axe walk covered all 30 routes at 320, 375, 640, 768 and 1280 px
+(`docs/briefs/evidence/s14-2026-11-30/part56.md`). VoiceOver spoke the direction textbox and typed text; no phrase was captured for
+the history log (it renders inside a hidden pane), which the owner accepted as a residual limit on
+2026-12-01. English-only UI is an accepted owner ruling (2026-11-29). The older two-page run is in `docs/briefs/evidence/s11/browser-check.md`.
 
 Scope: the shared run panel (`app/projects/[projectId]/runs/[runId]/`), the discussion panel (part 43), the notification bell,
 inbox and settings (part 47), and the real-time connection indicator (part 46).
@@ -140,14 +143,16 @@ Files: `realtimeCore.test.ts`, `collabStream.test.ts`, `keyboard.test.tsx`, `dis
 
 ## 10. Not covered (honest list)
 
-* **Real browser: two pages only.** `section7/scripts/browser-check.mjs` drove `/login` and the run page in Chromium at 320, 375, 768 and
-  1280 px against fixtures: no page overflow, every Tab stop named and visibly focused, a skip link that works, a direction sent and
-  "Jump to latest" reached by keyboard only. Not exercised: the other pages, `matchMedia` on a real device, `Intl` data of a real device, other
-  browsers, touch. The element-tree tests prove handler wiring, names, roles and the order of focus calls.
-* **No screen reader testing** (VoiceOver, NVDA, JAWS, TalkBack). Live-region behaviour differs between them; the throttling is a
-  design choice, not a measured result.
-* **Axe ran on two pages; Lighthouse did not.** Axe 4.10.2 found 7 run-page text elements below 4.5:1 (secondary text in `#6b7280` on the dark
-  panels, 3.3 to 3.9:1) and 3 to 4 targets under 24 px; both are open. No zoom check at 200-400%.
+* **Real browser: all 30 routes (2026-11-30).** `section7/scripts/browser-check.mjs` now drives the real demo-seeded stack at 320, 375,
+  640, 768 and 1280 px. Every route is recorded for overflow, Tab stops, names, pixel-visible focus, traps and skip-link landing; axe runs at
+  every width. Not exercised: `matchMedia` on a real device, `Intl` data of a real device, other browsers, touch.
+* **VoiceOver pass with one residual limit.** A real VoiceOver pass covered login, dashboard, opening/approving a run, the direction
+  textbox with typed text, and settings/team (`evidence/s14-2026-11-30/vo-*.tsv`). The history log renders inside a `display:none` pane in
+  the reachable run state, so no VO phrase was captured for it; the owner accepted this limit on 2026-12-01. NVDA, JAWS and TalkBack were
+  not used. Live-region throttling is unit-tested, not measured across readers.
+* **Axe: all 30 routes, Chromium only; Lighthouse did not run.** Axe 4.13.0 reports 0 violations on every route at five widths after the
+  2026-11-30 fixes (docs code blocks focusable, red-pill contrast, two phone-width overflow defects). Contrast and 24 px target size were
+  closed earlier (2026-10-21, A7); 200% (640 px) and 400% (320 px) reflow screenshots are in the s14 evidence folder.
 * **No full i18n:** strings are English literals; only dates, times, numbers and relative times follow the locale. No RTL review.
 * The bell sits in the sidebar, which collapses into a drawer at 900 px and below: on small screens it is reachable only after opening
   the navigation.

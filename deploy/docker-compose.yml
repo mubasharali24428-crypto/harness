@@ -33,6 +33,9 @@ x-backend-env: &backend-env
   # operator-priced model is quoted and booked at ONE price. Unset keeps the
   # built-in catalog; a model neither prices is metered at the logged fallback.
   HARNESS_RATE_CARD_JSON: ${HARNESS_RATE_CARD_JSON:-}
+  # Part 51: the one region this deployment keeps data in (e.g. eu). Set, a workspace whose
+  # dataResidency names another region cannot be created there and accepts no runs. Empty = none declared.
+  HARNESS_DEPLOYMENT_REGION: ${HARNESS_DEPLOYMENT_REGION:-}
   # W28: delegated subagents; empty keeps the delegate route inert (SUBAGENTS_DISABLED).
   HARNESS_SUBAGENTS: ${HARNESS_SUBAGENTS:-}
   # W15 slice 2: per-TEAM budgets on the two spend surfaces (per minute).
@@ -886,6 +889,8 @@ services:
       AWS_S3_FORCE_PATH_STYLE: ${AWS_S3_FORCE_PATH_STYLE:-}
       WALG_COMPRESSION_METHOD: ${WALG_COMPRESSION_METHOD:-lz4}
       WALG_RETENTION_KEEP: ${WALG_RETENTION_KEEP:-0}
+      # Part 31/58: 1 = S3 legal holds follow run retention holds (bucket needs Object Lock; `holds` mode)
+      WALG_OBJECT_LOCK: ${WALG_OBJECT_LOCK:-0}
       WALG_LIST_JSON: ${WALG_LIST_JSON:-}
       WALG_EXTRA_ARGS: ${WALG_EXTRA_ARGS:-}
       WALG_LOG_DIR: /var/log/harness-walg

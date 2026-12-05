@@ -1,0 +1,2 @@
+cd section11 && if [ -d scripts ]; then ./.venv/bin/ruff check src tests scripts; else ./.venv/bin/ruff check src tests; fi
+All checks passed!

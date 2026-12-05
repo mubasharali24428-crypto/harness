@@ -1,0 +1,7152 @@
+{
+  "base": "http://localhost:3000",
+  "browser": "151.0.7922.34",
+  "axe": "present",
+  "data": "demo seed + throwaway login (synthetic)",
+  "results": [
+    {
+      "page": "auth/sso/callback",
+      "path": "/auth/sso/callback",
+      "viewport": "320x640",
+      "status": 200,
+      "landed": "/auth/sso/callback",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 320,
+        "scrollWidth": 320,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 1,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 0,
+        "skipLink": {
+          "label": "button",
+          "name": "Back to sign-in"
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "button \"Back to sign-in\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 18,
+        "incomplete": []
+      }
+    },
+    {
+      "page": "dashboard/cost",
+      "path": "/dashboard/cost",
+      "viewport": "320x640",
+      "status": 200,
+      "landed": "/dashboard/cost",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 320,
+        "scrollWidth": 403,
+        "overflowing": false,
+        "tableOnly": true,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 5,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "button \"30d\"",
+          "button \"90d\"",
+          "a \"Status & docs reference ↗\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 24,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "demo",
+      "path": "/demo",
+      "viewport": "320x640",
+      "status": 200,
+      "landed": "/demo",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 320,
+        "scrollWidth": 320,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 1,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 0,
+        "skipLink": {
+          "label": "button",
+          "name": "Try the demo"
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "button \"Try the demo\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 18,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "docs",
+      "path": "/docs",
+      "viewport": "320x640",
+      "status": 200,
+      "landed": "/docs",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 320,
+        "scrollWidth": 320,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 6,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 0,
+        "skipLink": {
+          "label": "pre",
+          "name": "docker compose -f deploy/docker-compose.yml up -d docker compose -f deploy/docker-compose.yml run --rm migrate curl -fsS http://127.0.0.1:8001/ready # {\"ok\":true,\"db\":\"ok\",\"migrations\":\"ok\"}"
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "pre \"docker compose -f deploy/docker-compose.\"",
+          "pre \"curl -sS -X POST http://127.0.0.1:8001/a\"",
+          "pre \"curl -sS -X POST http://127.0.0.1:8004/a\"",
+          "pre \"python3 scripts/migrate_agent_config.py \"",
+          "a \"Pricing and limits\"",
+          "a \"The recorded walkthrough\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 19,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "login",
+      "path": "/login",
+      "viewport": "320x640",
+      "status": 200,
+      "landed": "/login",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 320,
+        "scrollWidth": 320,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 4,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 0,
+        "skipLink": {
+          "label": "input#login-email",
+          "name": "Email address"
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "input#login-email \"Email address\"",
+          "button \"Enter the harness\"",
+          "button \"Try the demo →\"",
+          "button \"Sign in with team SSO →\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 21,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "meeting",
+      "path": "/meeting",
+      "viewport": "320x640",
+      "status": 200,
+      "landed": "/meeting",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 320,
+        "scrollWidth": 320,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 4,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "button \"Send\"",
+          "button \"Send @ai\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 24,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "notifications",
+      "path": "/notifications",
+      "viewport": "320x640",
+      "status": 200,
+      "landed": "/notifications",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 320,
+        "scrollWidth": 320,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 5,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "select \"Type All typesApprovalsMentionsHandoffsF\"",
+          "button \"Mark all read\"",
+          "a \"Settings, Notifications\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 25,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "notifications/unsubscribe",
+      "path": "/notifications/unsubscribe",
+      "viewport": "320x640",
+      "status": 200,
+      "landed": "/notifications/unsubscribe",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 320,
+        "scrollWidth": 320,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 0,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 0,
+        "skipLink": null,
+        "trap": false,
+        "cycled": true,
+        "sample": []
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 15,
+        "incomplete": []
+      }
+    },
+    {
+      "page": "onboarding",
+      "path": "/onboarding",
+      "viewport": "320x640",
+      "status": 200,
+      "landed": "/onboarding",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 320,
+        "scrollWidth": 320,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 3,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "button \"Refresh checklist\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 24,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "root (/)",
+      "path": "/",
+      "viewport": "320x640",
+      "status": 200,
+      "landed": "/",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 320,
+        "scrollWidth": 320,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 5,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "textarea#ws-composer-input \"Goal for a new run\"",
+          "summary \"Model and effort\"",
+          "summary \"Start with a screenshot\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 25,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "portal",
+      "path": "/portal",
+      "viewport": "320x640",
+      "status": 200,
+      "landed": "/portal",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 320,
+        "scrollWidth": 320,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 1,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 0,
+        "skipLink": {
+          "label": "button",
+          "name": "Sign out"
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "button \"Sign out\""
+        ]
+      },
+      "smallTargets": [
+        "button \"Sign out\" 56x18"
+      ],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 18,
+        "incomplete": []
+      }
+    },
+    {
+      "page": "pricing",
+      "path": "/pricing",
+      "viewport": "320x640",
+      "status": 200,
+      "landed": "/pricing",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 320,
+        "scrollWidth": 388,
+        "overflowing": false,
+        "tableOnly": true,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 2,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 0,
+        "skipLink": {
+          "label": "a",
+          "name": "quickstart"
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"quickstart\"",
+          "a \"sign in\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 19,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "projects/[projectId]/planning",
+      "path": "/projects/demo-proj-3163a0f345b6/planning",
+      "viewport": "320x640",
+      "status": 200,
+      "landed": "/projects/demo-proj-3163a0f345b6/planning",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 320,
+        "scrollWidth": 320,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 6,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "textarea \"Constraints (one per line)\"",
+          "textarea \"Acceptance criteria (one per line)\"",
+          "textarea \"Tasks (JSON)\"",
+          "button \"Propose assignments\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 24,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "projects/[projectId]/runs/[runId]/checkpoints",
+      "path": "/projects/demo-proj-3163a0f345b6/runs/demo-run-c12ab06e12d9/checkpoints",
+      "viewport": "320x640",
+      "status": 200,
+      "landed": "/projects/demo-proj-3163a0f345b6/runs/demo-run-c12ab06e12d9/checkpoints",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 320,
+        "scrollWidth": 320,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 2,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 22,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "run (shared run page)",
+      "path": "/projects/demo-proj-3163a0f345b6/runs/demo-run-c12ab06e12d9",
+      "viewport": "320x640",
+      "status": 200,
+      "landed": "/projects/demo-proj-3163a0f345b6/runs/demo-run-c12ab06e12d9",
+      "notes": [
+        "FAIL the terminal panel heading is not on the run page"
+      ],
+      "overflow": {
+        "innerWidth": 320,
+        "scrollWidth": 320,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 7,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "button \"Plan\"",
+          "button \"Terminal\"",
+          "button \"Evidence\"",
+          "button \"Advanced\"",
+          "button \"Try again\""
+        ]
+      },
+      "terminalPanel": false,
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 22,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "projects/[projectId]/runs/[runId]/report",
+      "path": "/projects/demo-proj-3163a0f345b6/runs/demo-run-c12ab06e12d9/report",
+      "viewport": "320x640",
+      "status": 200,
+      "landed": "/projects/demo-proj-3163a0f345b6/runs/demo-run-c12ab06e12d9/report",
+      "notes": [
+        "FAIL no tab stops"
+      ],
+      "overflow": {
+        "innerWidth": 320,
+        "scrollWidth": 320,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 0,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 0,
+        "skipLink": null,
+        "trap": false,
+        "cycled": true,
+        "sample": []
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 15,
+        "incomplete": []
+      }
+    },
+    {
+      "page": "projects/[projectId]/tree",
+      "path": "/projects/demo-proj-3163a0f345b6/tree",
+      "viewport": "320x640",
+      "status": 200,
+      "landed": "/projects/demo-proj-3163a0f345b6/tree",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 320,
+        "scrollWidth": 320,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 3,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"demo-proj-3163a0f345b6\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 25,
+        "incomplete": [
+          "aria-required-children",
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "review",
+      "path": "/review",
+      "viewport": "320x640",
+      "status": 200,
+      "landed": "/review",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 320,
+        "scrollWidth": 320,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 1,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 22,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "runs",
+      "path": "/runs",
+      "viewport": "320x640",
+      "status": 200,
+      "landed": "/runs",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 320,
+        "scrollWidth": 320,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 6,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "select#runs-status \"Status\"",
+          "select#runs-page-size \"Page size\"",
+          "button \"Refresh\"",
+          "a \"Open the Command Center\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 24,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "settings/account",
+      "path": "/settings/account",
+      "viewport": "320x640",
+      "status": 200,
+      "landed": "/settings/account",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 320,
+        "scrollWidth": 320,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 16,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 27,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "settings/billing",
+      "path": "/settings/billing",
+      "viewport": "320x640",
+      "status": 200,
+      "landed": "/settings/billing",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 320,
+        "scrollWidth": 320,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 11,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 22,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "settings/governance",
+      "path": "/settings/governance",
+      "viewport": "320x640",
+      "status": 200,
+      "landed": "/settings/governance",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 320,
+        "scrollWidth": 320,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 12,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 22,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "settings/integrations",
+      "path": "/settings/integrations",
+      "viewport": "320x640",
+      "status": 200,
+      "landed": "/settings/integrations",
+      "notes": [
+        "FAIL horizontal overflow 332 > 320: select#webhook-format right=332"
+      ],
+      "overflow": {
+        "innerWidth": 320,
+        "scrollWidth": 332,
+        "overflowing": true,
+        "tableOnly": false,
+        "wide": [
+          "select#webhook-format right=332"
+        ]
+      },
+      "keyboard": {
+        "stops": 31,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [
+        "button \"Create webhook\" 113x21"
+      ],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 26,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "settings/keys",
+      "path": "/settings/keys",
+      "viewport": "320x640",
+      "status": 200,
+      "landed": "/settings/keys",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 320,
+        "scrollWidth": 320,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 19,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 28,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "settings/models",
+      "path": "/settings/models",
+      "viewport": "320x640",
+      "status": 200,
+      "landed": "/settings/models",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 320,
+        "scrollWidth": 320,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 18,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 25,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "settings/notifications",
+      "path": "/settings/notifications",
+      "viewport": "320x640",
+      "status": 200,
+      "landed": "/settings/notifications",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 320,
+        "scrollWidth": 489,
+        "overflowing": false,
+        "tableOnly": true,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 39,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 28,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "settings/page",
+      "path": "/settings",
+      "viewport": "320x640",
+      "status": 200,
+      "landed": "/settings",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 320,
+        "scrollWidth": 320,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 22,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 24,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "settings/project",
+      "path": "/settings/project",
+      "viewport": "320x640",
+      "status": 200,
+      "landed": "/settings/project",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 320,
+        "scrollWidth": 320,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 13,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 24,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "settings/team",
+      "path": "/settings/team",
+      "viewport": "320x640",
+      "status": 200,
+      "landed": "/settings/team",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 320,
+        "scrollWidth": 320,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 23,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 28,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "triage",
+      "path": "/triage",
+      "viewport": "320x640",
+      "status": 200,
+      "landed": "/triage",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 320,
+        "scrollWidth": 320,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 1,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 22,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "auth/sso/callback",
+      "path": "/auth/sso/callback",
+      "viewport": "375x667",
+      "status": 200,
+      "landed": "/auth/sso/callback",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 1,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 0,
+        "skipLink": {
+          "label": "button",
+          "name": "Back to sign-in"
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "button \"Back to sign-in\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 18,
+        "incomplete": []
+      }
+    },
+    {
+      "page": "dashboard/cost",
+      "path": "/dashboard/cost",
+      "viewport": "375x667",
+      "status": 200,
+      "landed": "/dashboard/cost",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 375,
+        "scrollWidth": 403,
+        "overflowing": false,
+        "tableOnly": true,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 5,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "button \"30d\"",
+          "button \"90d\"",
+          "a \"Status & docs reference ↗\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 24,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "demo",
+      "path": "/demo",
+      "viewport": "375x667",
+      "status": 200,
+      "landed": "/demo",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 1,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 0,
+        "skipLink": {
+          "label": "button",
+          "name": "Try the demo"
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "button \"Try the demo\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 18,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "docs",
+      "path": "/docs",
+      "viewport": "375x667",
+      "status": 200,
+      "landed": "/docs",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 6,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 0,
+        "skipLink": {
+          "label": "pre",
+          "name": "docker compose -f deploy/docker-compose.yml up -d docker compose -f deploy/docker-compose.yml run --rm migrate curl -fsS http://127.0.0.1:8001/ready # {\"ok\":true,\"db\":\"ok\",\"migrations\":\"ok\"}"
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "pre \"docker compose -f deploy/docker-compose.\"",
+          "pre \"curl -sS -X POST http://127.0.0.1:8001/a\"",
+          "pre \"curl -sS -X POST http://127.0.0.1:8004/a\"",
+          "pre \"python3 scripts/migrate_agent_config.py \"",
+          "a \"Pricing and limits\"",
+          "a \"The recorded walkthrough\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 19,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "login",
+      "path": "/login",
+      "viewport": "375x667",
+      "status": 200,
+      "landed": "/login",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 4,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 0,
+        "skipLink": {
+          "label": "input#login-email",
+          "name": "Email address"
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "input#login-email \"Email address\"",
+          "button \"Enter the harness\"",
+          "button \"Try the demo →\"",
+          "button \"Sign in with team SSO →\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 21,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "meeting",
+      "path": "/meeting",
+      "viewport": "375x667",
+      "status": 200,
+      "landed": "/meeting",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 4,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "button \"Send\"",
+          "button \"Send @ai\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 24,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "notifications",
+      "path": "/notifications",
+      "viewport": "375x667",
+      "status": 200,
+      "landed": "/notifications",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 5,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "select \"Type All typesApprovalsMentionsHandoffsF\"",
+          "button \"Mark all read\"",
+          "a \"Settings, Notifications\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 25,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "notifications/unsubscribe",
+      "path": "/notifications/unsubscribe",
+      "viewport": "375x667",
+      "status": 200,
+      "landed": "/notifications/unsubscribe",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 0,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 0,
+        "skipLink": null,
+        "trap": false,
+        "cycled": true,
+        "sample": []
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 15,
+        "incomplete": []
+      }
+    },
+    {
+      "page": "onboarding",
+      "path": "/onboarding",
+      "viewport": "375x667",
+      "status": 200,
+      "landed": "/onboarding",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 3,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "button \"Refresh checklist\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 24,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "root (/)",
+      "path": "/",
+      "viewport": "375x667",
+      "status": 200,
+      "landed": "/",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 5,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "textarea#ws-composer-input \"Goal for a new run\"",
+          "summary \"Model and effort\"",
+          "summary \"Start with a screenshot\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 25,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "portal",
+      "path": "/portal",
+      "viewport": "375x667",
+      "status": 200,
+      "landed": "/portal",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 1,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 0,
+        "skipLink": {
+          "label": "button",
+          "name": "Sign out"
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "button \"Sign out\""
+        ]
+      },
+      "smallTargets": [
+        "button \"Sign out\" 56x18"
+      ],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 18,
+        "incomplete": []
+      }
+    },
+    {
+      "page": "pricing",
+      "path": "/pricing",
+      "viewport": "375x667",
+      "status": 200,
+      "landed": "/pricing",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 375,
+        "scrollWidth": 388,
+        "overflowing": false,
+        "tableOnly": true,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 2,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 0,
+        "skipLink": {
+          "label": "a",
+          "name": "quickstart"
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"quickstart\"",
+          "a \"sign in\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 19,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "projects/[projectId]/planning",
+      "path": "/projects/demo-proj-3163a0f345b6/planning",
+      "viewport": "375x667",
+      "status": 200,
+      "landed": "/projects/demo-proj-3163a0f345b6/planning",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 6,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "textarea \"Constraints (one per line)\"",
+          "textarea \"Acceptance criteria (one per line)\"",
+          "textarea \"Tasks (JSON)\"",
+          "button \"Propose assignments\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 24,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "projects/[projectId]/runs/[runId]/checkpoints",
+      "path": "/projects/demo-proj-3163a0f345b6/runs/demo-run-c12ab06e12d9/checkpoints",
+      "viewport": "375x667",
+      "status": 200,
+      "landed": "/projects/demo-proj-3163a0f345b6/runs/demo-run-c12ab06e12d9/checkpoints",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 2,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 22,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "run (shared run page)",
+      "path": "/projects/demo-proj-3163a0f345b6/runs/demo-run-c12ab06e12d9",
+      "viewport": "375x667",
+      "status": 200,
+      "landed": "/projects/demo-proj-3163a0f345b6/runs/demo-run-c12ab06e12d9",
+      "notes": [
+        "FAIL the terminal panel heading is not on the run page"
+      ],
+      "overflow": {
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 7,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "button \"Plan\"",
+          "button \"Terminal\"",
+          "button \"Evidence\"",
+          "button \"Advanced\"",
+          "button \"Try again\""
+        ]
+      },
+      "terminalPanel": false,
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 22,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "projects/[projectId]/runs/[runId]/report",
+      "path": "/projects/demo-proj-3163a0f345b6/runs/demo-run-c12ab06e12d9/report",
+      "viewport": "375x667",
+      "status": 200,
+      "landed": "/projects/demo-proj-3163a0f345b6/runs/demo-run-c12ab06e12d9/report",
+      "notes": [
+        "FAIL no tab stops"
+      ],
+      "overflow": {
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 0,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 0,
+        "skipLink": null,
+        "trap": false,
+        "cycled": true,
+        "sample": []
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 15,
+        "incomplete": []
+      }
+    },
+    {
+      "page": "projects/[projectId]/tree",
+      "path": "/projects/demo-proj-3163a0f345b6/tree",
+      "viewport": "375x667",
+      "status": 200,
+      "landed": "/projects/demo-proj-3163a0f345b6/tree",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 3,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"demo-proj-3163a0f345b6\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 25,
+        "incomplete": [
+          "aria-required-children",
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "review",
+      "path": "/review",
+      "viewport": "375x667",
+      "status": 200,
+      "landed": "/review",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 1,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 22,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "runs",
+      "path": "/runs",
+      "viewport": "375x667",
+      "status": 200,
+      "landed": "/runs",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 6,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "select#runs-status \"Status\"",
+          "select#runs-page-size \"Page size\"",
+          "button \"Refresh\"",
+          "a \"Open the Command Center\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 24,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "settings/account",
+      "path": "/settings/account",
+      "viewport": "375x667",
+      "status": 200,
+      "landed": "/settings/account",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 16,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 27,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "settings/billing",
+      "path": "/settings/billing",
+      "viewport": "375x667",
+      "status": 200,
+      "landed": "/settings/billing",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 11,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 22,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "settings/governance",
+      "path": "/settings/governance",
+      "viewport": "375x667",
+      "status": 200,
+      "landed": "/settings/governance",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 12,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 22,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "settings/integrations",
+      "path": "/settings/integrations",
+      "viewport": "375x667",
+      "status": 200,
+      "landed": "/settings/integrations",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 31,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [
+        "button \"Create webhook\" 113x21"
+      ],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 26,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "settings/keys",
+      "path": "/settings/keys",
+      "viewport": "375x667",
+      "status": 200,
+      "landed": "/settings/keys",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 19,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 28,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "settings/models",
+      "path": "/settings/models",
+      "viewport": "375x667",
+      "status": 200,
+      "landed": "/settings/models",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 18,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 25,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "settings/notifications",
+      "path": "/settings/notifications",
+      "viewport": "375x667",
+      "status": 200,
+      "landed": "/settings/notifications",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 375,
+        "scrollWidth": 489,
+        "overflowing": false,
+        "tableOnly": true,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 39,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 28,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "settings/page",
+      "path": "/settings",
+      "viewport": "375x667",
+      "status": 200,
+      "landed": "/settings",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 22,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 24,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "settings/project",
+      "path": "/settings/project",
+      "viewport": "375x667",
+      "status": 200,
+      "landed": "/settings/project",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 13,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 24,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "settings/team",
+      "path": "/settings/team",
+      "viewport": "375x667",
+      "status": 200,
+      "landed": "/settings/team",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 23,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 28,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "triage",
+      "path": "/triage",
+      "viewport": "375x667",
+      "status": 200,
+      "landed": "/triage",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 1,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 22,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "auth/sso/callback",
+      "path": "/auth/sso/callback",
+      "viewport": "640x800",
+      "status": 200,
+      "landed": "/auth/sso/callback",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 640,
+        "scrollWidth": 640,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 1,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 0,
+        "skipLink": {
+          "label": "button",
+          "name": "Back to sign-in"
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "button \"Back to sign-in\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 18,
+        "incomplete": []
+      }
+    },
+    {
+      "page": "dashboard/cost",
+      "path": "/dashboard/cost",
+      "viewport": "640x800",
+      "status": 200,
+      "landed": "/dashboard/cost",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 640,
+        "scrollWidth": 640,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 5,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "button \"30d\"",
+          "button \"90d\"",
+          "a \"Status & docs reference ↗\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 24,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "demo",
+      "path": "/demo",
+      "viewport": "640x800",
+      "status": 200,
+      "landed": "/demo",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 640,
+        "scrollWidth": 640,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 1,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 0,
+        "skipLink": {
+          "label": "button",
+          "name": "Try the demo"
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "button \"Try the demo\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 18,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "docs",
+      "path": "/docs",
+      "viewport": "640x800",
+      "status": 200,
+      "landed": "/docs",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 640,
+        "scrollWidth": 640,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 6,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 0,
+        "skipLink": {
+          "label": "pre",
+          "name": "docker compose -f deploy/docker-compose.yml up -d docker compose -f deploy/docker-compose.yml run --rm migrate curl -fsS http://127.0.0.1:8001/ready # {\"ok\":true,\"db\":\"ok\",\"migrations\":\"ok\"}"
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "pre \"docker compose -f deploy/docker-compose.\"",
+          "pre \"curl -sS -X POST http://127.0.0.1:8001/a\"",
+          "pre \"curl -sS -X POST http://127.0.0.1:8004/a\"",
+          "pre \"python3 scripts/migrate_agent_config.py \"",
+          "a \"Pricing and limits\"",
+          "a \"The recorded walkthrough\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 19,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "login",
+      "path": "/login",
+      "viewport": "640x800",
+      "status": 200,
+      "landed": "/login",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 640,
+        "scrollWidth": 640,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 4,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 0,
+        "skipLink": {
+          "label": "input#login-email",
+          "name": "Email address"
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "input#login-email \"Email address\"",
+          "button \"Enter the harness\"",
+          "button \"Try the demo →\"",
+          "button \"Sign in with team SSO →\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 21,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "meeting",
+      "path": "/meeting",
+      "viewport": "640x800",
+      "status": 200,
+      "landed": "/meeting",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 640,
+        "scrollWidth": 640,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 4,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "button \"Send\"",
+          "button \"Send @ai\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 24,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "notifications",
+      "path": "/notifications",
+      "viewport": "640x800",
+      "status": 200,
+      "landed": "/notifications",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 640,
+        "scrollWidth": 640,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 5,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "select \"Type All typesApprovalsMentionsHandoffsF\"",
+          "button \"Mark all read\"",
+          "a \"Settings, Notifications\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 25,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "notifications/unsubscribe",
+      "path": "/notifications/unsubscribe",
+      "viewport": "640x800",
+      "status": 200,
+      "landed": "/notifications/unsubscribe",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 640,
+        "scrollWidth": 640,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 0,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 0,
+        "skipLink": null,
+        "trap": false,
+        "cycled": true,
+        "sample": []
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 15,
+        "incomplete": []
+      }
+    },
+    {
+      "page": "onboarding",
+      "path": "/onboarding",
+      "viewport": "640x800",
+      "status": 200,
+      "landed": "/onboarding",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 640,
+        "scrollWidth": 640,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 3,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "button \"Refresh checklist\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 24,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "root (/)",
+      "path": "/",
+      "viewport": "640x800",
+      "status": 200,
+      "landed": "/",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 640,
+        "scrollWidth": 640,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 5,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "textarea#ws-composer-input \"Goal for a new run\"",
+          "summary \"Model and effort\"",
+          "summary \"Start with a screenshot\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 25,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "portal",
+      "path": "/portal",
+      "viewport": "640x800",
+      "status": 200,
+      "landed": "/portal",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 640,
+        "scrollWidth": 640,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 1,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 0,
+        "skipLink": {
+          "label": "button",
+          "name": "Sign out"
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "button \"Sign out\""
+        ]
+      },
+      "smallTargets": [
+        "button \"Sign out\" 56x18"
+      ],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 18,
+        "incomplete": []
+      }
+    },
+    {
+      "page": "pricing",
+      "path": "/pricing",
+      "viewport": "640x800",
+      "status": 200,
+      "landed": "/pricing",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 640,
+        "scrollWidth": 640,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 2,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 0,
+        "skipLink": {
+          "label": "a",
+          "name": "quickstart"
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"quickstart\"",
+          "a \"sign in\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 19,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "projects/[projectId]/planning",
+      "path": "/projects/demo-proj-3163a0f345b6/planning",
+      "viewport": "640x800",
+      "status": 200,
+      "landed": "/projects/demo-proj-3163a0f345b6/planning",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 640,
+        "scrollWidth": 640,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 6,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "textarea \"Constraints (one per line)\"",
+          "textarea \"Acceptance criteria (one per line)\"",
+          "textarea \"Tasks (JSON)\"",
+          "button \"Propose assignments\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 24,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "projects/[projectId]/runs/[runId]/checkpoints",
+      "path": "/projects/demo-proj-3163a0f345b6/runs/demo-run-c12ab06e12d9/checkpoints",
+      "viewport": "640x800",
+      "status": 200,
+      "landed": "/projects/demo-proj-3163a0f345b6/runs/demo-run-c12ab06e12d9/checkpoints",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 640,
+        "scrollWidth": 640,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 2,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 22,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "run (shared run page)",
+      "path": "/projects/demo-proj-3163a0f345b6/runs/demo-run-c12ab06e12d9",
+      "viewport": "640x800",
+      "status": 200,
+      "landed": "/projects/demo-proj-3163a0f345b6/runs/demo-run-c12ab06e12d9",
+      "notes": [
+        "FAIL the terminal panel heading is not on the run page"
+      ],
+      "overflow": {
+        "innerWidth": 640,
+        "scrollWidth": 640,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 7,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "button \"Plan\"",
+          "button \"Terminal\"",
+          "button \"Evidence\"",
+          "button \"Advanced\"",
+          "button \"Try again\""
+        ]
+      },
+      "terminalPanel": false,
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 22,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "projects/[projectId]/runs/[runId]/report",
+      "path": "/projects/demo-proj-3163a0f345b6/runs/demo-run-c12ab06e12d9/report",
+      "viewport": "640x800",
+      "status": 200,
+      "landed": "/projects/demo-proj-3163a0f345b6/runs/demo-run-c12ab06e12d9/report",
+      "notes": [
+        "FAIL no tab stops"
+      ],
+      "overflow": {
+        "innerWidth": 640,
+        "scrollWidth": 640,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 0,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 0,
+        "skipLink": null,
+        "trap": false,
+        "cycled": true,
+        "sample": []
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 15,
+        "incomplete": []
+      }
+    },
+    {
+      "page": "projects/[projectId]/tree",
+      "path": "/projects/demo-proj-3163a0f345b6/tree",
+      "viewport": "640x800",
+      "status": 200,
+      "landed": "/projects/demo-proj-3163a0f345b6/tree",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 640,
+        "scrollWidth": 640,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 3,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"demo-proj-3163a0f345b6\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 25,
+        "incomplete": [
+          "aria-required-children",
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "review",
+      "path": "/review",
+      "viewport": "640x800",
+      "status": 200,
+      "landed": "/review",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 640,
+        "scrollWidth": 640,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 1,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 22,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "runs",
+      "path": "/runs",
+      "viewport": "640x800",
+      "status": 200,
+      "landed": "/runs",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 640,
+        "scrollWidth": 640,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 6,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "select#runs-status \"Status\"",
+          "select#runs-page-size \"Page size\"",
+          "button \"Refresh\"",
+          "a \"Open the Command Center\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 24,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "settings/account",
+      "path": "/settings/account",
+      "viewport": "640x800",
+      "status": 200,
+      "landed": "/settings/account",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 640,
+        "scrollWidth": 640,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 16,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 27,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "settings/billing",
+      "path": "/settings/billing",
+      "viewport": "640x800",
+      "status": 200,
+      "landed": "/settings/billing",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 640,
+        "scrollWidth": 640,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 11,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 22,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "settings/governance",
+      "path": "/settings/governance",
+      "viewport": "640x800",
+      "status": 200,
+      "landed": "/settings/governance",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 640,
+        "scrollWidth": 640,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 12,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 22,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "settings/integrations",
+      "path": "/settings/integrations",
+      "viewport": "640x800",
+      "status": 200,
+      "landed": "/settings/integrations",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 640,
+        "scrollWidth": 640,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 31,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [
+        "button \"Create webhook\" 113x21"
+      ],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 26,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "settings/keys",
+      "path": "/settings/keys",
+      "viewport": "640x800",
+      "status": 200,
+      "landed": "/settings/keys",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 640,
+        "scrollWidth": 640,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 19,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 28,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "settings/models",
+      "path": "/settings/models",
+      "viewport": "640x800",
+      "status": 200,
+      "landed": "/settings/models",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 640,
+        "scrollWidth": 640,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 18,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 25,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "settings/notifications",
+      "path": "/settings/notifications",
+      "viewport": "640x800",
+      "status": 200,
+      "landed": "/settings/notifications",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 640,
+        "scrollWidth": 640,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 39,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 28,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "settings/page",
+      "path": "/settings",
+      "viewport": "640x800",
+      "status": 200,
+      "landed": "/settings",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 640,
+        "scrollWidth": 640,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 22,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 24,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "settings/project",
+      "path": "/settings/project",
+      "viewport": "640x800",
+      "status": 200,
+      "landed": "/settings/project",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 640,
+        "scrollWidth": 640,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 13,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 24,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "settings/team",
+      "path": "/settings/team",
+      "viewport": "640x800",
+      "status": 200,
+      "landed": "/settings/team",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 640,
+        "scrollWidth": 640,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 23,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 28,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "triage",
+      "path": "/triage",
+      "viewport": "640x800",
+      "status": 200,
+      "landed": "/triage",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 640,
+        "scrollWidth": 640,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 1,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 22,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "auth/sso/callback",
+      "path": "/auth/sso/callback",
+      "viewport": "768x1024",
+      "status": 200,
+      "landed": "/auth/sso/callback",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 1,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 0,
+        "skipLink": {
+          "label": "button",
+          "name": "Back to sign-in"
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "button \"Back to sign-in\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 18,
+        "incomplete": []
+      }
+    },
+    {
+      "page": "dashboard/cost",
+      "path": "/dashboard/cost",
+      "viewport": "768x1024",
+      "status": 200,
+      "landed": "/dashboard/cost",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 5,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "button \"30d\"",
+          "button \"90d\"",
+          "a \"Status & docs reference ↗\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 24,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "demo",
+      "path": "/demo",
+      "viewport": "768x1024",
+      "status": 200,
+      "landed": "/demo",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 1,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 0,
+        "skipLink": {
+          "label": "button",
+          "name": "Try the demo"
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "button \"Try the demo\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 18,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "docs",
+      "path": "/docs",
+      "viewport": "768x1024",
+      "status": 200,
+      "landed": "/docs",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 6,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 0,
+        "skipLink": {
+          "label": "pre",
+          "name": "docker compose -f deploy/docker-compose.yml up -d docker compose -f deploy/docker-compose.yml run --rm migrate curl -fsS http://127.0.0.1:8001/ready # {\"ok\":true,\"db\":\"ok\",\"migrations\":\"ok\"}"
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "pre \"docker compose -f deploy/docker-compose.\"",
+          "pre \"curl -sS -X POST http://127.0.0.1:8001/a\"",
+          "pre \"curl -sS -X POST http://127.0.0.1:8004/a\"",
+          "pre \"python3 scripts/migrate_agent_config.py \"",
+          "a \"Pricing and limits\"",
+          "a \"The recorded walkthrough\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 19,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "login",
+      "path": "/login",
+      "viewport": "768x1024",
+      "status": 200,
+      "landed": "/login",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 4,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 0,
+        "skipLink": {
+          "label": "input#login-email",
+          "name": "Email address"
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "input#login-email \"Email address\"",
+          "button \"Enter the harness\"",
+          "button \"Try the demo →\"",
+          "button \"Sign in with team SSO →\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 21,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "meeting",
+      "path": "/meeting",
+      "viewport": "768x1024",
+      "status": 200,
+      "landed": "/meeting",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 4,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "button \"Send\"",
+          "button \"Send @ai\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 24,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "notifications",
+      "path": "/notifications",
+      "viewport": "768x1024",
+      "status": 200,
+      "landed": "/notifications",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 5,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "select \"Type All typesApprovalsMentionsHandoffsF\"",
+          "button \"Mark all read\"",
+          "a \"Settings, Notifications\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 25,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "notifications/unsubscribe",
+      "path": "/notifications/unsubscribe",
+      "viewport": "768x1024",
+      "status": 200,
+      "landed": "/notifications/unsubscribe",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 0,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 0,
+        "skipLink": null,
+        "trap": false,
+        "cycled": true,
+        "sample": []
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 15,
+        "incomplete": []
+      }
+    },
+    {
+      "page": "onboarding",
+      "path": "/onboarding",
+      "viewport": "768x1024",
+      "status": 200,
+      "landed": "/onboarding",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 3,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "button \"Refresh checklist\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 24,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "root (/)",
+      "path": "/",
+      "viewport": "768x1024",
+      "status": 200,
+      "landed": "/",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 5,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "textarea#ws-composer-input \"Goal for a new run\"",
+          "summary \"Model and effort\"",
+          "summary \"Start with a screenshot\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 25,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "portal",
+      "path": "/portal",
+      "viewport": "768x1024",
+      "status": 200,
+      "landed": "/portal",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 1,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 0,
+        "skipLink": {
+          "label": "button",
+          "name": "Sign out"
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "button \"Sign out\""
+        ]
+      },
+      "smallTargets": [
+        "button \"Sign out\" 56x18"
+      ],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 18,
+        "incomplete": []
+      }
+    },
+    {
+      "page": "pricing",
+      "path": "/pricing",
+      "viewport": "768x1024",
+      "status": 200,
+      "landed": "/pricing",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 2,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 0,
+        "skipLink": {
+          "label": "a",
+          "name": "quickstart"
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"quickstart\"",
+          "a \"sign in\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 19,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "projects/[projectId]/planning",
+      "path": "/projects/demo-proj-3163a0f345b6/planning",
+      "viewport": "768x1024",
+      "status": 200,
+      "landed": "/projects/demo-proj-3163a0f345b6/planning",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 6,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "textarea \"Constraints (one per line)\"",
+          "textarea \"Acceptance criteria (one per line)\"",
+          "textarea \"Tasks (JSON)\"",
+          "button \"Propose assignments\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 24,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "projects/[projectId]/runs/[runId]/checkpoints",
+      "path": "/projects/demo-proj-3163a0f345b6/runs/demo-run-c12ab06e12d9/checkpoints",
+      "viewport": "768x1024",
+      "status": 200,
+      "landed": "/projects/demo-proj-3163a0f345b6/runs/demo-run-c12ab06e12d9/checkpoints",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 2,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 22,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "run (shared run page)",
+      "path": "/projects/demo-proj-3163a0f345b6/runs/demo-run-c12ab06e12d9",
+      "viewport": "768x1024",
+      "status": 200,
+      "landed": "/projects/demo-proj-3163a0f345b6/runs/demo-run-c12ab06e12d9",
+      "notes": [
+        "FAIL the terminal panel heading is not on the run page"
+      ],
+      "overflow": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 7,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "button \"Plan\"",
+          "button \"Terminal\"",
+          "button \"Evidence\"",
+          "button \"Advanced\"",
+          "button \"Try again\""
+        ]
+      },
+      "terminalPanel": false,
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 22,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "projects/[projectId]/runs/[runId]/report",
+      "path": "/projects/demo-proj-3163a0f345b6/runs/demo-run-c12ab06e12d9/report",
+      "viewport": "768x1024",
+      "status": 200,
+      "landed": "/projects/demo-proj-3163a0f345b6/runs/demo-run-c12ab06e12d9/report",
+      "notes": [
+        "FAIL no tab stops"
+      ],
+      "overflow": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 0,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 0,
+        "skipLink": null,
+        "trap": false,
+        "cycled": true,
+        "sample": []
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 15,
+        "incomplete": []
+      }
+    },
+    {
+      "page": "projects/[projectId]/tree",
+      "path": "/projects/demo-proj-3163a0f345b6/tree",
+      "viewport": "768x1024",
+      "status": 200,
+      "landed": "/projects/demo-proj-3163a0f345b6/tree",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 3,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"demo-proj-3163a0f345b6\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 25,
+        "incomplete": [
+          "aria-required-children",
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "review",
+      "path": "/review",
+      "viewport": "768x1024",
+      "status": 200,
+      "landed": "/review",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 3,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 2,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Skip to content\"",
+          "button \"☰Open navigation\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 22,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "runs",
+      "path": "/runs",
+      "viewport": "768x1024",
+      "status": 200,
+      "landed": "/runs",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 6,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "select#runs-status \"Status\"",
+          "select#runs-page-size \"Page size\"",
+          "button \"Refresh\"",
+          "a \"Open the Command Center\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 24,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "settings/account",
+      "path": "/settings/account",
+      "viewport": "768x1024",
+      "status": 200,
+      "landed": "/settings/account",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 16,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 27,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "settings/billing",
+      "path": "/settings/billing",
+      "viewport": "768x1024",
+      "status": 200,
+      "landed": "/settings/billing",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 11,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 22,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "settings/governance",
+      "path": "/settings/governance",
+      "viewport": "768x1024",
+      "status": 200,
+      "landed": "/settings/governance",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 12,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 22,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "settings/integrations",
+      "path": "/settings/integrations",
+      "viewport": "768x1024",
+      "status": 200,
+      "landed": "/settings/integrations",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 31,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [
+        "button \"Create webhook\" 113x21"
+      ],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 26,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "settings/keys",
+      "path": "/settings/keys",
+      "viewport": "768x1024",
+      "status": 200,
+      "landed": "/settings/keys",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 19,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 27,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "settings/models",
+      "path": "/settings/models",
+      "viewport": "768x1024",
+      "status": 200,
+      "landed": "/settings/models",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 18,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 25,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "settings/notifications",
+      "path": "/settings/notifications",
+      "viewport": "768x1024",
+      "status": 200,
+      "landed": "/settings/notifications",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 39,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 28,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "settings/page",
+      "path": "/settings",
+      "viewport": "768x1024",
+      "status": 200,
+      "landed": "/settings",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 22,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 24,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "settings/project",
+      "path": "/settings/project",
+      "viewport": "768x1024",
+      "status": 200,
+      "landed": "/settings/project",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 13,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 24,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "settings/team",
+      "path": "/settings/team",
+      "viewport": "768x1024",
+      "status": 200,
+      "landed": "/settings/team",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 23,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 27,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "triage",
+      "path": "/triage",
+      "viewport": "768x1024",
+      "status": 200,
+      "landed": "/triage",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 3,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 2,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Skip to content\"",
+          "button \"☰Open navigation\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 22,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "auth/sso/callback",
+      "path": "/auth/sso/callback",
+      "viewport": "1280x800",
+      "status": 200,
+      "landed": "/auth/sso/callback",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 1280,
+        "scrollWidth": 1280,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 1,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 0,
+        "skipLink": {
+          "label": "button",
+          "name": "Back to sign-in"
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "button \"Back to sign-in\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 18,
+        "incomplete": []
+      }
+    },
+    {
+      "page": "dashboard/cost",
+      "path": "/dashboard/cost",
+      "viewport": "1280x800",
+      "status": 200,
+      "landed": "/dashboard/cost",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 1280,
+        "scrollWidth": 1280,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 5,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "button \"30d\"",
+          "button \"90d\"",
+          "a \"Status & docs reference ↗\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 29,
+        "incomplete": []
+      }
+    },
+    {
+      "page": "demo",
+      "path": "/demo",
+      "viewport": "1280x800",
+      "status": 200,
+      "landed": "/demo",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 1280,
+        "scrollWidth": 1280,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 1,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 0,
+        "skipLink": {
+          "label": "button",
+          "name": "Try the demo"
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "button \"Try the demo\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 18,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "docs",
+      "path": "/docs",
+      "viewport": "1280x800",
+      "status": 200,
+      "landed": "/docs",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 1280,
+        "scrollWidth": 1280,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 6,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 0,
+        "skipLink": {
+          "label": "pre",
+          "name": "docker compose -f deploy/docker-compose.yml up -d docker compose -f deploy/docker-compose.yml run --rm migrate curl -fsS http://127.0.0.1:8001/ready # {\"ok\":true,\"db\":\"ok\",\"migrations\":\"ok\"}"
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "pre \"docker compose -f deploy/docker-compose.\"",
+          "pre \"curl -sS -X POST http://127.0.0.1:8001/a\"",
+          "pre \"curl -sS -X POST http://127.0.0.1:8004/a\"",
+          "pre \"python3 scripts/migrate_agent_config.py \"",
+          "a \"Pricing and limits\"",
+          "a \"The recorded walkthrough\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 18,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "login",
+      "path": "/login",
+      "viewport": "1280x800",
+      "status": 200,
+      "landed": "/login",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 1280,
+        "scrollWidth": 1280,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 4,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 0,
+        "skipLink": {
+          "label": "input#login-email",
+          "name": "Email address"
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "input#login-email \"Email address\"",
+          "button \"Enter the harness\"",
+          "button \"Try the demo →\"",
+          "button \"Sign in with team SSO →\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 21,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "meeting",
+      "path": "/meeting",
+      "viewport": "1280x800",
+      "status": 200,
+      "landed": "/meeting",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 1280,
+        "scrollWidth": 1280,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 4,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "button \"Send\"",
+          "button \"Send @ai\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 28,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "notifications",
+      "path": "/notifications",
+      "viewport": "1280x800",
+      "status": 200,
+      "landed": "/notifications",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 1280,
+        "scrollWidth": 1280,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 5,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "select \"Type All typesApprovalsMentionsHandoffsF\"",
+          "button \"Mark all read\"",
+          "a \"Settings, Notifications\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 28,
+        "incomplete": []
+      }
+    },
+    {
+      "page": "notifications/unsubscribe",
+      "path": "/notifications/unsubscribe",
+      "viewport": "1280x800",
+      "status": 200,
+      "landed": "/notifications/unsubscribe",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 1280,
+        "scrollWidth": 1280,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 0,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 0,
+        "skipLink": null,
+        "trap": false,
+        "cycled": true,
+        "sample": []
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 15,
+        "incomplete": []
+      }
+    },
+    {
+      "page": "onboarding",
+      "path": "/onboarding",
+      "viewport": "1280x800",
+      "status": 200,
+      "landed": "/onboarding",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 1280,
+        "scrollWidth": 1280,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 3,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "button \"Refresh checklist\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 29,
+        "incomplete": []
+      }
+    },
+    {
+      "page": "root (/)",
+      "path": "/",
+      "viewport": "1280x800",
+      "status": 200,
+      "landed": "/",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 1280,
+        "scrollWidth": 1280,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 5,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "textarea#ws-composer-input \"Goal for a new run\"",
+          "summary \"Model and effort\"",
+          "summary \"Start with a screenshot\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 28,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "portal",
+      "path": "/portal",
+      "viewport": "1280x800",
+      "status": 200,
+      "landed": "/portal",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 1280,
+        "scrollWidth": 1280,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 1,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 0,
+        "skipLink": {
+          "label": "button",
+          "name": "Sign out"
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "button \"Sign out\""
+        ]
+      },
+      "smallTargets": [
+        "button \"Sign out\" 56x18"
+      ],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 18,
+        "incomplete": []
+      }
+    },
+    {
+      "page": "pricing",
+      "path": "/pricing",
+      "viewport": "1280x800",
+      "status": 200,
+      "landed": "/pricing",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 1280,
+        "scrollWidth": 1280,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 2,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 0,
+        "skipLink": {
+          "label": "a",
+          "name": "quickstart"
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"quickstart\"",
+          "a \"sign in\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 19,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "projects/[projectId]/planning",
+      "path": "/projects/demo-proj-3163a0f345b6/planning",
+      "viewport": "1280x800",
+      "status": 200,
+      "landed": "/projects/demo-proj-3163a0f345b6/planning",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 1280,
+        "scrollWidth": 1280,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 6,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "textarea \"Constraints (one per line)\"",
+          "textarea \"Acceptance criteria (one per line)\"",
+          "textarea \"Tasks (JSON)\"",
+          "button \"Propose assignments\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 28,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "projects/[projectId]/runs/[runId]/checkpoints",
+      "path": "/projects/demo-proj-3163a0f345b6/runs/demo-run-c12ab06e12d9/checkpoints",
+      "viewport": "1280x800",
+      "status": 200,
+      "landed": "/projects/demo-proj-3163a0f345b6/runs/demo-run-c12ab06e12d9/checkpoints",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 1280,
+        "scrollWidth": 1280,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 2,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 27,
+        "incomplete": []
+      }
+    },
+    {
+      "page": "run (shared run page)",
+      "path": "/projects/demo-proj-3163a0f345b6/runs/demo-run-c12ab06e12d9",
+      "viewport": "1280x800",
+      "status": 200,
+      "landed": "/projects/demo-proj-3163a0f345b6/runs/demo-run-c12ab06e12d9",
+      "notes": [
+        "FAIL the terminal panel heading is not on the run page"
+      ],
+      "overflow": {
+        "innerWidth": 1280,
+        "scrollWidth": 1280,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 7,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "button \"Plan\"",
+          "button \"Terminal\"",
+          "button \"Evidence\"",
+          "button \"Advanced\"",
+          "button \"Try again\""
+        ]
+      },
+      "terminalPanel": false,
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 27,
+        "incomplete": []
+      }
+    },
+    {
+      "page": "projects/[projectId]/runs/[runId]/report",
+      "path": "/projects/demo-proj-3163a0f345b6/runs/demo-run-c12ab06e12d9/report",
+      "viewport": "1280x800",
+      "status": 200,
+      "landed": "/projects/demo-proj-3163a0f345b6/runs/demo-run-c12ab06e12d9/report",
+      "notes": [
+        "FAIL no tab stops"
+      ],
+      "overflow": {
+        "innerWidth": 1280,
+        "scrollWidth": 1280,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 0,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 0,
+        "skipLink": null,
+        "trap": false,
+        "cycled": true,
+        "sample": []
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 15,
+        "incomplete": []
+      }
+    },
+    {
+      "page": "projects/[projectId]/tree",
+      "path": "/projects/demo-proj-3163a0f345b6/tree",
+      "viewport": "1280x800",
+      "status": 200,
+      "landed": "/projects/demo-proj-3163a0f345b6/tree",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 1280,
+        "scrollWidth": 1280,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 3,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"demo-proj-3163a0f345b6\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 29,
+        "incomplete": [
+          "aria-required-children"
+        ]
+      }
+    },
+    {
+      "page": "review",
+      "path": "/review",
+      "viewport": "1280x800",
+      "status": 200,
+      "landed": "/review",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 1280,
+        "scrollWidth": 1280,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 1,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 27,
+        "incomplete": []
+      }
+    },
+    {
+      "page": "runs",
+      "path": "/runs",
+      "viewport": "1280x800",
+      "status": 200,
+      "landed": "/runs",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 1280,
+        "scrollWidth": 1280,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 6,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "select#runs-status \"Status\"",
+          "select#runs-page-size \"Page size\"",
+          "button \"Refresh\"",
+          "a \"Open the Command Center\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 27,
+        "incomplete": []
+      }
+    },
+    {
+      "page": "settings/account",
+      "path": "/settings/account",
+      "viewport": "1280x800",
+      "status": 200,
+      "landed": "/settings/account",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 1280,
+        "scrollWidth": 1280,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 16,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 31,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "settings/billing",
+      "path": "/settings/billing",
+      "viewport": "1280x800",
+      "status": 200,
+      "landed": "/settings/billing",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 1280,
+        "scrollWidth": 1280,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 11,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 27,
+        "incomplete": []
+      }
+    },
+    {
+      "page": "settings/governance",
+      "path": "/settings/governance",
+      "viewport": "1280x800",
+      "status": 200,
+      "landed": "/settings/governance",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 1280,
+        "scrollWidth": 1280,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 12,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 27,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "settings/integrations",
+      "path": "/settings/integrations",
+      "viewport": "1280x800",
+      "status": 200,
+      "landed": "/settings/integrations",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 1280,
+        "scrollWidth": 1280,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 31,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [
+        "button \"Create webhook\" 113x21"
+      ],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 29,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "page": "settings/keys",
+      "path": "/settings/keys",
+      "viewport": "1280x800",
+      "status": 200,
+      "landed": "/settings/keys",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 1280,
+        "scrollWidth": 1280,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 19,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 31,
+        "incomplete": []
+      }
+    },
+    {
+      "page": "settings/models",
+      "path": "/settings/models",
+      "viewport": "1280x800",
+      "status": 200,
+      "landed": "/settings/models",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 1280,
+        "scrollWidth": 1280,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 18,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 28,
+        "incomplete": []
+      }
+    },
+    {
+      "page": "settings/notifications",
+      "path": "/settings/notifications",
+      "viewport": "1280x800",
+      "status": 200,
+      "landed": "/settings/notifications",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 1280,
+        "scrollWidth": 1280,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 39,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 31,
+        "incomplete": []
+      }
+    },
+    {
+      "page": "settings/page",
+      "path": "/settings",
+      "viewport": "1280x800",
+      "status": 200,
+      "landed": "/settings",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 1280,
+        "scrollWidth": 1280,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 22,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 29,
+        "incomplete": []
+      }
+    },
+    {
+      "page": "settings/project",
+      "path": "/settings/project",
+      "viewport": "1280x800",
+      "status": 200,
+      "landed": "/settings/project",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 1280,
+        "scrollWidth": 1280,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 13,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 28,
+        "incomplete": []
+      }
+    },
+    {
+      "page": "settings/team",
+      "path": "/settings/team",
+      "viewport": "1280x800",
+      "status": 200,
+      "landed": "/settings/team",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 1280,
+        "scrollWidth": 1280,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 23,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\"",
+          "a \"Project rules\"",
+          "a \"Team and invites\"",
+          "a \"Organization governance\"",
+          "a \"Notification settings\"",
+          "a \"Models and reasoning\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 30,
+        "incomplete": []
+      }
+    },
+    {
+      "page": "triage",
+      "path": "/triage",
+      "viewport": "1280x800",
+      "status": 200,
+      "landed": "/triage",
+      "notes": [],
+      "overflow": {
+        "innerWidth": 1280,
+        "scrollWidth": 1280,
+        "overflowing": false,
+        "tableOnly": false,
+        "wide": []
+      },
+      "keyboard": {
+        "stops": 1,
+        "unnamed": [],
+        "noIndicator": [],
+        "notJudged": 1,
+        "skipLink": {
+          "label": "a",
+          "name": "Skip to content",
+          "landed": {
+            "tag": "main",
+            "id": "main-content",
+            "inMain": true,
+            "hash": ""
+          },
+          "nextStopInMain": true
+        },
+        "trap": false,
+        "cycled": true,
+        "sample": [
+          "a \"Skip to content\""
+        ]
+      },
+      "smallTargets": [],
+      "axe": {
+        "ran": true,
+        "version": "4.13.0",
+        "violations": [],
+        "passes": 27,
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    }
+  ],
+  "keyboardAction": {
+    "name": "keyboard-only: send a direction to the agent",
+    "ok": false,
+    "detail": "Direction for the agent textbox not reached within 80 Tabs"
+  },
+  "jumpToLatest": {
+    "name": "keyboard-only: history log, Jump to latest",
+    "ok": false,
+    "detail": "could not run: locator.waitFor: Timeout 15000ms exceeded."
+  }
+}

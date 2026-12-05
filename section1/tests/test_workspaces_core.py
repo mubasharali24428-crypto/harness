@@ -76,6 +76,22 @@ async def test_visibility_and_residency_validation(env):
     assert r.status_code == 422
 
 
+async def test_declared_deployment_region_refuses_other_residency(env, monkeypatch):
+    """Part 51 (2026-11-29): a workspace cannot be created in, or moved to, another region."""
+    client, _, team, _ = env
+    monkeypatch.setenv("HARNESS_DEPLOYMENT_REGION", "eu")
+    r = await client.post(W, json={"name": "Elsewhere", "dataResidency": "us"},
+                          headers=bearer(team["eng@a.io"]))
+    assert r.status_code == 422
+    assert r.json()["detail"]["error"]["code"] == "WORKSPACE_RESIDENCY_MISMATCH"
+    ws = await create_ws(client, team["eng@a.io"], "Here", dataResidency="EU")
+    r = await client.patch(f"{W}/{ws['id']}", json={"dataResidency": "us"},
+                           headers=bearer(team["eng@a.io"]))
+    assert r.json()["detail"]["error"]["code"] == "WORKSPACE_RESIDENCY_MISMATCH"
+    monkeypatch.delenv("HARNESS_DEPLOYMENT_REGION")
+    await create_ws(client, team["eng@a.io"], "Anywhere", dataResidency="us")  # none declared
+
+
 async def test_private_workspace_hidden_from_nonmembers_but_not_admin(env):
     client, factory, team, other = env
     ws = await create_ws(client, team["eng@a.io"], "Secret", visibility="private")

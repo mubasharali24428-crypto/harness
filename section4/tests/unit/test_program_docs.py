@@ -33,6 +33,8 @@ DOCUMENTED_ABSENT = {
 EXTERNALLY_GATED = ("03", "37", "52", "53", "58", "61")
 
 LINK = re.compile(r"(?<!!)\[[^\]]*\]\(([^)\s]+)\)")
+FENCE = re.compile(r"```.*?```", re.S)
+CODESPAN = re.compile(r"`[^`\n]*`")
 PATHLIKE = re.compile(r"[\w.\[\]-]+(?:/[\w.\[\]-]+)*\.(?:md|py|tsx?|yml|yaml|json|sql|sh|mjs)\b")
 BACKTICKED = re.compile(r"`([^`\n]+)`")
 BASES = (ROOT, ROOT / "docs", BRIEFS)
@@ -73,10 +75,19 @@ def _matrix_rows() -> list[dict[str, str]]:
     return rows
 
 
+def _prose(md: Path) -> str:
+    """Text outside code: fenced blocks and inline spans never render links.
+
+    Quoted diffs and regexes contain bracket-paren pairs (`cfg[1](runId)`,
+    `["\\']([A-Z]...)`) that match LINK but are code, not markdown.
+    """
+    return CODESPAN.sub("", FENCE.sub("", md.read_text(encoding="utf-8", errors="replace")))
+
+
 def test_markdown_links_in_briefs_resolve():
     broken = []
     for md in sorted(BRIEFS.rglob("*.md")):
-        for target in LINK.findall(md.read_text(encoding="utf-8", errors="replace")):
+        for target in LINK.findall(_prose(md)):
             if target.startswith(("http://", "https://", "mailto:", "#")):
                 continue
             if not (md.parent / target.split("#")[0].split("?")[0]).exists():

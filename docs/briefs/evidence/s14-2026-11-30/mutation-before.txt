@@ -1,0 +1,32 @@
+
+Running 4 tests using 1 worker
+
+  ✓  1 [chromium] › e2e/part56-regressions.e2e.ts:13:7 › Part 56 regression pins › documentation code blocks are keyboard-focusable at phone width (162ms)
+  ✓  2 [chromium] › e2e/part56-regressions.e2e.ts:23:7 › Part 56 regression pins › a red pill meets 4.5:1 in the light theme (827ms)
+  ✘  3 [chromium] › e2e/part56-regressions.e2e.ts:37:7 › Part 56 regression pins › the integrations form does not widen the page at 320 px (870ms)
+  ✓  4 [chromium] › e2e/part56-regressions.e2e.ts:49:7 › Part 56 regression pins › meeting cards do not widen the page at 320 px (883ms)
+
+
+  1) [chromium] › e2e/part56-regressions.e2e.ts:37:7 › Part 56 regression pins › the integrations form does not widen the page at 320 px 
+
+    Error: page scrolls sideways (332 > 320)
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 321
+    Received:    332
+
+      44 |       scroll: document.documentElement.scrollWidth,
+      45 |     }));
+    > 46 |     expect(size.scroll, `page scrolls sideways (${size.scroll} > ${size.inner})`).toBeLessThanOrEqual(size.inner + 1);
+         |                                                                                   ^
+      47 |   });
+      48 |
+      49 |   test("meeting cards do not widen the page at 320 px", async ({ page }) => {
+        at /Users/user/untitled folder 2/harness/section7/e2e/part56-regressions.e2e.ts:46:83
+
+    Error Context: test-results/part56-regressions.e2e.ts--a5d39-ot-widen-the-page-at-320-px-chromium/error-context.md
+
+  1 failed
+    [chromium] › e2e/part56-regressions.e2e.ts:37:7 › Part 56 regression pins › the integrations form does not widen the page at 320 px 
+  3 passed (4.8s)

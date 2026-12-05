@@ -29,7 +29,11 @@ operators must keep the Prometheus alerts page open during a pilot.
 An importable Grafana dashboard definition is provided at
 [`deploy/observability/dashboards/harness-overview.json`](../../deploy/observability/dashboards/harness-overview.json).
 Import it into a Grafana instance with a Prometheus data source. It is a visualization artifact;
-the repository does not currently deploy Grafana or provision its data source. The 5xx ratio and
+the repository does not currently deploy Grafana or provision its data source. The dashboard declares a
+`DS_PROMETHEUS` data-source variable, so it binds to the instance's Prometheus data source with no manual
+mapping. On 2026-11-29 it was imported into a throwaway local Grafana 11.3.0 wired to the RC stack's
+Prometheus and looked at: all six panels render live series, and the 5xx ratio reads 0 rather than "No data"
+when no 5xx has occurred (`docs/briefs/evidence/s13-2026-11-29/part55.md`). The 5xx ratio and
 scrape status are useful signals but are not a complete request-based availability SLI.
 
 ## Capacity envelope and load scenarios

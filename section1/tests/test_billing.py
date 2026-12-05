@@ -506,3 +506,88 @@ def test_migration_sql_style_matches_siblings():
     assert "\tCHECK (plan IN ('free', 'pro', 'team'))," in sql
     assert "\tFOREIGN KEY(team_id) REFERENCES teams (id)" in sql
     assert "CREATE UNIQUE INDEX uq_billing_plans_team_id ON billing_plans (team_id);" in sql
+
+
+# ------------------------------------------------- part 57.002/.007: org usage (2026-11-29)
+
+
+async def _org_schema(factory) -> None:
+    import re
+    from pathlib import Path
+
+    sql = (Path(__file__).parents[1] / "migrations" / "0038_organizations.sql").read_text()
+    async with factory() as db:
+        for stmt in filter(str.strip, re.sub(r"--[^\n]*", "", sql).split(";")):
+            await db.execute(text(stmt))
+        await db.execute(text("ALTER TABLE projects ADD COLUMN workspace_id VARCHAR(36)"))
+        await db.execute(text("INSERT INTO organizations (id, name, slug, created_at)"
+                              " VALUES ('org-1', 'O', 'o', CURRENT_TIMESTAMP)"))
+        await db.commit()
+
+
+async def _join_org(factory, user: dict, role: str | None, *, team_in_org: bool = True) -> None:
+    async with factory() as db:
+        if team_in_org:
+            await db.execute(text("UPDATE teams SET org_id = 'org-1' WHERE id = :t"), {"t": user["teamId"]})
+        if role:
+            await db.execute(text("INSERT INTO org_members (org_id, user_id, role, created_at)"
+                                  " VALUES ('org-1', :u, :r, CURRENT_TIMESTAMP)"),
+                             {"u": user["userId"], "r": role})
+        await db.commit()
+
+
+async def test_org_usage_breaks_spend_down_for_billing_managers_only(billing_factory, billing_client):
+    await _org_schema(billing_factory)
+    owner = await _seed_user(billing_factory, "owner@o.io")
+    bill = await _seed_user(billing_factory, "bill@o.io", role="engineer")
+    member = await _seed_user(billing_factory, "member@o.io")      # team admin, plain org member
+    outsider = await _seed_user(billing_factory, "out@x.io")       # team outside the org
+    await _join_org(billing_factory, owner, "owner")
+    await _join_org(billing_factory, bill, "billing_admin")
+    await _join_org(billing_factory, member, "member")
+    await _join_org(billing_factory, outsider, None, team_in_org=False)
+    await _seed_spend(billing_factory, owner["teamId"], [(1.25, 1), (0.75, 2), (9.0, -2)])  # -2h = last month
+    await _seed_spend(billing_factory, bill["teamId"], [(0.5, 3)])
+    await _seed_spend(billing_factory, outsider["teamId"], [(100.0, 1)])
+    async with billing_factory() as db:
+        await db.execute(text("UPDATE projects SET workspace_id = 'ws-1' WHERE team_id = :t"),
+                         {"t": owner["teamId"]})
+        await db.commit()
+
+    for who in (owner, bill):
+        r = await billing_client.get("/api/v1/orgs/org-1/usage", headers=_bearer(who["token"]))
+        assert r.status_code == 200, r.text
+        body = r.json()
+        assert body["totalUsd"] == 2.5  # this month, this org only: not last month's 9, not the outsider's 100
+        assert [(t["teamId"], t["usd"]) for t in body["byTeam"]] == [
+            (owner["teamId"], 2.0), (bill["teamId"], 0.5)]
+        assert {w["workspaceId"]: w["usd"] for w in body["byWorkspace"]} == {"ws-1": 2.0, None: 0.5}
+        assert body["byAgentRole"] == [{"agentRole": "planner", "usd": 2.5}]
+        assert body["runCount"] == 2 and body["topRuns"][0]["usd"] == 2.0
+
+    for who in (member, outsider):  # plain member and non-member: the same 404
+        r = await billing_client.get("/api/v1/orgs/org-1/usage", headers=_bearer(who["token"]))
+        assert r.status_code == 404 and r.json()["detail"]["error"]["code"] == "NOT_FOUND"
+    r = await billing_client.get("/api/v1/orgs/nope/usage", headers=_bearer(owner["token"]))
+    assert r.status_code == 404
+
+
+async def test_billing_permission_is_separate_from_run_permission(billing_factory, billing_client):
+    """Part 57.008 (2026-11-29): in an org team, billing follows the org billing role, not the team
+    role. A billing admin who is only a team viewer can set limits yet holds no run permission; a team
+    admin who is a plain org member can run work yet cannot touch billing."""
+    from harness_contracts import Principal, Role, can
+
+    await _org_schema(billing_factory)
+    bill = await _seed_user(billing_factory, "sep-bill@o.io", role="viewer")
+    lead = await _seed_user(billing_factory, "sep-lead@o.io", role="admin", team_id=bill["teamId"])
+    await _join_org(billing_factory, bill, "billing_admin")
+    await _join_org(billing_factory, lead, "member")
+    body = {"monthlyBudgetUsd": 30.0, "maxConcurrentRuns": 1, "budgetAlertPercent": 70}
+    r = await billing_client.put("/api/v1/billing/plan", json=body, headers=_bearer(bill["token"]))
+    assert r.status_code == 200, r.text
+    r = await billing_client.put("/api/v1/billing/plan", json=body, headers=_bearer(lead["token"]))
+    assert r.status_code == 403
+    viewer = Principal(userId=bill["userId"], teamId=bill["teamId"], role=Role.VIEWER)
+    admin = Principal(userId=lead["userId"], teamId=lead["teamId"], role=Role.ADMIN)
+    assert not can(viewer, "run") and can(admin, "run")

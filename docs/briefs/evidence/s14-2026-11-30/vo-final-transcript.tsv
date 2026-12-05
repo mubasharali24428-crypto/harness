@@ -1,0 +1,72 @@
+step	VoiceOver announcement
+E1 dashboard loaded	Chrome AI Engineering Harness - Google Chrome window has keyboard focus
+E2 goal typed	You are currently on a list. To move between items in this list, press Control-Option-Right Arrow or Control-Option-Left Arrow. Press Control-Option-Command-Slash to bring up the more content menu.
+E3 Propose plan clicked (true)	main
+E4 run created (awaiting approval)	You are currently on a group.
+E5 Approve plan clicked (true)	Plan approved. Start the run when you are ready.
+E6 plan approved	You are currently on a button. To click this button, press Control-Option-Space.
+E7 Start run clicked (true)	AI Engineering Harness web content
+E8 run executing	Drift Benchmark 2 Drift Benchmark 2 window Drift Workbench sections table Row 2 of 18 Dashboard selected
+F1 direction textbox announced	Drift Workbench sections table Row 2 of 18 Dashboard selected
+F2 direction typed	Use three retries
+F3 Send clicked (true)	Dashboard (⌘1) You are currently on a cell, inside of a table.  To navigate the cells within a table, press @VOModifier() and then Up Arrow, Down Arrow, Left Arrow, or Right Arrow. To exit this table, press Control-Option-Shift-Up Arrow.
+F4 live region after send	Dashboard (⌘1) You are currently on a cell, inside of a table.  To navigate the cells within a table, press @VOModifier() and then Up Arrow, Down Arrow, Left Arrow, or Right Arrow. To exit this table, press Control-Option-Shift-Up Arrow.
+G1 history log announced	Drift Workbench sections table Row 2 of 18 Dashboard selected
+G2 VO cursor into log	Drift Workbench sections table Row 2 of 18 Dashboard selected
+G3 VO reads a log entry	Drift Workbench sections table Row 2 of 18 Dashboard selected
+H1 settings/team loaded	Chrome AI Engineering Harness - Google Chrome window AI Engineering Harness web content
+H2 first team control announced	link Skip to content
+I0 current run page	You are currently on a link, inside of web content. To click this link, press Control-Option-Space. To exit this web area, press Control-Option-Shift-Up Arrow.
+I0 run page loaded	harness-demo-textstats PROJECT menu pop up collapsed button
+I1 VO announces direction textbox after CDP Tab-back	Direction for the agent Enter to send · Shift+Enter for a new line text entry area
+I2 direction typed (VO repeats typed text)	Use three retries
+I3 Send clicked — live region	You are currently on a text area. Press Control-Option-Command-Slash to bring up the more content menu.
+J1 VO announces history log	Direction for the agent Enter to send · Shift+Enter for a new line text entry area
+J2 VO cursor into log	Direction for the agent Enter to send · Shift+Enter for a new line text entry area
+K0 focus on history log via CDP	Dashboard (⌘1) You are currently on a cell, inside of a table.  To navigate the cells within a table, press @VOModifier() and then Up Arrow, Down Arrow, Left Arrow, or Right Arrow. To exit this table, press Control-Option-Shift-Up Arrow.
+K-Move VO Cursor Right [ERR 32:70: execution error: VoiceOver got an error: An error of type 4 has occurred. (4)
+]	Dashboard (⌘1) You are currently on a cell, inside of a table.  To navigate the cells within a table, press @VOModifier() and then Up Arrow, Down Arrow, Left Arrow, or Right Arrow. To exit this table, press Control-Option-Shift-Up Arrow.
+K-Read from VO Cursor [ERR 32:69: execution error: VoiceOver got an error: An error of type 4 has occurred. (4)
+]	Dashboard (⌘1) You are currently on a cell, inside of a table.  To navigate the cells within a table, press @VOModifier() and then Up Arrow, Down Arrow, Left Arrow, or Right Arrow. To exit this table, press Control-Option-Shift-Up Arrow.
+K-Read Next [ERR 32:59: execution error: VoiceOver got an error: An error of type 4 has occurred. (4)
+]	Dashboard (⌘1) You are currently on a cell, inside of a table.  To navigate the cells within a table, press @VOModifier() and then Up Arrow, Down Arrow, Left Arrow, or Right Arrow. To exit this table, press Control-Option-Shift-Up Arrow.
+K-Read All [ERR 32:58: execution error: VoiceOver got an error: An error of type 4 has occurred. (4)
+]	Dashboard (⌘1) You are currently on a cell, inside of a table.  To navigate the cells within a table, press @VOModifier() and then Up Arrow, Down Arrow, Left Arrow, or Right Arrow. To exit this table, press Control-Option-Shift-Up Arrow.
+K-Move VO Cursor Down [ERR 32:69: execution error: VoiceOver got an error: An error of type 4 has occurred. (4)
+]	Dashboard (⌘1) You are currently on a cell, inside of a table.  To navigate the cells within a table, press @VOModifier() and then Up Arrow, Down Arrow, Left Arrow, or Right Arrow. To exit this table, press Control-Option-Shift-Up Arrow.
+K-Speak Text Under Cursor [ERR 32:73: execution error: VoiceOver got an error: An error of type 4 has occurred. (4)
+]	Dashboard (⌘1) You are currently on a cell, inside of a table.  To navigate the cells within a table, press @VOModifier() and then Up Arrow, Down Arrow, Left Arrow, or Right Arrow. To exit this table, press Control-Option-Shift-Up Arrow.
+K-Move to Next Item [ERR 32:67: execution error: VoiceOver got an error: An error of type 4 has occurred. (4)
+]	Dashboard (⌘1) You are currently on a cell, inside of a table.  To navigate the cells within a table, press @VOModifier() and then Up Arrow, Down Arrow, Left Arrow, or Right Arrow. To exit this table, press Control-Option-Shift-Up Arrow.
+L0 dashboard	Chrome localhost - Network error - Google Chrome window image
+L1 new run proposed	You are currently on an image, inside of web content. To begin interacting with the contents of this image, press Control-Option-Shift-Down Arrow. To exit this web area, press Control-Option-Shift-Up Arrow.
+L2 plan approved	You are currently on an image, inside of web content. To begin interacting with the contents of this image, press Control-Option-Shift-Down Arrow. To exit this web area, press Control-Option-Shift-Up Arrow.
+L3 run started	Drift Benchmark 2 Drift Benchmark 2 window Dashboard level 1 cell has alternate items
+L4 log focused via CDP	Drift Benchmark 2 Drift Benchmark 2 window Dashboard level 1 cell has alternate items
+L5 VO after Tab-back on log	Chrome localhost - Network error - Google Chrome window image
+L6 VO after Tab forward from log	image
+L7 VO back on log	Details button
+M0 dashboard loaded	Execute
+M1 run proposed	Execute
+M2 plan approved	Execute
+M3 run started	Execute
+M4 history log announced by VO after real Tab-back	Direction for the agent Enter to send · Shift+Enter for a new line text entry area
+M5 VO cursor moved into log (Ctrl+Opt+Right)	Model and effort collapsed disclosure triangle, group
+M6 VO reads next log item	Enter to send · Shift+Enter for a new line
+N0 dashboard	link Pricing
+N1 run executing	Ship AI-written code.
+N2 log scrolled into view + focused	Keep the veto.
+N3 VO after Shift+Tab from log	Switch to light theme button Get started navigation
+N4 VO after Tab back onto log	link Watch a recorded run
+N5 VO on first history entry	You are currently on a link. To click this link, press Control-Option-Space.
+P0 demo run landed	You are currently on a heading level 2, inside of web content.  To exit this web area, press Control-Option-Shift-Up Arrow.
+P1 log scrolled + focused	You are currently on a heading level 2, inside of web content.  To exit this web area, press Control-Option-Shift-Up Arrow.
+P2 Shift+Tab off log	Sign in with team SSO → button
+P3 Tab back onto log	Tab search menu pop up pop up button
+P4 first history entry focused	Tab search menu pop up pop up button
+P0b signed in	You are currently on a region.
+P0 demo run landed	You are currently on a selectable text.
+P1 log scrolled + focused	You are currently on a selectable text.
+P2 Shift+Tab off log	Sign out button complementary
+P3 Tab back onto log	Open diff button textstats.stats.median_word_length currently raises NotImplementedE… section header
+P4 first history entry focused	Open diff button textstats.stats.median_word_length currently raises NotImplementedE… section header

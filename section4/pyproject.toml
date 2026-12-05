@@ -44,6 +44,11 @@ harness_orchestrator = ["dsh_plugins/*.js"]
 asyncio_mode = "auto"
 testpaths = ["tests"]
 pythonpath = ["src", "tests", "../contracts/src"]
+# One third-party notice (fastapi.testclient -> starlette) about httpx; nothing in this repo triggers it.
+# Everything else stays a normal warning.
+filterwarnings = [
+    "ignore:Using `httpx` with `starlette.testclient` is deprecated",
+]
 
 [tool.ruff]
 line-length = 100

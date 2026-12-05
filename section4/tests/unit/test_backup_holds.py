@@ -104,3 +104,65 @@ def test_snapshot_expiry_waits_for_holds(run, tmp_path, env, kept):
     r, _ = run(DUMP, BACKUP_DIR=str(d), BACKUP_KEEP="1", **env)
     assert r.returncode == 0, r.stderr
     assert len(list(d.glob("*.dump"))) == kept
+
+
+# ------------------------------------- part 31/58: S3 Object Lock legal holds (2026-11-29)
+
+# Answers a two-page ListObjectVersions (one delete marker to skip) and records every
+# legal-hold PUT as "<key> <versionId> <status>".
+_CURL = r"""
+cat > /dev/null   # credentials arrive on stdin (-K -), never as arguments
+case "$*" in *"$FAKE_SECRET"*) echo "secret on the command line" >&2; exit 9 ;; esac
+for a in "$@"; do last="$a"; case "$a" in versionId=*) vid=${a#versionId=} ;; esac; done
+case "$*" in
+  *legal-hold*)
+    key=${last#*/bkt/}; key=${key%\?legal-hold}
+    status=$(printf %s "$*" | sed -n 's/.*<Status>\([A-Z]*\)<\/Status>.*/\1/p')
+    echo "$key $vid $status" >> "$FAKE_LOCK_LOG" ;;
+  *key-marker=*)
+    echo '<ListVersionsResult><IsTruncated>false</IsTruncated><Version><Key>pg/wal_005/000000010000000000000003.lz4</Key><VersionId>v3</VersionId><IsLatest>true</IsLatest></Version></ListVersionsResult>' ;;
+  *)
+    echo '<ListVersionsResult><IsTruncated>true</IsTruncated><NextKeyMarker>pg/basebackups_005/base_1/part_1.tar.lz4</NextKeyMarker><NextVersionIdMarker>v1</NextVersionIdMarker><DeleteMarker><Key>pg/basebackups_005/base_1/part_1.tar.lz4</Key><VersionId>dm1</VersionId><IsLatest>true</IsLatest></DeleteMarker><Version><Key>pg/basebackups_005/base_1/part_1.tar.lz4</Key><VersionId>v1</VersionId><IsLatest>false</IsLatest></Version><Version><Key>pg/basebackups_005/base_1_backup_stop_sentinel.json</Key><VersionId>v2</VersionId><IsLatest>true</IsLatest></Version></ListVersionsResult>' ;;
+esac
+"""
+
+# The expired (delete-marked) part_1 keeps its data as noncurrent version v1: it must be held too.
+KEYS = ["pg/basebackups_005/base_1/part_1.tar.lz4 v1",
+        "pg/basebackups_005/base_1_backup_stop_sentinel.json v2",
+        "pg/wal_005/000000010000000000000003.lz4 v3"]
+
+
+@pytest.fixture
+def lock_run(run, tmp_path):
+    _bin(tmp_path / "bin", "curl", _CURL)
+    lock_log = tmp_path / "lock.log"
+
+    def go(**env):
+        lock_log.write_text("")
+        r, _ = run(WALG, "holds", WALG_S3_PREFIX="s3://bkt/pg", WALG_OBJECT_LOCK="1",
+                   AWS_ENDPOINT="http://s3.test", AWS_ACCESS_KEY_ID="AKTEST",
+                   AWS_SECRET_ACCESS_KEY="not-a-real-secret-123", FAKE_SECRET="not-a-real-secret-123",
+                   FAKE_LOCK_LOG=str(lock_log), **env)
+        return r, lock_log.read_text().split("\n")[:-1]
+    return go
+
+
+@pytest.mark.parametrize("env", [{"FAKE_HOLDS": "2"}, {"FAKE_PSQL_FAIL": "1"}, {"FAKE_HOLDS": "x"}])
+def test_active_or_unreadable_holds_put_a_legal_hold_on_every_backup_object(lock_run, env):
+    r, puts = lock_run(**env)
+    assert r.returncode == 0, r.stderr
+    assert puts == [f"{k} ON" for k in KEYS]  # both pages of the listing, nothing skipped
+    assert "legal hold ON on 3 object version(s)" in r.stderr
+
+
+def test_legal_holds_are_lifted_once_no_hold_remains(lock_run):
+    r, puts = lock_run(FAKE_HOLDS="0")
+    assert r.returncode == 0, r.stderr
+    assert puts == [f"{k} OFF" for k in KEYS]
+
+
+def test_holds_mode_refuses_without_object_lock_or_s3(run):
+    r, _ = run(WALG, "holds", WALG_FILE_PREFIX="/unused")
+    assert r.returncode != 0 and "WALG_OBJECT_LOCK=1" in r.stderr
+    r, _ = run(WALG, "holds", WALG_FILE_PREFIX="/unused", WALG_OBJECT_LOCK="1")
+    assert r.returncode != 0 and "needs an S3 target" in r.stderr

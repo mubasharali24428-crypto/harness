@@ -1,0 +1,7 @@
+pg-up: using the caller-supplied Postgres (HARNESS_TEST_PG_EXTERNAL=1)
+cd section1 && HARNESS_TEST_PG=1 HARNESS_DATABASE_URL="postgresql+asyncpg://harness:harness@127.0.0.1:55499/harness" HARNESS_TEST_PG_DSN="postgresql://harness:harness@127.0.0.1:55499/harness" HARNESS_TEST_PG_CONTAINER="${HARNESS_TEST_PG_CONTAINER:-$(docker compose -f "/private/tmp/claude-501/-Users-user--claude-spares-spare-ivbRuO/ffc3acf2-1950-41d4-a630-f2ed0e6197fc/scratchpad/q1/wt2/deploy/docker-compose.yml" ps -q db)}" ./.venv/bin/python -m pytest tests/ -q
+ERROR: file or directory not found: folder
+
+
+no tests ran in 0.00s
+make[1]: *** [pg-probe-s1] Error 4

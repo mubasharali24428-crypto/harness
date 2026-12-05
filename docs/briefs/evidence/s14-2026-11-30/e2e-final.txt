@@ -1,0 +1,12 @@
+
+Running 7 tests using 1 worker
+
+  ✓  1 [chromium] › e2e/a11y.e2e.ts:67:7 › Part 56 accessibility walk (compose stack) › login page has no WCAG 2.2 A/AA violations (592ms)
+  ✓  2 [chromium] › e2e/a11y.e2e.ts:73:7 › Part 56 accessibility walk (compose stack) › signed-in pages have no WCAG 2.2 A/AA violations (21.2s)
+  ✓  3 [chromium] › e2e/a11y.e2e.ts:90:7 › Part 56 accessibility walk (compose stack) › run page has no WCAG 2.2 A/AA violations (5.8s)
+  ✓  4 [chromium] › e2e/part56-regressions.e2e.ts:13:7 › Part 56 regression pins › documentation code blocks are keyboard-focusable at phone width (122ms)
+  ✓  5 [chromium] › e2e/part56-regressions.e2e.ts:23:7 › Part 56 regression pins › a red pill meets 4.5:1 in the light theme (695ms)
+  ✓  6 [chromium] › e2e/part56-regressions.e2e.ts:37:7 › Part 56 regression pins › the integrations form does not widen the page at 320 px (839ms)
+  ✓  7 [chromium] › e2e/part56-regressions.e2e.ts:49:7 › Part 56 regression pins › meeting cards do not widen the page at 320 px (823ms)
+
+  7 passed (31.7s)

@@ -695,6 +695,9 @@ async def list_audit(
     request: Request,
     principal: Annotated[object, Depends(get_principal)],
     limit: int = AUDIT_PAGE_DEFAULT,
+    action: str = "",
+    actor: str = "",
+    targetId: str = "",
 ) -> dict:
     """Admin-only, newest-first, bounded page of audit rows (team-scoped).
 
@@ -716,25 +719,34 @@ async def list_audit(
     # both dialects; Postgres' jsonb text form uses the same `", "`/`": "`
     # separators as json.dumps, so the needle matches byte-for-byte.
     needle = f'"teamId": "{principal.teamId}"'
+    # Part 51.005 (2026-11-29): optional filters narrow the SAME team scope; they never widen it.
+    filters, params = "", {"team": principal.teamId, "needle": needle, "limit": limit}
+    if action:
+        filters += " AND a.action LIKE :action"
+        params["action"] = action.replace("%", "") + "%"  # prefix match; `_` may only widen within the team
+    if actor:
+        filters += " AND a.actor_member_id = :actor"
+        params["actor"] = actor
+    if targetId:
+        filters += " AND a.target_id = :target"
+        params["target"] = targetId
     async with request.app.state.session_factory() as db:
         rows = (
             (
                 await db.execute(
                     text(
-                        "SELECT seq, actor_member_id, actor_kind, action,"
-                        " target_type, target_id, detail, ts"
-                        " FROM audit_log"
-                        " WHERE actor_member_id IN ("
+                        "SELECT a.seq, a.actor_member_id, a.actor_kind, a.action,"
+                        " a.target_type, a.target_id, a.detail, a.ts,"
+                        " m.display_name AS actor_name, m.role AS actor_role"
+                        " FROM audit_log a LEFT JOIN team_members m ON m.id = a.actor_member_id"
+                        " WHERE (a.actor_member_id IN ("
                         "   SELECT id FROM team_members WHERE team_id = :team)"
-                        " OR (actor_member_id IS NULL"
-                        "     AND CAST(detail AS TEXT) LIKE '%' || :needle || '%')"
-                        " ORDER BY seq DESC LIMIT :limit"
+                        " OR (a.actor_member_id IS NULL"
+                        "     AND CAST(a.detail AS TEXT) LIKE '%' || :needle || '%'))"
+                        + filters
+                        + " ORDER BY a.seq DESC LIMIT :limit"
                     ),
-                    {
-                        "team": principal.teamId,
-                        "needle": needle,
-                        "limit": limit,
-                    },
+                    params,
                 )
             )
             .mappings()
@@ -752,6 +764,8 @@ async def list_audit(
             {
                 "seq": row["seq"],
                 "actorMemberId": row["actor_member_id"],
+                "actorName": row["actor_name"],
+                "actorRole": str(row["actor_role"]).lower() if row["actor_role"] else None,
                 "actorKind": row["actor_kind"],
                 "action": row["action"],
                 "targetType": row["target_type"],

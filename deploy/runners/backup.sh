@@ -16,6 +16,8 @@
 #   list      inventory backups already in storage
 #   retention prune storage to WALG_RETENTION_KEEP newest fulls
 #   config    secrets-masked configuration dump (dry-run; no storage traffic)
+#   holds     with WALG_OBJECT_LOCK=1: S3 legal holds on every backup object while
+#             run retention holds are active or unreadable, lifted when none remain
 #
 # Usage:
 #   backup.sh [mode] [wal-segment-path]
@@ -64,7 +66,7 @@ log() { printf '[walg-backup %s] %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*" >&2
 die() { log "ERROR: $*"; exit 1; }
 
 usage() {
-    sed -n '2,58p' "$0" | grep -E '^#' | sed 's/^# \{0,1\}//'
+    sed -n '2,59p' "$0" | grep -E '^#' | sed 's/^# \{0,1\}//'
 }
 
 # --- run-log side channel ----------------------------------------------------
@@ -133,6 +135,72 @@ holds_forbid_pruning() {
     case "$HOLDS" in '' | *[!0-9]*) tlog "WARN: unreadable hold count '$HOLDS'; not pruning"; return 0 ;; esac
     if [ "$HOLDS" -gt 0 ]; then tlog "retention: $HOLDS run retention hold(s) active"; return 0; fi
     return 1
+}
+
+# --- part 31/58 (2026-11-29): S3 Object Lock legal holds follow run retention holds ---------------
+# A bucket lifecycle rule expires objects without asking these scripts, so the hold check in prune()
+# cannot protect against it. With WALG_OBJECT_LOCK=1 (S3 target, bucket created with Object Lock
+# enabled) every backup object under WALG_S3_PREFIX carries an S3 legal hold while run retention
+# holds are active or unreadable (fail closed); S3 refuses to delete a version under legal hold,
+# whichever rule or person asks. Once no hold remains the legal holds are lifted, so lifecycle and
+# retention work again. Needs curl with --aws-sigv4 and openssl. Credentials reach curl on stdin
+# (-K -), never on its command line. With AWS_ENDPOINT set, requests use path-style URLs.
+s3() {
+    printf 'user = "%s:%s"\n' "${AWS_ACCESS_KEY_ID:-}" "${AWS_SECRET_ACCESS_KEY:-}" |
+        curl -sS --fail-with-body -K - --aws-sigv4 "aws:amz:${AWS_DEFAULT_REGION:-us-east-1}:s3" \
+            ${AWS_SESSION_TOKEN:+-H "x-amz-security-token: $AWS_SESSION_TOKEN"} "$@"
+}
+
+sync_object_lock_holds() {
+    [ "${WALG_OBJECT_LOCK:-0}" = 1 ] || return 0
+    [ -n "${WALG_S3_PREFIX:-}" ] || die "WALG_OBJECT_LOCK=1 needs an S3 target (WALG_S3_PREFIX)"
+    command -v curl >/dev/null 2>&1 || die "WALG_OBJECT_LOCK=1 needs curl (with --aws-sigv4)"
+    if holds_forbid_pruning; then status=ON; else status=OFF; fi
+    rest=${WALG_S3_PREFIX#s3://}
+    bucket=${rest%%/*}
+    prefix=${rest#"$bucket"}
+    prefix=${prefix#/}
+    if [ -n "${AWS_ENDPOINT:-}" ]; then
+        base="${AWS_ENDPOINT%/}/$bucket"
+    else
+        base="https://$bucket.s3.${AWS_DEFAULT_REGION:-us-east-1}.amazonaws.com"
+    fi
+    body="<LegalHold xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\"><Status>$status</Status></LegalHold>"
+    md5=$(printf %s "$body" | openssl dgst -md5 -binary | base64)
+    # Every VERSION, not only current objects: after a lifecycle Expiration writes a delete marker the
+    # data lives on as a noncurrent version, which must be held (and later released) by its versionId.
+    kmark=""
+    vmark=""
+    n=0
+    while :; do
+        page=$(s3 --url-query "prefix=$prefix" ${kmark:+--url-query "key-marker=$kmark"} \
+            ${vmark:+--url-query "version-id-marker=$vmark"} "$base/?versions") ||
+            die "object lock: cannot list versions under $WALG_S3_PREFIX"
+        pairs=$(printf %s "$page" | tr '<' '\n' | awk '
+            /^Version>/ {v = 1; k = ""; id = ""} /^DeleteMarker>/ {v = 0}
+            v && /^Key>/ {k = substr($0, 5)} v && /^VersionId>/ {id = substr($0, 11)}
+            /^\/Version>/ {if (v && k != "" && id != "") print k " " id; v = 0}')
+        while read -r key vid; do
+            [ -n "$key" ] || continue
+            case "$key" in
+                *[!A-Za-z0-9/._-]*) die "object lock: refusing unexpected key '$key'" ;;
+            esac
+            s3 -X PUT -H "Content-MD5: $md5" -H "Content-Type: application/xml" --data "$body" \
+                --url-query "versionId=$vid" "$base/$key?legal-hold" >/dev/null ||
+                die "object lock: cannot set legal hold $status on $key ($vid)"
+            n=$((n + 1))
+        done <<EOF2
+$pairs
+EOF2
+        case "$page" in
+            *"<IsTruncated>true</IsTruncated>"*)
+                kmark=$(printf %s "$page" | tr '<' '\n' | sed -n 's/^NextKeyMarker>//p')
+                vmark=$(printf %s "$page" | tr '<' '\n' | sed -n 's/^NextVersionIdMarker>//p') ;;
+            *) break ;;
+        esac
+        [ -n "$kmark" ] || die "object lock: truncated listing without a key marker"
+    done
+    tlog "object lock: legal hold $status on $n object version(s) under $WALG_S3_PREFIX"
 }
 
 PRUNE_SKIPPED=0
@@ -232,6 +300,14 @@ run_mode_once() {
             tlog "base backup complete"
             prune
             verify_base "$START_TS"
+            sync_object_lock_holds
+            ;;
+
+        holds)
+            # Run on a schedule shorter than the bucket's shortest lifecycle age, and after
+            # placing or releasing a run retention hold.
+            [ "${WALG_OBJECT_LOCK:-0}" = 1 ] || die "holds mode needs WALG_OBJECT_LOCK=1"
+            sync_object_lock_holds
             ;;
 
         wal)

@@ -691,3 +691,67 @@ def test_stopped_run_with_proven_usage_lands_in_the_ledger(db_factory):
     rows = run(_ledger_rows(db_factory))
     assert [(r["run_id"], r["input_tokens"], r["output_tokens"]) for r in rows] == [
         ("run-a", 7045, 64)]
+
+
+# ------------------------------------------- part 57: in-flight hold (2026-11-29)
+
+
+def test_inflight_hold_counts_against_the_cap_and_settles_to_the_booking(db_factory, tmp_path):
+    """While the engine runs, the plan estimate is held in cost_ledger, so a second run that
+    would cross the cap is refused (it was allowed before: the gate saw $0 in flight). At settle
+    the hold is gone and the gate's spend equals the booked row exactly: no double count, no drift."""
+    from harness_orchestrator.budget import check_budget
+
+    seen: dict = {}
+
+    class InFlightEngine(StubEngine):
+        def execute_goal(self, goal=None, session_id=None):
+            async def probe():  # the engine runs in a worker thread: own loop, own engine
+                eng = create_async_engine(f"sqlite+aiosqlite:///{tmp_path}/metering.db")
+                fac = async_sessionmaker(eng, expire_on_commit=False)
+                try:
+                    async with fac() as db:
+                        seen["rows"] = (
+                            await db.execute(text("SELECT agent_role, cost_usd FROM cost_ledger"))
+                        ).all()
+                    seen["second_run"] = await check_budget(
+                        fac, "team-a", budget_usd=0.10, estimated_call_cost_usd=0.05
+                    )
+                finally:
+                    await eng.dispose()
+
+            asyncio.run(probe())
+            return super().execute_goal(goal=goal, session_id=session_id)
+
+    svc, _ = _wire_service(db_factory, InFlightEngine())
+    _approve(svc, "m-run")
+    hold = svc.planner.get_plan(svc.runs["m-run"]["plan_id"]).estimatedCostUsd
+    assert hold == 0.05  # so 0.05 held + 0.05 next estimate lands ON the 0.10 cap
+    run(svc.start_execution("m-run"))
+    run(asyncio.wait_for(svc.runs["m-run"]["task"], timeout=5))
+
+    assert [(r[0], _to_money(r[1])) for r in seen["rows"]] == [("inflight_hold", Decimal("0.05"))]
+    assert seen["second_run"].spentUsd == pytest.approx(0.05)
+    assert seen["second_run"].allowed is False, "in-flight spend must count against the cap"
+
+    rows = run(_ledger_rows(db_factory))
+    assert [r["agent_role"] for r in rows] == ["primary"], "hold must be swapped for the booking"
+    booked = _to_money(rows[0]["cost_usd"])
+    after = run(check_budget(db_factory, "team-a", budget_usd=1.0, estimated_call_cost_usd=0.0))
+    assert _to_money(after.spentUsd) == booked == PricingEngine.calculate_cost(
+        "deepseek/deepseek-chat", 10_000, 500
+    )
+
+
+def test_inflight_hold_is_released_when_the_engine_fails(db_factory):
+    """A crash with no usage books nothing and must not leave the hold counting against the team."""
+
+    class Boom(StubEngine):
+        def execute_goal(self, goal=None, session_id=None):
+            raise RuntimeError("provider down")
+
+    svc, _ = _wire_service(db_factory, Boom())
+    _approve(svc, "m-run")
+    run(svc.start_execution("m-run"))
+    run(asyncio.wait_for(svc.runs["m-run"]["task"], timeout=5))
+    assert run(_ledger_rows(db_factory)) == []
