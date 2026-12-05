@@ -446,7 +446,7 @@ export function bodyFor(path: string): unknown {
     deliveredUpTo: 0, placements: [], proposal: { placements: [] },
     control: { isHolder: false, holderUserId: null, leaseExpiresAt: null, queue: [] },
     data: { conflicts: [] }, session: { ownerUserId: "user-ada", participants: [] },
-    isHolder: false, holderUserId: null, leaseExpiresAt: null, queue: [],
+    isHolder: false, holderUserId: null, leaseExpiresAt: null, queue: [], queuedInstructions: [],
     ownerUserId: "user-ada",
     viewer: { userId: "user-ada", isHolder: false, canAcquire: false, canRequest: false, canSuggest: false, queuePosition: null },
     suggestions: [], instructions: [], notes: [], tasks: [] };
