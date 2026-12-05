@@ -1,8 +1,35 @@
+<div align="center">
+
 # AI Engineering Harness
 
-Self-hosted platform where AI coding agents do real engineering work under
-human governance: mandatory human plan approval, sandboxed execution,
-event-sourced audit log, **manual merges only** — no auto-merge anywhere.
+**AI coding agents doing real engineering work, under human governance.**
+
+Mandatory human plan approval · sandboxed execution · event-sourced audit log ·
+**manual merges only**, with no auto-merge anywhere.
+
+![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
+![Next.js](https://img.shields.io/badge/frontend-Next.js-000000?logo=nextdotjs)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-event%20store-4169E1?logo=postgresql&logoColor=white)
+![Docker Compose](https://img.shields.io/badge/deploy-Docker%20Compose-2496ED?logo=docker&logoColor=white)
+![Self-hosted](https://img.shields.io/badge/self--hosted-first-22C55E)
+
+[Quick start](#quick-start) · [Tutorial](docs/TUTORIAL.md) · [Status](STATUS.md) · [Changelog](CHANGELOG.md)
+
+</div>
+
+## How a task flows
+
+```mermaid
+flowchart LR
+    P["Propose<br/><sub>brief from the Meeting Area</sub>"] --> AP{"Human approves<br/>the plan"}
+    AP -- "no" --> P
+    AP -- "yes" --> R["Run<br/><sub>engine in a sandbox<br/>Seatbelt / Landlock / Docker</sub>"]
+    R --> E[("Event-sourced<br/>audit log")]
+    R --> RV["Review Area<br/><sub>draft PR</sub>"]
+    RV --> M["Human merges<br/><sub>never automatic</sub>"]
+```
+
+Every step is recorded as an event. The model's own "it passed" is never accepted as proof.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Terms](https://img.shields.io/badge/Terms-skeleton--pending%20counsel-orange)](TERMS.md)
@@ -172,3 +199,14 @@ archives are not retroactively rewritten. Full definitions as implemented:
 
 Internal service codes (`S1`…`S10`) are for developers only — never render
 them to end users.
+
+## Related work
+
+Agent workflows here can be written in **Hx** ([`packages/language`](packages/language)), a small
+language where a program declares the effects it needs and the host decides whether to grant them.
+Hx shares its lineage with **Hermes**, my own from-scratch C++17 language (interpreter plus bytecode VM,
+private repository). Hx deliberately does not run on the Hermes VM, because that VM gives programs
+ambient OS access, which is exactly what Hx exists to deny an agent. See
+[`docs/hx-execution-architecture.md`](docs/hx-execution-architecture.md).
+
+More projects: [github.com/mubasharali24428-crypto](https://github.com/mubasharali24428-crypto)
