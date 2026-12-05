@@ -131,30 +131,6 @@ samp,
   background: var(--accent-strong);
 }
 
-.nav-group-label {
-  color: var(--faint);
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: 1.6px;
-  text-transform: uppercase;
-  margin: 10px 0 5px;
-  padding-left: 2px;
-}
-
-/* Read-only sidebar value (the team line): same box as a select, none of its
-   affordance. */
-.switcher-value {
-  width: 100%;
-  background: var(--panel);
-  color: var(--text);
-  border: 1px solid var(--border-soft);
-  border-radius: 8px;
-  padding: 8px 9px;
-  font: inherit;
-  font-size: 13px;
-}
-
 /* Sidebar navigation only: other <nav> landmarks (breadcrumbs, landing) lay
    themselves out and must not inherit a column direction. */
 .sidebar nav {
@@ -542,19 +518,6 @@ tbody tr:hover {
   box-shadow: inset 2px 0 0 rgba(var(--accent-rgb), 0.55);
 }
 
-.editor-host,
-.diff-host {
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  overflow: hidden;
-}
-
-.diff-host .cm-mergeView,
-.editor-host .cm-editor {
-  height: 380px;
-  font-size: 12.5px;
-}
-
 .risk-list li {
   color: var(--yellow);
   margin-bottom: 4px;
@@ -881,36 +844,11 @@ a[href] {
   border: 1px solid var(--border-soft);
 }
 
-/* Live surfaces: a status dot that breathes. Opt-in class, so a finished run
-   never pretends to be active. */
-.pulse-dot {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--green);
-  box-shadow: 0 0 0 0 rgba(var(--success-rgb), 0.55);
-  animation: pulseDot 2.2s var(--ease) infinite;
-}
-
-@keyframes pulseDot {
-  0% {
-    box-shadow: 0 0 0 0 rgba(var(--success-rgb), 0.5);
-  }
-  70% {
-    box-shadow: 0 0 0 7px rgba(var(--success-rgb), 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(var(--success-rgb), 0);
-  }
-}
-
 /* The skip link and drawer keep their own transitions; nothing else moves
    when the reader asked for stillness. */
 @media (prefers-reduced-motion: reduce) {
   .brand::before,
-  .skel,
-  .pulse-dot {
+  .skel {
     animation: none !important;
   }
 }
@@ -932,60 +870,6 @@ a[href] {
 
 .ws.with-pane {
   grid-template-columns: 264px minmax(0, 1fr) minmax(360px, 460px);
-}
-
-/* --- Sidebar ------------------------------------------------------------ */
-
-.ws-sidebar {
-  border-right: 1px solid var(--border-soft);
-  background: var(--sidebar);
-  padding: var(--space-4) var(--space-3);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  min-height: 100vh;
-  position: sticky;
-  top: 0;
-  max-height: 100vh;
-  overflow-y: auto;
-}
-
-.ws-sidebar-brand {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: var(--text-sm);
-  font-weight: 650;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--text);
-  padding-left: var(--space-1);
-}
-
-.ws-brand-mark {
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
-  background: var(--accent-strong);
-}
-
-.ws-label {
-  display: block;
-  font-size: var(--text-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin: 0 0 var(--space-1);
-}
-
-.ws-switcher select {
-  width: 100%;
-  background: var(--panel);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius-sm);
-  color: var(--text);
-  font-size: var(--text-sm);
-  padding: 6px 8px;
 }
 
 .ws-groups {
@@ -1095,14 +979,6 @@ a[href] {
 .ws-dot.blocked { background: var(--red); }
 .ws-dot.done, .ws-dot.completed { background: var(--green); }
 
-.ws-sidebar-foot {
-  margin-top: auto;
-  border-top: 1px solid var(--border-soft);
-  padding-top: var(--space-3);
-  display: flex;
-  gap: var(--space-3);
-}
-
 .ws-foot-link {
   font-size: var(--text-xs);
   /* G2: --muted failed 4.5:1 on the portal footer in dark theme. */
@@ -1166,8 +1042,6 @@ a[href] {
 }
 
 .ws-unknown { color: var(--muted); font-style: italic; }
-
-.ws-centre-loading { padding: var(--space-4) 0; }
 
 .ws-conn-note {
   margin: 0;
@@ -1302,23 +1176,6 @@ a[href] {
   text-transform: uppercase;
   letter-spacing: 0.06em;
   font-size: 10px;
-}
-
-/* Plan strip pinned above nothing yet (R3 wires the composer); here it is a
-   plain list at the end of the column, steps only, no JSON. */
-.ws-plan {
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius-md);
-  padding: var(--space-3) var(--space-4);
-  background: var(--panel);
-}
-
-.ws-plan-title {
-  margin: 0 0 var(--space-2);
-  font-size: var(--text-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
 }
 
 .ws-plan-steps {
@@ -1487,18 +1344,6 @@ a[href] {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
 }
-
-.ws-diff-file-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-2);
-  padding: 6px 0;
-  border-bottom: 1px solid var(--border-soft);
-  font-size: var(--text-xs);
-}
-
-.ws-diff-file-head code { color: var(--text); overflow-wrap: anywhere; }
 
 .ws-diff-stat {
   color: var(--muted);
@@ -1689,17 +1534,6 @@ a[href] {
   .ws,
   .ws.with-pane {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  /* The run list moves below the run on phones (still reachable, no drawer
-     chrome invented in R1 — R2 owns the real shell). */
-  .ws-sidebar {
-    order: 2;
-    position: static;
-    max-height: none;
-    min-height: 0;
-    border-right: 0;
-    border-top: 1px solid var(--border-soft);
   }
 
   .ws-centre { order: 1; }

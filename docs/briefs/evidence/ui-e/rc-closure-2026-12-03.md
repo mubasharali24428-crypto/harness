@@ -83,7 +83,7 @@ Visual run may log console CORS noise for `ws-ticket` (`:3011` → `:18001`); do
 |------|------|
 | Hunk-level review comments | UI already posts `line` via `addReviewComment`; no new work |
 | `multiplayer.e2e.ts` | pilot stack `:3107` — not run without pilot approval |
-| `globals.css` deletion pass | budget pinned; ~2100 lines |
+| `globals.css` deletion pass | **done 2026-12-05**: 2104 → 1938 lines; pin lowered to 1940; guards 52/52 |
 | Git push / PR | branch local until pushed |
 
 ## Artifacts
