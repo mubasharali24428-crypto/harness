@@ -72,6 +72,7 @@ from harness_orchestrator.run_metering import (
     hold_inflight_spend,
     record_engine_tool_calls,
     record_run_cost,
+    tool_calls_from_progress,
 )
 from harness_orchestrator.run_queue import (
     claim_next_run,
@@ -1687,6 +1688,7 @@ class OrchestratorService(Orchestrator):
                 # not assumed: a stub/custom engine without the keyword simply
                 # gets no stream, and no forwarder is wasted on it.
                 records: queue.Queue[dict[str, Any]] = queue.Queue()
+                tool_records: list[dict[str, Any]] = []
                 progress_kwargs: dict[str, Any] = {}
                 forwarder: asyncio.Task[None] | None = None
                 consume_record = None
@@ -1707,6 +1709,7 @@ class OrchestratorService(Orchestrator):
                         records.put(record)
 
                     async def _consume(record: dict[str, Any]) -> None:
+                        tool_records.append(record)
                         self._emit_tool_record(run_id, record)
                         reason = guard.observe(record)
                         if reason and not run_data.get("_guard_stopped"):
@@ -1885,6 +1888,10 @@ class OrchestratorService(Orchestrator):
                     "finalResponse": f"DeepSeek Harness run failed: {reason}",
                 }
                 sm.execution_failed(reason)
+                # Part 44: calls streamed before the deadline are durable facts.
+                # A timeout has no final result, so record them from the live
+                # transcript instead of dropping them.
+                await record_engine_tool_calls(self, run_data, tool_calls_from_progress(tool_records))
                 # Real spend may exist before the timeout (partial transcript),
                 # so meter what is provable; never estimate a failure's tokens.
                 await record_run_cost(self, run_data, plan, allow_estimate=False)

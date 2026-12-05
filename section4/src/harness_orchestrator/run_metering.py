@@ -30,6 +30,7 @@ Decimal at NUMERIC(12,6)); this module never invents prices.
 
 from __future__ import annotations
 
+import json
 import logging
 from typing import Any
 
@@ -348,10 +349,46 @@ async def record_engine_tool_calls(
         )
 
 
+def tool_calls_from_progress(records: list[dict[str, Any]] | None) -> list[dict[str, Any]]:
+    """Fold live on_progress records into engine tool-call rows.
+
+    A run that hits its deadline returns no final result, so the normal
+    result["toolCalls"] path records nothing. The live transcript records
+    have already crossed this boundary; folding them here makes the calls that
+    happened before the timeout count toward the run's maxToolCalls and
+    show up in review/verdict evidence, exactly like a completed call.
+    """
+    calls: dict[str, dict[str, Any]] = {}
+    for record in records or []:
+        if not isinstance(record, dict):
+            continue
+        call_id = str(record.get("callId") or "")
+        if not call_id:
+            continue
+        if record.get("phase") == "call":
+            args = record.get("arguments")
+            if isinstance(args, str):
+                try:
+                    args = json.loads(args)
+                except ValueError:
+                    args = None
+            command = args.get("command") if isinstance(args, dict) else None
+            calls[call_id] = {
+                "callId": call_id,
+                "tool": str(record.get("name") or "unknown"),
+                "target": command if isinstance(command, str) else "",
+                "outcome": "error",
+            }
+        elif record.get("phase") == "result" and call_id in calls:
+            calls[call_id]["outcome"] = "ok" if record.get("ok") else "error"
+    return list(calls.values())
+
+
 __all__ = [
     "estimate_tokens",
     "fold_usage",
     "record_engine_tool_calls",
+    "tool_calls_from_progress",
     "hold_inflight_spend",
     "record_run_cost",
     "resolve_engine_model",
