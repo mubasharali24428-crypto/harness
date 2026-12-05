@@ -54,7 +54,7 @@ test.describe("E7 multiplayer and trust portal", () => {
   test("leader wait block shows for pending approvals", async ({ browser }) => {
     const { ctx, page } = await openRun(browser);
     await expect(page.getByTestId("leader-wait-block")).toContainText("Waiting for Sara");
-    await page.getByRole("button", { name: "Remind in Advanced" }).click();
+    await page.getByRole("button", { name: "Open Advanced" }).click();
     await expect(page.locator(".ws-pane")).toBeVisible();
     await ctx.close();
   });

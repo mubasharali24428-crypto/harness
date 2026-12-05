@@ -871,6 +871,9 @@ export declare class OrchestratorClient {
     /** Collab Handoff Decide
      *  POST /api/v1/orchestrator/runs/{runId}/handoff/{handoffId} */
     collab_handoff_decide(run_id: string, handoff_id: string, body: HandoffDecision): Promise<Record<string, unknown>>;
+    /** Collab Handoff Remind
+     *  POST /api/v1/orchestrator/runs/{runId}/handoff/{handoffId}/remind */
+    collab_handoff_remind(run_id: string, handoff_id: string): Promise<Record<string, unknown>>;
     /** Submit Human Edit
      *  POST /api/v1/orchestrator/runs/{runId}/human-edit */
     submit_human_edit(run_id: string, body: HumanEditRequest): Promise<Record<string, unknown>>;

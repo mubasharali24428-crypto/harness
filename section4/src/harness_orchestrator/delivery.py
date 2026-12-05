@@ -208,6 +208,7 @@ MUTATION_ROUTE_LIMITS: dict[str, int] = {
     f"{_P}/redirect": 120,
     f"{_P}/handoff": 60,
     f"{_P}/handoff/{{handoffId}}": 60,
+    f"{_P}/handoff/{{handoffId}}/remind": 30,
     f"{_P}/approvals/{{approvalId}}": 60,
     f"{_P}/approvals/{{approvalId}}/decision": 60,
     f"{_P}/approvals/{{approvalId}}/claim": 60,

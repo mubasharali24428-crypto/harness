@@ -1290,6 +1290,12 @@ async def collab_handoff_decide(
     return await _collab(lambda f: collab.decide_handoff(f, actor, runId, handoffId, req.accept))
 
 
+@router.post("/runs/{runId}/handoff/{handoffId}/remind")
+async def collab_handoff_remind(runId: str, handoffId: str, actor: CollabWriter) -> dict:
+    _pilot_gate(actor)
+    return await _collab(lambda f: collab.remind_handoff(f, actor, runId, handoffId))
+
+
 @router.post("/runs/{runId}/approvals", status_code=status.HTTP_201_CREATED)
 async def collab_approval_request(runId: str, req: ApprovalRequest, actor: CollabWriter) -> dict:
     _pilot_gate(actor)

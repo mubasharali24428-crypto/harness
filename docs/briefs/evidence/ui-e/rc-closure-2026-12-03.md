@@ -51,16 +51,40 @@ Visual run may log console CORS noise for `ws-ticket` (`:3011` → `:18001`); do
 - **Mobile pane:** bottom `Sheet` + desktop `aside` (CSS split); centre no longer `display:none` on phone.
 - **RC smoke:** `e2e/rc-closure.guard.ts` (demo → diff sheet @375, public `#main-content`).
 
+## Follow-up slice (post-`0c1bf1ca`, 2026-12-05)
+
+| Item | Status |
+|------|--------|
+| RC models `byRun` | **Live** on `:28003` (ledger hot-patch; SQL uses `agent_plans.goal`) |
+| Handoff remind | `POST …/handoff/{id}/remind` + **Send reminder** UI; rate limit 30; `test_control` covers the 200 path |
+| Presence wake | `PresenceAvatars` uses collab WebSocket + poll fallback |
+| RC CORS | `127.0.0.1:3011` in `HARNESS_CORS_ORIGINS`; identity recreated |
+| Visual CORS noise | `installRcApiProxy` in visual e2e when `E2E_API_URL` set |
+| Phone CLS `?pane=diff` | documented E8 waiver in `e0-perf-2026-11-21.md` |
+| E5 guard after pane split | `e5.guard.ts` targets the visible pane; control mock carries `queuedInstructions`. Failed identically on pristine `0c1bf1ca` (pre-existing, not this slice) |
+| Spec/SDK drift | `spec_drift.py --write`; SDK regenerated; `clients/ts/dist` rebuilt |
+
+### Follow-up verification (2026-12-05)
+
+| Check | Result |
+|-------|--------|
+| `npx tsc --noEmit` | pass |
+| vitest | **1486** passed (146 files) |
+| `test_control.py` | 66 passed |
+| `test_spec_drift.py` | 5 passed |
+| `test_ledger.py` | 22 passed |
+| ruff (changed files, section3 + section4) | clean |
+| guards e2–e9 + ui + g2 (local `:3201`) | **52/52** |
+| `rc-closure.guard.ts` | needs the RC stack (`:3011`); not run locally |
+
 ## Explicitly deferred
 
 | Item | Note |
 |------|------|
-| Remind API | UI copy only; no orchestrator route |
-| Hunk-level review comments | unchanged |
-| Live WebSocket presence | poll-based `PresenceAvatars` |
-| `multiplayer.e2e.ts` | pilot stack `:3107`, real services |
+| Hunk-level review comments | UI already posts `line` via `addReviewComment`; no new work |
+| `multiplayer.e2e.ts` | pilot stack `:3107` — not run without pilot approval |
 | `globals.css` deletion pass | budget pinned; ~2100 lines |
-| Phone CLS ≤ 0.05 with `?pane=diff` | modal sheet shift; track in E8 follow-up |
+| Git push / PR | branch local until pushed |
 
 ## Artifacts
 

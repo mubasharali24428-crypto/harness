@@ -1,7 +1,7 @@
 name: harness-rc
 
 x-rc-env: &rc-env
-  HARNESS_CORS_ORIGINS: '["http://localhost:3011"]'
+  HARNESS_CORS_ORIGINS: '["http://localhost:3011","http://127.0.0.1:3011"]'
   HARNESS_FRONTEND_BASE: http://localhost:3011
   HARNESS_GITHUB_REDIRECT_URI: http://localhost:18002/api/v1/github/oauth/callback
   HARNESS_RUNS_VOLUME: harness_rc_runs

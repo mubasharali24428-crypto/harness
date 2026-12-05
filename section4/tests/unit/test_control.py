@@ -444,6 +444,7 @@ def test_claim_handoff_and_takeover_paths_create_and_move_the_lease(ctl):
     join(as_, "eng2", "boss")
     h = as_("lead").post(f"{C}/r1/handoff", json={"toUserId": "eng2"}).json()["handoffId"]
     assert holder() == ["lead"]  # proposer keeps control until accepted
+    assert as_("lead").post(f"{C}/r1/handoff/{h}/remind").status_code == 200
     assert as_("eng2").post(f"{C}/r1/handoff/{h}", json={"accept": True}).status_code == 200
     assert holder() == ["eng2"] and leaders(f) == ["eng2"]
     assert as_("boss").post(f"{C}/r1/leader").status_code == 200  # admin takeover

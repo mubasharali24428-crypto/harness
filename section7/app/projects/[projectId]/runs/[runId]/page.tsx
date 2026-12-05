@@ -202,7 +202,14 @@ export default function RunDetailPage({
                       {control === "pause" ? "Pause" : "Resume"}
                     </Button>
                   )}
-                  {runId && token && <PresenceAvatars runId={runId} token={token} onOpen={() => selectPane("advanced")} />}
+                  {runId && token && projectId && (
+                    <PresenceAvatars
+                      projectId={projectId}
+                      runId={runId}
+                      token={token}
+                      onOpen={() => selectPane("advanced")}
+                    />
+                  )}
                   {agg.url ? (
                     <a className="ws-run-pr" href={agg.url} target="_blank" rel="noreferrer">
                       Pull request ↗

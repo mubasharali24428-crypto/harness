@@ -55,9 +55,10 @@ INSERT_USAGE_SQL = (
 SPEND_BY_RUN_SQL = (
     "SELECT r.id::text AS run_id, "
     "COALESCE(SUM(l.cost_usd), 0) AS cost_usd, "
-    "MAX(r.goal) AS goal "
+    "MAX(ap.goal) AS goal "
     "FROM cost_ledger l "
     "INNER JOIN agent_runs r ON l.run_id = r.id "
+    "LEFT JOIN agent_plans ap ON ap.run_id = r.id "
     "LEFT JOIN projects p ON r.project_id = p.id "
     "WHERE ($1::text IS NULL OR p.team_id::text = $1) "
     "AND ($2::text IS NULL OR p.id::text = $2) "

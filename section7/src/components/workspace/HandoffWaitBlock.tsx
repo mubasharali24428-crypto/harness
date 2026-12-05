@@ -4,7 +4,7 @@
 
 import * as React from "react";
 import { Button } from "@/components/ui";
-import { getRoster } from "../../../app/projects/[projectId]/runs/[runId]/collabApi";
+import { getRoster, remindHandoff } from "../../../app/projects/[projectId]/runs/[runId]/collabApi";
 
 export function HandoffWaitBlock({
   runId,
@@ -20,6 +20,7 @@ export function HandoffWaitBlock({
   onOpenAdvanced?: () => void;
 }) {
   const [handoff, setHandoff] = React.useState<{ id: string; from: string; to: string } | null>(null);
+  const [remindBusy, setRemindBusy] = React.useState(false);
 
   React.useEffect(() => {
     let alive = true;
@@ -33,11 +34,27 @@ export function HandoffWaitBlock({
 
   if (!handoff || !selfId) return null;
 
-  const nudge = onOpenAdvanced ? (
-    <Button type="button" size="sm" variant="secondary" onClick={onOpenAdvanced}>
-      Remind in Advanced
-    </Button>
-  ) : null;
+  const remind =
+    handoff.from === selfId ? (
+      <Button
+        type="button"
+        size="sm"
+        variant="secondary"
+        disabled={remindBusy}
+        onClick={() => {
+          setRemindBusy(true);
+          void remindHandoff(runId, token, handoff.id)
+            .catch(() => {})
+            .finally(() => setRemindBusy(false));
+        }}
+      >
+        {remindBusy ? "Sending…" : "Send reminder"}
+      </Button>
+    ) : onOpenAdvanced ? (
+      <Button type="button" size="sm" variant="secondary" onClick={onOpenAdvanced}>
+        Open Advanced
+      </Button>
+    ) : null;
 
   if (handoff.to === selfId) {
     return (
@@ -45,7 +62,7 @@ export function HandoffWaitBlock({
         <p>
           <strong>{handoff.from}</strong> offered you the lead. Accept or decline in Advanced.
         </p>
-        {nudge}
+        {remind}
       </section>
     );
   }
@@ -55,7 +72,7 @@ export function HandoffWaitBlock({
         <p>
           Waiting for <strong>{handoff.to}</strong> to accept the lead. You stay in charge until they do.
         </p>
-        {nudge}
+        {remind}
       </section>
     );
   }

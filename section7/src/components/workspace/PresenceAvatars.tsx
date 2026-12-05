@@ -5,6 +5,7 @@
 
 import * as React from "react";
 import { getPresence, type PresenceEntry } from "../../../app/projects/[projectId]/runs/[runId]/controlApi";
+import { openCollabSocket } from "../../../app/projects/[projectId]/runs/[runId]/collabApi";
 import { typingParticipants } from "@/lib/presenceTyping";
 
 const HERE = new Set(["online", "idle"]);
@@ -18,7 +19,17 @@ export function presentPeople(entries: readonly PresenceEntry[]): { shown: Prese
   return { shown: here.slice(0, MAX), more: Math.max(0, here.length - MAX) };
 }
 
-export function PresenceAvatars({ runId, token, onOpen }: { runId: string; token: string; onOpen: () => void }) {
+export function PresenceAvatars({
+  projectId,
+  runId,
+  token,
+  onOpen,
+}: {
+  projectId: string;
+  runId: string;
+  token: string;
+  onOpen: () => void;
+}) {
   const [entries, setEntries] = React.useState<PresenceEntry[]>([]);
   React.useEffect(() => {
     let alive = true;
@@ -27,11 +38,13 @@ export function PresenceAvatars({ runId, token, onOpen }: { runId: string; token
       .catch(() => {}); // the roster is a courtesy; the run page works without it
     void load();
     const id = setInterval(load, PRESENCE_POLL_MS);
+    const stopSocket = openCollabSocket(projectId, runId, token, () => 0, () => void load(), () => {});
     return () => {
       alive = false;
       clearInterval(id);
+      stopSocket();
     };
-  }, [runId, token]);
+  }, [projectId, runId, token]);
 
   const { shown, more } = presentPeople(entries);
   const typing = typingParticipants(entries);

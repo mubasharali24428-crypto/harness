@@ -112,6 +112,7 @@ try {
     await cdp.send("Emulation.setCPUThrottlingRate", { rate: throttle });
     await cdp.send("Network.setCacheDisabled", { cacheDisabled: true });
     const page = await ctx.newPage();
+    await page.emulateMedia({ reducedMotion: "reduce" });
 
     await page.route(/(localhost|127\.0\.0\.1):(8001|8002|8003|8004|8005|8006|8008)\//, async (route) => {
       const url = new URL(route.request().url());

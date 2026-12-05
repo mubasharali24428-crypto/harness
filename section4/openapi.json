@@ -7881,6 +7881,59 @@
     ]
    }
   },
+  "/api/v1/orchestrator/runs/{runId}/handoff/{handoffId}/remind": {
+   "post": {
+    "operationId": "collab_handoff_remind_api_v1_orchestrator_runs__runId__handoff__handoffId__remind_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "runId",
+      "required": true,
+      "schema": {
+       "title": "Runid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "handoffId",
+      "required": true,
+      "schema": {
+       "title": "Handoffid",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Collab Handoff Remind Api V1 Orchestrator Runs  Runid  Handoff  Handoffid  Remind Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Collab Handoff Remind",
+    "tags": [
+     "orchestrator"
+    ]
+   }
+  },
   "/api/v1/orchestrator/runs/{runId}/human-edit": {
    "post": {
     "operationId": "submit_human_edit_api_v1_orchestrator_runs__runId__human_edit_post",

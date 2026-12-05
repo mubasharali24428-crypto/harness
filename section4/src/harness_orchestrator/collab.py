@@ -752,6 +752,40 @@ async def request_handoff(
     return {"handoffId": hid, "state": "pending", "from": p.userId, "to": to_user_id}
 
 
+async def remind_handoff(
+    factory: Any, p: Principal, run_id: str, handoff_id: str
+) -> dict[str, Any]:
+    """Re-notify the recipient; only the leader who offered may remind."""
+    async with factory() as db:
+        await _require_leader(db, p, run_id, "handoff.remind")
+        row = (
+            await db.execute(
+                text(
+                    "SELECT from_user_id, to_user_id FROM run_handoffs"
+                    " WHERE id = :i AND run_id = :r AND state = 'pending'"
+                ),
+                {"i": handoff_id, "r": run_id},
+            )
+        ).first()
+        if row is None:
+            raise CollabError(404, "NOT_FOUND", "no such pending handoff")
+        if row.from_user_id != p.userId:
+            raise CollabError(403, "NOT_OFFERER", "only the offerer can remind")
+        await _notify(
+            db,
+            p,
+            run_id,
+            row.to_user_id,
+            kind="handoff",
+            source_kind="handoff",
+            source_id=handoff_id,
+            summary_code="handoff_offered",
+            dedupe_key=f"handoff:{handoff_id}:remind:{uuid.uuid4()}",
+        )
+        await db.commit()
+    return {"handoffId": handoff_id, "reminded": row.to_user_id}
+
+
 async def decide_handoff(
     factory: Any, p: Principal, run_id: str, handoff_id: str, accept: bool
 ) -> dict[str, Any]:

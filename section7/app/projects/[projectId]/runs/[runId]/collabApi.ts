@@ -127,6 +127,11 @@ export const requestHandoff = (runId: string, t: string, toUserId: string) =>
   post<{ handoffId: string }>(`${root(runId)}/handoff`, t, { toUserId });
 export const decideHandoff = (runId: string, t: string, handoffId: string, accept: boolean) =>
   post<unknown>(`${root(runId)}/handoff/${encodeURIComponent(handoffId)}`, t, { accept });
+export const remindHandoff = (runId: string, t: string, handoffId: string) =>
+  post<{ handoffId: string; reminded: string }>(
+    `${root(runId)}/handoff/${encodeURIComponent(handoffId)}/remind`,
+    t,
+  );
 export const listApprovals = (runId: string, t: string) =>
   call<{ approvals: Approval[] }>(`${root(runId)}/approvals`, t);
 /** Task 18: read-only. 404 FEATURE_OFF / 403 non-admin / 503 no solver are caught by the panel. */

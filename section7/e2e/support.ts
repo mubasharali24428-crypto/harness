@@ -173,3 +173,35 @@ export async function joinByInvite(
   expect(inTeam.status, JSON.stringify(inTeam.body)).toBe(200);
   return { token: inTeam.body.token, userId: inTeam.body.principal.userId };
 }
+
+/** Proxy browser API calls to RC host ports (avoids CORS console noise on :3011). */
+const RC_PORT_MAP: Record<string, string> = {
+  "8001": "18001",
+  "8002": "18002",
+  "8003": "28003",
+  "8004": "18004",
+  "8005": "18005",
+  "8006": "18006",
+  "8008": "18008",
+};
+
+export async function installRcApiProxy(page: Page, apiOrigin = process.env.E2E_API_URL ?? "http://localhost:18001") {
+  const ref = new URL(apiOrigin);
+  const host = ref.hostname;
+  await page.route(/(localhost|127\.0\.0\.1):(8001|8002|8003|8004|8005|8006|8008)\//, async (route) => {
+    const url = new URL(route.request().url());
+    const port = RC_PORT_MAP[url.port];
+    if (!port) return route.continue();
+    const target = `${ref.protocol}//${host}:${port}${url.pathname}${url.search}`;
+    try {
+      const resp = await route.fetch({ url: target });
+      await route.fulfill({ response: resp, body: await resp.body() });
+    } catch {
+      await route.fulfill({
+        status: 502,
+        body: JSON.stringify({ detail: "proxy unreachable" }),
+        contentType: "application/json",
+      });
+    }
+  });
+}

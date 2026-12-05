@@ -43,7 +43,7 @@ export function LeaderWaitBlock({
       </p>
       {onOpenAdvanced ? (
         <Button type="button" size="sm" variant="secondary" onClick={onOpenAdvanced}>
-          Remind in Advanced
+          Open Advanced
         </Button>
       ) : (
         <p className="ws-diff-note">Open Advanced to see the full approval queue.</p>

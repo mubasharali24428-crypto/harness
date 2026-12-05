@@ -466,6 +466,12 @@ export class OrchestratorClient {
         const _path = `/api/v1/orchestrator/runs/${encodeURIComponent(run_id)}/handoff/${encodeURIComponent(handoff_id)}`;
         return this.http.request(this.baseUrl, _path, "POST", body);
     }
+    /** Collab Handoff Remind
+     *  POST /api/v1/orchestrator/runs/{runId}/handoff/{handoffId}/remind */
+    collab_handoff_remind(run_id, handoff_id) {
+        const _path = `/api/v1/orchestrator/runs/${encodeURIComponent(run_id)}/handoff/${encodeURIComponent(handoff_id)}/remind`;
+        return this.http.request(this.baseUrl, _path, "POST", undefined);
+    }
     /** Submit Human Edit
      *  POST /api/v1/orchestrator/runs/{runId}/human-edit */
     submit_human_edit(run_id, body) {

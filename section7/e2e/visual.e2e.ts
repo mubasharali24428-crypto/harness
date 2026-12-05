@@ -14,7 +14,7 @@
  *      E2E_IDENTITY_CONTAINER=harness-rc-identity-1 npx playwright test e2e/visual.e2e.ts
  */
 import { expect, test, type Page } from "@playwright/test";
-import { journeyEmail, loginViaUi } from "./support";
+import { installRcApiProxy, journeyEmail, loginViaUi } from "./support";
 
 const SHOTS = "../docs/briefs/evidence/ui-e/baseline";
 const WIDTHS = [1440, 375] as const;
@@ -69,6 +69,7 @@ async function capture(page: Page, slug: string, fullPage = true) {
 
 test("E0 visual baseline: every route at 1440/375, dark/light, times and ids masked", async ({ page }) => {
   test.setTimeout(600_000);
+  if (process.env.E2E_API_URL) await installRcApiProxy(page);
   await page.emulateMedia({ reducedMotion: "reduce" });
   page.on("console", (m) => { if (m.type() === "error") CONSOLE_ERRORS.push(`${page.url()} ${m.text()}`); });
   page.on("pageerror", (e) => CONSOLE_ERRORS.push(`${page.url()} ${String(e)}`));

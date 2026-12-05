@@ -1252,6 +1252,14 @@ class OrchestratorClient:
         _path = f"/api/v1/orchestrator/runs/{run_id}/handoff/{handoff_id}"
         return self._http.request(self.base_url, "POST", _path, json_body=body)
 
+    def collab_handoff_remind(self, run_id: str, handoff_id: str) -> dict[str, typing.Any]:
+        """Collab Handoff Remind
+
+        POST /api/v1/orchestrator/runs/{runId}/handoff/{handoffId}/remind
+        """
+        _path = f"/api/v1/orchestrator/runs/{run_id}/handoff/{handoff_id}/remind"
+        return self._http.request(self.base_url, "POST", _path)
+
     def submit_human_edit(self, run_id: str, body: HumanEditRequest) -> dict[str, typing.Any]:
         """Submit Human Edit
 
