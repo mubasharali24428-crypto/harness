@@ -119,7 +119,7 @@
   --accent-strong: #173fb0;
   --accent-soft: rgba(31, 79, 216, 0.08);
   --green: #156338;
-  --red: #b33a3a;
+  --red: #a52f2f;
   --yellow: #7a5700;
   --blue: #135fa3;
   --violet: #5636b8;
@@ -505,6 +505,7 @@ h3 {
 
 .chat-input input {
   flex: 1;
+  min-width: 0;
   background: var(--input);
   border: 1px solid var(--border-soft);
   color: var(--text);
@@ -533,6 +534,8 @@ textarea {
   border-radius: 9px;
   padding: 8px 11px;
   font: inherit;
+  min-width: 0;
+  max-width: 100%; /* a native select's intrinsic width must not widen the page at 320 px */
 }
 
 input:not([type="checkbox"]):not([type="radio"]):hover,
@@ -821,7 +824,7 @@ ul {
 
   /* --- Cards / grids stack to one column ------------------------------- */
   .grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .working-grid {

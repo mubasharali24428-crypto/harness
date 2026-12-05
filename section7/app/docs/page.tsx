@@ -80,7 +80,7 @@ export default function DocsPage() {
             Docker Compose v2 and a master key. Identity waits for the database and the migrations,
             so <code>/ready</code> is the honest signal, not <code>/health</code>.
           </p>
-          <pre style={code}>{`docker compose -f deploy/docker-compose.yml up -d
+          <pre style={code} tabIndex={0}>{`docker compose -f deploy/docker-compose.yml up -d
 docker compose -f deploy/docker-compose.yml run --rm migrate
 curl -fsS http://127.0.0.1:8001/ready     # {"ok":true,"db":"ok","migrations":"ok"}`}</pre>
         </Step>
@@ -91,7 +91,7 @@ curl -fsS http://127.0.0.1:8001/ready     # {"ok":true,"db":"ok","migrations":"o
             to your inbox), and verify. The first login creates your account and a solo team where
             you are the admin.
           </p>
-          <pre style={code}>{`curl -sS -X POST http://127.0.0.1:8001/api/v1/auth/request-login \\
+          <pre style={code} tabIndex={0}>{`curl -sS -X POST http://127.0.0.1:8001/api/v1/auth/request-login \\
   -H 'content-type: application/json' -d '{"email":"me@example.com"}'
 # the code is in: docker logs harness-identity-1 | grep "login code"
 curl -sS -X POST http://127.0.0.1:8001/api/v1/auth/verify-otp \\
@@ -103,7 +103,7 @@ curl -sS -X POST http://127.0.0.1:8001/api/v1/auth/verify-otp \\
             The seed is a <strong>recorded replay</strong>, and the API says so: the run&apos;s engine
             resource reports <code>replayed</code>, never a live claim. Re-seeding is idempotent.
           </p>
-          <pre style={code}>{`curl -sS -X POST http://127.0.0.1:8004/api/v1/orchestrator/demo/seed \\
+          <pre style={code} tabIndex={0}>{`curl -sS -X POST http://127.0.0.1:8004/api/v1/orchestrator/demo/seed \\
   -H "authorization: Bearer $TOKEN" -o seed.json
 curl -sS "http://127.0.0.1:8004/api/v1/orchestrator/runs/$RUN" \\
   -H "authorization: Bearer $TOKEN" | python3 -m json.tool`}</pre>
@@ -116,7 +116,7 @@ curl -sS "http://127.0.0.1:8004/api/v1/orchestrator/runs/$RUN" \\
             human approves the plan before the agent touches anything, and a human merges — there is
             no auto-merge on any tier.
           </p>
-          <pre style={code}>{`python3 scripts/migrate_agent_config.py --project-id <id>          # plan only
+          <pre style={code} tabIndex={0}>{`python3 scripts/migrate_agent_config.py --project-id <id>          # plan only
 HARNESS_TOKEN=<token> python3 scripts/migrate_agent_config.py --project-id <id> --apply`}</pre>
         </Step>
 

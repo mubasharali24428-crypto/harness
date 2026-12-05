@@ -1,0 +1,189 @@
+auth/sso/callback      320x640   overflow=no  stops=1  unnamed=0  noFocusChange=0  unjudged=0  trap=false  small<24px=0  axe 0 rule(s) violated
+auth/sso/callback      375x667   overflow=no  stops=1  unnamed=0  noFocusChange=0  unjudged=0  trap=false  small<24px=0  axe 0 rule(s) violated
+auth/sso/callback      640x800   overflow=no  stops=1  unnamed=0  noFocusChange=0  unjudged=0  trap=false  small<24px=0  axe 0 rule(s) violated
+auth/sso/callback      768x1024  overflow=no  stops=1  unnamed=0  noFocusChange=0  unjudged=0  trap=false  small<24px=0  axe 0 rule(s) violated
+auth/sso/callback      1280x800  overflow=no  stops=1  unnamed=0  noFocusChange=0  unjudged=0  trap=false  small<24px=0  axe 0 rule(s) violated
+dashboard/cost         320x640   overflow=no  stops=4  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+dashboard/cost         375x667   overflow=no  stops=4  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+dashboard/cost         640x800   overflow=no  stops=4  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+dashboard/cost         768x1024  overflow=no  stops=4  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+dashboard/cost         1280x800  overflow=no  stops=4  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=1  axe 0 rule(s) violated
+demo                   320x640   overflow=no  stops=1  unnamed=0  noFocusChange=0  unjudged=0  trap=false  small<24px=0  axe 0 rule(s) violated
+    FAIL first tab stop is not a skip link: {"label":"button","name":"Try the demo"}
+demo                   375x667   overflow=no  stops=1  unnamed=0  noFocusChange=0  unjudged=0  trap=false  small<24px=0  axe 0 rule(s) violated
+    FAIL first tab stop is not a skip link: {"label":"button","name":"Try the demo"}
+demo                   640x800   overflow=no  stops=1  unnamed=0  noFocusChange=0  unjudged=0  trap=false  small<24px=0  axe 0 rule(s) violated
+    FAIL first tab stop is not a skip link: {"label":"button","name":"Try the demo"}
+demo                   768x1024  overflow=no  stops=1  unnamed=0  noFocusChange=0  unjudged=0  trap=false  small<24px=0  axe 0 rule(s) violated
+    FAIL first tab stop is not a skip link: {"label":"button","name":"Try the demo"}
+demo                   1280x800  overflow=no  stops=1  unnamed=0  noFocusChange=0  unjudged=0  trap=false  small<24px=0  axe 0 rule(s) violated
+    FAIL first tab stop is not a skip link: {"label":"button","name":"Try the demo"}
+docs                   320x640   overflow=no  stops=6  unnamed=0  noFocusChange=0  unjudged=0  trap=false  small<24px=0  axe 1 rule(s) violated [scrollable-region-focusable:4]
+docs                   375x667   overflow=no  stops=6  unnamed=0  noFocusChange=0  unjudged=0  trap=false  small<24px=0  axe 1 rule(s) violated [scrollable-region-focusable:4]
+docs                   640x800   overflow=no  stops=6  unnamed=0  noFocusChange=0  unjudged=0  trap=false  small<24px=0  axe 1 rule(s) violated [scrollable-region-focusable:4]
+docs                   768x1024  overflow=no  stops=5  unnamed=0  noFocusChange=0  unjudged=0  trap=false  small<24px=0  axe 1 rule(s) violated [scrollable-region-focusable:3]
+docs                   1280x800  overflow=no  stops=2  unnamed=0  noFocusChange=0  unjudged=0  trap=false  small<24px=0  axe 0 rule(s) violated
+login                  320x640   overflow=no  stops=4  unnamed=0  noFocusChange=0  unjudged=0  trap=false  small<24px=0  axe 0 rule(s) violated
+login                  375x667   overflow=no  stops=4  unnamed=0  noFocusChange=0  unjudged=0  trap=false  small<24px=0  axe 0 rule(s) violated
+login                  640x800   overflow=no  stops=4  unnamed=0  noFocusChange=0  unjudged=0  trap=false  small<24px=0  axe 0 rule(s) violated
+login                  768x1024  overflow=no  stops=4  unnamed=0  noFocusChange=0  unjudged=0  trap=false  small<24px=0  axe 0 rule(s) violated
+login                  1280x800  overflow=no  stops=4  unnamed=0  noFocusChange=0  unjudged=0  trap=false  small<24px=0  axe 0 rule(s) violated
+meeting                320x640   overflow=YES  stops=4  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+    FAIL horizontal overflow 357 > 320: div right=357; section right=357; section right=357; h2 right=340; div right=340; div right=340
+meeting                375x667   overflow=no  stops=4  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+meeting                640x800   overflow=no  stops=4  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+meeting                768x1024  overflow=no  stops=4  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+meeting                1280x800  overflow=no  stops=4  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=1  axe 0 rule(s) violated
+notifications          320x640   overflow=no  stops=5  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+notifications          375x667   overflow=no  stops=5  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+notifications          640x800   overflow=no  stops=5  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+notifications          768x1024  overflow=no  stops=5  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+notifications          1280x800  overflow=no  stops=5  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=1  axe 0 rule(s) violated
+notifications/unsubscribe 320x640   overflow=no  stops=0  unnamed=0  noFocusChange=0  unjudged=0  trap=false  small<24px=0  axe 0 rule(s) violated
+    FAIL no tab stops
+notifications/unsubscribe 375x667   overflow=no  stops=0  unnamed=0  noFocusChange=0  unjudged=0  trap=false  small<24px=0  axe 0 rule(s) violated
+    FAIL no tab stops
+notifications/unsubscribe 640x800   overflow=no  stops=0  unnamed=0  noFocusChange=0  unjudged=0  trap=false  small<24px=0  axe 0 rule(s) violated
+    FAIL no tab stops
+notifications/unsubscribe 768x1024  overflow=no  stops=0  unnamed=0  noFocusChange=0  unjudged=0  trap=false  small<24px=0  axe 0 rule(s) violated
+    FAIL no tab stops
+notifications/unsubscribe 1280x800  overflow=no  stops=0  unnamed=0  noFocusChange=0  unjudged=0  trap=false  small<24px=0  axe 0 rule(s) violated
+    FAIL no tab stops
+onboarding             320x640   overflow=no  stops=3  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+onboarding             375x667   overflow=no  stops=3  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+onboarding             640x800   overflow=no  stops=3  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+onboarding             768x1024  overflow=no  stops=3  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+onboarding             1280x800  overflow=no  stops=3  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=1  axe 0 rule(s) violated
+root (/)               320x640   overflow=no  stops=4  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+root (/)               375x667   overflow=no  stops=4  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+root (/)               640x800   overflow=no  stops=4  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+root (/)               768x1024  overflow=no  stops=4  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+root (/)               1280x800  overflow=no  stops=4  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=1  axe 0 rule(s) violated
+portal                 320x640   overflow=no  stops=1  unnamed=0  noFocusChange=0  unjudged=0  trap=false  small<24px=1  axe 0 rule(s) violated
+portal                 375x667   overflow=no  stops=1  unnamed=0  noFocusChange=0  unjudged=0  trap=false  small<24px=1  axe 0 rule(s) violated
+portal                 640x800   overflow=no  stops=1  unnamed=0  noFocusChange=0  unjudged=0  trap=false  small<24px=1  axe 0 rule(s) violated
+portal                 768x1024  overflow=no  stops=1  unnamed=0  noFocusChange=0  unjudged=0  trap=false  small<24px=1  axe 0 rule(s) violated
+portal                 1280x800  overflow=no  stops=1  unnamed=0  noFocusChange=0  unjudged=0  trap=false  small<24px=1  axe 0 rule(s) violated
+pricing                320x640   overflow=YES  stops=2  unnamed=0  noFocusChange=0  unjudged=0  trap=false  small<24px=0  axe 0 rule(s) violated
+    FAIL horizontal overflow 388 > 320: table right=388; thead right=388; tr right=388; th right=388; tbody right=388; tr right=388
+pricing                375x667   overflow=YES  stops=2  unnamed=0  noFocusChange=0  unjudged=0  trap=false  small<24px=0  axe 0 rule(s) violated
+    FAIL horizontal overflow 388 > 375: table right=388; thead right=388; tr right=388; th right=388; tbody right=388; tr right=388
+pricing                640x800   overflow=no  stops=2  unnamed=0  noFocusChange=0  unjudged=0  trap=false  small<24px=0  axe 0 rule(s) violated
+pricing                768x1024  overflow=no  stops=2  unnamed=0  noFocusChange=0  unjudged=0  trap=false  small<24px=0  axe 0 rule(s) violated
+pricing                1280x800  overflow=no  stops=2  unnamed=0  noFocusChange=0  unjudged=0  trap=false  small<24px=0  axe 0 rule(s) violated
+projects/[projectId]/planning 320x640   overflow=no  stops=1  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+    FAIL skip link did not move the next tab stop into <main>: {"tag":"main","id":"main-content","inMain":true,"hash":""}
+projects/[projectId]/planning 375x667   overflow=no  stops=1  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+    FAIL skip link did not move the next tab stop into <main>: {"tag":"main","id":"main-content","inMain":true,"hash":""}
+projects/[projectId]/planning 640x800   overflow=no  stops=1  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+    FAIL skip link did not move the next tab stop into <main>: {"tag":"main","id":"main-content","inMain":true,"hash":""}
+projects/[projectId]/planning 768x1024  overflow=no  stops=1  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+    FAIL skip link did not move the next tab stop into <main>: {"tag":"main","id":"main-content","inMain":true,"hash":""}
+projects/[projectId]/planning 1280x800  overflow=no  stops=1  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=1  axe 0 rule(s) violated
+    FAIL skip link did not move the next tab stop into <main>: {"tag":"main","id":"main-content","inMain":true,"hash":""}
+projects/[projectId]/runs/[runId]/checkpoints 320x640   overflow=no  stops=2  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+projects/[projectId]/runs/[runId]/checkpoints 375x667   overflow=no  stops=2  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+projects/[projectId]/runs/[runId]/checkpoints 640x800   overflow=no  stops=2  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+projects/[projectId]/runs/[runId]/checkpoints 768x1024  overflow=no  stops=2  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+projects/[projectId]/runs/[runId]/checkpoints 1280x800  overflow=no  stops=2  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=1  axe 0 rule(s) violated
+run (shared run page)  320x640   overflow=no  stops=15  unnamed=0  noFocusChange=3  unjudged=1  trap=false  terminal-panel=MISSING  small<24px=0  axe 0 rule(s) violated
+    FAIL no visible focus change on: summary "Show the proposed change", button "Approve", button "Reject"
+    FAIL the terminal panel heading is not on the run page
+run (shared run page)  375x667   overflow=no  stops=15  unnamed=0  noFocusChange=3  unjudged=1  trap=false  terminal-panel=MISSING  small<24px=0  axe 0 rule(s) violated
+    FAIL no visible focus change on: summary "Show the proposed change", button "Approve", button "Reject"
+    FAIL the terminal panel heading is not on the run page
+run (shared run page)  640x800   overflow=no  stops=15  unnamed=0  noFocusChange=0  unjudged=1  trap=false  terminal-panel=MISSING  small<24px=0  axe 0 rule(s) violated
+    FAIL the terminal panel heading is not on the run page
+run (shared run page)  768x1024  overflow=no  stops=15  unnamed=0  noFocusChange=0  unjudged=1  trap=false  terminal-panel=MISSING  small<24px=0  axe 0 rule(s) violated
+    FAIL the terminal panel heading is not on the run page
+run (shared run page)  1280x800  overflow=no  stops=15  unnamed=0  noFocusChange=0  unjudged=1  trap=false  terminal-panel=MISSING  small<24px=1  axe 0 rule(s) violated
+    FAIL the terminal panel heading is not on the run page
+projects/[projectId]/runs/[runId]/report 320x640   overflow=no  stops=2  unnamed=0  noFocusChange=0  unjudged=0  trap=false  small<24px=0  axe 0 rule(s) violated
+projects/[projectId]/runs/[runId]/report 375x667   overflow=no  stops=2  unnamed=0  noFocusChange=0  unjudged=0  trap=false  small<24px=0  axe 0 rule(s) violated
+projects/[projectId]/runs/[runId]/report 640x800   overflow=no  stops=2  unnamed=0  noFocusChange=0  unjudged=0  trap=false  small<24px=0  axe 0 rule(s) violated
+projects/[projectId]/runs/[runId]/report 768x1024  overflow=no  stops=2  unnamed=0  noFocusChange=0  unjudged=0  trap=false  small<24px=0  axe 0 rule(s) violated
+projects/[projectId]/runs/[runId]/report 1280x800  overflow=no  stops=2  unnamed=0  noFocusChange=0  unjudged=0  trap=false  small<24px=0  axe 0 rule(s) violated
+projects/[projectId]/tree 320x640   overflow=no  stops=3  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=1  axe 0 rule(s) violated
+projects/[projectId]/tree 375x667   overflow=no  stops=3  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=1  axe 0 rule(s) violated
+projects/[projectId]/tree 640x800   overflow=no  stops=3  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=1  axe 0 rule(s) violated
+projects/[projectId]/tree 768x1024  overflow=no  stops=3  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=1  axe 0 rule(s) violated
+projects/[projectId]/tree 1280x800  overflow=no  stops=3  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=2  axe 0 rule(s) violated
+review                 320x640   overflow=no  stops=1  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+    FAIL skip link did not move the next tab stop into <main>: {"tag":"main","id":"main-content","inMain":true,"hash":""}
+review                 375x667   overflow=no  stops=1  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+    FAIL skip link did not move the next tab stop into <main>: {"tag":"main","id":"main-content","inMain":true,"hash":""}
+review                 640x800   overflow=no  stops=1  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+    FAIL skip link did not move the next tab stop into <main>: {"tag":"main","id":"main-content","inMain":true,"hash":""}
+review                 768x1024  overflow=no  stops=1  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+    FAIL skip link did not move the next tab stop into <main>: {"tag":"main","id":"main-content","inMain":true,"hash":""}
+review                 1280x800  overflow=no  stops=1  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=1  axe 0 rule(s) violated
+    FAIL skip link did not move the next tab stop into <main>: {"tag":"main","id":"main-content","inMain":true,"hash":""}
+runs                   320x640   overflow=no  stops=7  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+runs                   375x667   overflow=no  stops=7  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+runs                   640x800   overflow=no  stops=7  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+runs                   768x1024  overflow=no  stops=7  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+runs                   1280x800  overflow=no  stops=7  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=1  axe 0 rule(s) violated
+settings/account       320x640   overflow=no  stops=16  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+settings/account       375x667   overflow=no  stops=16  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+settings/account       640x800   overflow=no  stops=16  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+settings/account       768x1024  overflow=no  stops=16  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+settings/account       1280x800  overflow=no  stops=16  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=1  axe 0 rule(s) violated
+settings/billing       320x640   overflow=no  stops=11  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 1 rule(s) violated [color-contrast:1]
+settings/billing       375x667   overflow=no  stops=11  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 1 rule(s) violated [color-contrast:1]
+settings/billing       640x800   overflow=no  stops=11  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 1 rule(s) violated [color-contrast:1]
+settings/billing       768x1024  overflow=no  stops=11  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 1 rule(s) violated [color-contrast:1]
+settings/billing       1280x800  overflow=no  stops=11  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=1  axe 1 rule(s) violated [color-contrast:1]
+settings/governance    320x640   overflow=no  stops=12  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+settings/governance    375x667   overflow=no  stops=12  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+settings/governance    640x800   overflow=no  stops=12  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+settings/governance    768x1024  overflow=no  stops=12  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+settings/governance    1280x800  overflow=no  stops=12  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=1  axe 0 rule(s) violated
+settings/integrations  320x640   overflow=no  stops=12  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+settings/integrations  375x667   overflow=no  stops=12  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+settings/integrations  640x800   overflow=no  stops=12  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+settings/integrations  768x1024  overflow=no  stops=12  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+settings/integrations  1280x800  overflow=no  stops=12  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=1  axe 0 rule(s) violated
+settings/keys          320x640   overflow=no  stops=19  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 1 rule(s) violated [color-contrast:1]
+settings/keys          375x667   overflow=no  stops=19  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 1 rule(s) violated [color-contrast:1]
+settings/keys          640x800   overflow=no  stops=19  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 1 rule(s) violated [color-contrast:1]
+settings/keys          768x1024  overflow=no  stops=19  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 1 rule(s) violated [color-contrast:1]
+settings/keys          1280x800  overflow=no  stops=19  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=1  axe 1 rule(s) violated [color-contrast:1]
+settings/models        320x640   overflow=no  stops=14  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+settings/models        375x667   overflow=no  stops=14  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+settings/models        640x800   overflow=no  stops=14  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+settings/models        768x1024  overflow=no  stops=14  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+settings/models        1280x800  overflow=no  stops=14  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=1  axe 0 rule(s) violated
+settings/notifications 320x640   overflow=no  stops=13  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+settings/notifications 375x667   overflow=no  stops=13  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+settings/notifications 640x800   overflow=no  stops=13  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+settings/notifications 768x1024  overflow=no  stops=13  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+settings/notifications 1280x800  overflow=no  stops=13  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=1  axe 0 rule(s) violated
+settings/page          320x640   overflow=no  stops=4  unnamed=0  noFocusChange=0  unjudged=0  trap=false  small<24px=0  axe 0 rule(s) violated
+    FAIL first tab stop is not a skip link: {"label":"input#login-email","name":"Email address"}
+settings/page          375x667   overflow=no  stops=4  unnamed=0  noFocusChange=0  unjudged=0  trap=false  small<24px=0  axe 0 rule(s) violated
+    FAIL first tab stop is not a skip link: {"label":"input#login-email","name":"Email address"}
+settings/page          640x800   overflow=no  stops=4  unnamed=0  noFocusChange=0  unjudged=0  trap=false  small<24px=0  axe 0 rule(s) violated
+    FAIL first tab stop is not a skip link: {"label":"input#login-email","name":"Email address"}
+settings/page          768x1024  overflow=no  stops=4  unnamed=0  noFocusChange=0  unjudged=0  trap=false  small<24px=0  axe 0 rule(s) violated
+    FAIL first tab stop is not a skip link: {"label":"input#login-email","name":"Email address"}
+settings/page          1280x800  overflow=no  stops=4  unnamed=0  noFocusChange=0  unjudged=0  trap=false  small<24px=0  axe 0 rule(s) violated
+    FAIL first tab stop is not a skip link: {"label":"input#login-email","name":"Email address"}
+settings/project       320x640   overflow=no  stops=11  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 1 rule(s) violated [color-contrast:1]
+settings/project       375x667   overflow=no  stops=11  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 1 rule(s) violated [color-contrast:1]
+settings/project       640x800   overflow=no  stops=11  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 1 rule(s) violated [color-contrast:1]
+settings/project       768x1024  overflow=no  stops=11  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 1 rule(s) violated [color-contrast:1]
+settings/project       1280x800  overflow=no  stops=11  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=1  axe 1 rule(s) violated [color-contrast:1]
+settings/team          320x640   overflow=no  stops=22  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+settings/team          375x667   overflow=no  stops=22  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+settings/team          640x800   overflow=no  stops=22  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+settings/team          768x1024  overflow=no  stops=22  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+settings/team          1280x800  overflow=no  stops=22  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=1  axe 0 rule(s) violated
+triage                 320x640   overflow=no  stops=2  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+triage                 375x667   overflow=no  stops=2  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+triage                 640x800   overflow=no  stops=2  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+triage                 768x1024  overflow=no  stops=2  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=0  axe 0 rule(s) violated
+triage                 1280x800  overflow=no  stops=2  unnamed=0  noFocusChange=0  unjudged=1  trap=false  small<24px=1  axe 0 rule(s) violated
+  small targets (375 px): 
+keyboard action: FAIL (textbox found, but "Send direction" was not reached within 8 tab stops)
+history log: FAIL (could not run: locator.waitFor: Timeout 15000ms exceeded.)
+hard failures: 37

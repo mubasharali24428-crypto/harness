@@ -1,0 +1,46 @@
+01 login loaded	We create your solo team.
+02 Tab: email field	Email address you@team.dev required menu pop up email with autofill menu
+03 email typed	3-1796059055@harness.dev
+04 Enter: dashboard	You are currently on a heading level 1.
+05 dashboard announced	You are currently on a heading level 1.
+06 goal composer: FOUND:1:Goal for a new run Enter to send · Shift+Enter for a new line text entry area	Goal for a new run Enter to send · Shift+Enter for a new line text entry area
+07 goal typed	 a docstring to word_count
+08 Enter: run created	You are currently on a group.
+09 direction composer: NOTFOUND:Paused description, Mubashar Ali: Sync is paused menu pop up button	Paused description, Mubashar Ali: Sync is paused menu pop up button
+10 direction typed	Accounts and sync, Mubashar Ali SU91-BSRAM-F25-043, Not signed in
+11 send button: NOTFOUND:Google Services Settings button	Google Services Settings button
+12 Enter: direction sent	Sync and Google services subpage back button click to navigate away from sync and google services subpage.
+13 history log: NOTFOUND:Approve plan button	Approve plan button
+14 VO cursor in log	You are currently on a button. To click this button, press Control-Option-Space.
+15 VO next log item	You are currently on a button. To click this button, press Control-Option-Space.
+16 settings/team loaded	demo-repo PROJECT menu pop up collapsed button
+17 Tab: first control	visited link New run
+18 Tab: second control	link Add a docstring to word_count Approve or reject the plan 2m ago list 1 item
+19 current focus before opening run	Add a docstring to word_count You are currently on a link. To click this link, press Control-Option-Space.
+20 Enter: open run	You are currently on a group.
+21 approve plan control: FOUND:8:Approve plan button	Approve plan button
+22 Enter: plan approved	You are currently on a button. To click this button, press Control-Option-Space.
+23 direction composer: NOTFOUND:Plan 3 steps · approved, not started expanded disclosure triangle, group main	Plan 3 steps · approved, not started expanded disclosure triangle, group main
+25 send control: NOTFOUND:Completion review collapsed disclosure triangle, group	Completion review collapsed disclosure triangle, group
+27 history log: NOTFOUND:Completion report text entry area	Completion report text entry area
+28 VO cursor into log	Completion report text entry area
+29 VO reads log item	You are currently on a text area.
+30 start-run control: NOTFOUND:Plan proposed 10:17:46 PM collapsed disclosure triangle, group list 2 items	Plan proposed 10:17:46 PM collapsed disclosure triangle, group list 2 items
+32 direction composer: NOTFOUND:New subtask edit text Subtasks and execution region	New subtask edit text Subtasks and execution region
+34 send control: NOTFOUND:0 Year To stepper	0 Year To stepper
+36 history log: NOTFOUND:Back description, Press to go back, context menu to see history button	Back description, Press to go back, context menu to see history button
+37 VO cursor into log	Back description, Press to go back, context menu to see history button
+38 fresh login at 3000	You are currently on a region.
+39 demo button: FOUND:1:Try the demo button	Try the demo button
+40 demo-seeded run landed	You are currently on a selectable text.
+41 direction composer: NOTFOUND:Back description, Press to go back, context menu to see history button	Back description, Press to go back, context menu to see history button
+43 send control: NOTFOUND:Diff selected toggle button Open in the side pane group	Diff selected toggle button Open in the side pane group
+45 history log: NOTFOUND:visited link New run	visited link New run
+46 VO cursor into log	visited link New run
+47 current page before VO commands	You are currently on a link. To click this link, press Control-Option-Space.
+48 VO: next text area	You are currently on a link. To click this link, press Control-Option-Space.
+49 VO: next text area again	You are currently on a link. To click this link, press Control-Option-Space.
+50 VO: next button	You are currently on a link. To click this link, press Control-Option-Space.
+51 VO: next table	You are currently on a link. To click this link, press Control-Option-Space.
+52 VO: next log	You are currently on a link. To click this link, press Control-Option-Space.
+53 VO: read from top	You are currently on a link. To click this link, press Control-Option-Space.
