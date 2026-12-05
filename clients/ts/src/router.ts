@@ -75,6 +75,13 @@ export interface SpendByModel {
   tokens: number;
 }
 
+/** SpendByRun. Required keys: costUsd, runId. */
+export interface SpendByRun {
+  costUsd: number;
+  goal?: string | null;  // optional
+  runId: string;
+}
+
 /** SpendErrorDetail. Required keys: code, message. */
 export interface SpendErrorDetail {
   code: string;
@@ -90,6 +97,7 @@ export interface SpendErrorEnvelope {
 export interface SpendSummaryResponse {
   byDay?: SpendByDay[];  // optional
   byModel?: SpendByModel[];  // optional
+  byRun?: SpendByRun[];  // optional
   totals: SpendTotals;
   unattributed: UnattributedSpend;
   unwired?: boolean;  // optional
@@ -219,6 +227,7 @@ export class RouterClient {
  * export interface/type ModelRole
  * export interface/type SpendByDay
  * export interface/type SpendByModel
+ * export interface/type SpendByRun
  * export interface/type SpendErrorDetail
  * export interface/type SpendErrorEnvelope
  * export interface/type SpendSummaryResponse

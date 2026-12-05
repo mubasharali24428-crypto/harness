@@ -1235,7 +1235,7 @@ export declare class IdentityClient {
     issue_ws_ticket(body: WsTicketRequest): Promise<WsTicketResponse>;
     /** Health
      *  GET /health */
-    health(deep?: number): Promise<unknown>;
+    health(): Promise<unknown>;
     /** Ready
      *  GET /ready */
     ready_ready_get(): Promise<unknown>;

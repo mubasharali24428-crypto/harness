@@ -282,6 +282,35 @@
     "title": "SpendByModel",
     "type": "object"
    },
+   "SpendByRun": {
+    "properties": {
+     "costUsd": {
+      "title": "Costusd",
+      "type": "number"
+     },
+     "goal": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Goal"
+     },
+     "runId": {
+      "title": "Runid",
+      "type": "string"
+     }
+    },
+    "required": [
+     "runId",
+     "costUsd"
+    ],
+    "title": "SpendByRun",
+    "type": "object"
+   },
    "SpendErrorDetail": {
     "description": "Frozen contract error entry for responses={} documentation.",
     "properties": {
@@ -328,6 +357,13 @@
        "$ref": "#/components/schemas/SpendByModel"
       },
       "title": "Bymodel",
+      "type": "array"
+     },
+     "byRun": {
+      "items": {
+       "$ref": "#/components/schemas/SpendByRun"
+      },
+      "title": "Byrun",
       "type": "array"
      },
      "totals": {

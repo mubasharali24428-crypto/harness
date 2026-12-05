@@ -2112,10 +2112,9 @@ export class IdentityClient {
 
   /** Health
    *  GET /health */
-  health(deep?: number): Promise<unknown> {
+  health(): Promise<unknown> {
     const _path = `/health`;
-    const params: Record<string, unknown> = {"deep": deep};
-    return this.http.request<unknown>(this.baseUrl, _path, "GET", undefined, params);
+    return this.http.request<unknown>(this.baseUrl, _path, "GET", undefined);
   }
 
   /** Ready

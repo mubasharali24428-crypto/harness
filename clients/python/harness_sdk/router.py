@@ -76,6 +76,12 @@ class SpendByModel(typing.TypedDict, total=False):
     model: str  # required
     tokens: int  # required
 
+class SpendByRun(typing.TypedDict, total=False):
+    """SpendByRun. Required keys: runId, costUsd."""
+    costUsd: float  # required
+    goal: str | None
+    runId: str  # required
+
 class SpendErrorDetail(typing.TypedDict, total=False):
     """SpendErrorDetail. Required keys: code, message."""
     code: str  # required
@@ -89,6 +95,7 @@ class SpendSummaryResponse(typing.TypedDict, total=False):
     """SpendSummaryResponse. Required keys: totals, unattributed."""
     byDay: list[SpendByDay]
     byModel: list[SpendByModel]
+    byRun: list[SpendByRun]
     totals: SpendTotals  # required
     unattributed: UnattributedSpend  # required
     unwired: bool
@@ -213,4 +220,4 @@ class RouterClient:
         return self._http.request(self.base_url, "GET", _path)
 
 
-__all__ = ["RouterClient", "CallModelRequest", "ConfigureRoleModelRequest", "EstimateCostRequest", "HTTPValidationError", "ModelCallOpts", "ModelPrefsBody", "ModelResult", "ModelRole", "SpendByDay", "SpendByModel", "SpendErrorDetail", "SpendErrorEnvelope", "SpendSummaryResponse", "SpendTotals", "UnattributedSpend", "ValidationError"]
+__all__ = ["RouterClient", "CallModelRequest", "ConfigureRoleModelRequest", "EstimateCostRequest", "HTTPValidationError", "ModelCallOpts", "ModelPrefsBody", "ModelResult", "ModelRole", "SpendByDay", "SpendByModel", "SpendByRun", "SpendErrorDetail", "SpendErrorEnvelope", "SpendSummaryResponse", "SpendTotals", "UnattributedSpend", "ValidationError"]

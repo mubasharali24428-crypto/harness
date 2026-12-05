@@ -1201,10 +1201,9 @@ export class IdentityClient {
     }
     /** Health
      *  GET /health */
-    health(deep) {
+    health() {
         const _path = `/health`;
-        const params = { "deep": deep };
-        return this.http.request(this.baseUrl, _path, "GET", undefined, params);
+        return this.http.request(this.baseUrl, _path, "GET", undefined);
     }
     /** Ready
      *  GET /ready */

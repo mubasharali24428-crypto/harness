@@ -69,6 +69,12 @@ export interface SpendByModel {
     model: string;
     tokens: number;
 }
+/** SpendByRun. Required keys: costUsd, runId. */
+export interface SpendByRun {
+    costUsd: number;
+    goal?: string | null;
+    runId: string;
+}
 /** SpendErrorDetail. Required keys: code, message. */
 export interface SpendErrorDetail {
     code: string;
@@ -82,6 +88,7 @@ export interface SpendErrorEnvelope {
 export interface SpendSummaryResponse {
     byDay?: SpendByDay[];
     byModel?: SpendByModel[];
+    byRun?: SpendByRun[];
     totals: SpendTotals;
     unattributed: UnattributedSpend;
     unwired?: boolean;

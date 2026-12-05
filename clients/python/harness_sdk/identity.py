@@ -2216,14 +2216,13 @@ class IdentityClient:
         _path = "/api/v1/ws-ticket"
         return self._http.request(self.base_url, "POST", _path, json_body=body)
 
-    def health(self, deep: int | None = None) -> typing.Any:
+    def health(self) -> typing.Any:
         """Health
 
         GET /health
         """
         _path = "/health"
-        _params: dict[str, typing.Any] = {"deep": deep}
-        return self._http.request(self.base_url, "GET", _path, params=_params)
+        return self._http.request(self.base_url, "GET", _path)
 
     def ready_ready_get(self) -> typing.Any:
         """Ready

@@ -9445,7 +9445,7 @@
   },
   "/api/v1/teams/{team_id}/members/{user_id}": {
    "delete": {
-    "description": "Admin-only removal. 204 on success; foreign/unknown members 404.",
+    "description": "Admin-only removal. 204 on success; foreign/unknown members 404.\n\nTask 42 (D2): a SOFT removal (see memberships.py). The row stays as the FK target of the\nmember's append-only audit rows; the hard DELETE it replaces answered 500 on Postgres for\nanyone who had ever acted. Removing an already-removed seat is the same 404 as an unknown id.",
     "operationId": "remove_member_api_v1_teams__team_id__members__user_id__delete",
     "parameters": [
      {
@@ -12383,18 +12383,6 @@
   "/health": {
    "get": {
     "operationId": "health_health_get",
-    "parameters": [
-     {
-      "in": "query",
-      "name": "deep",
-      "required": false,
-      "schema": {
-       "default": 0,
-       "title": "Deep",
-       "type": "integer"
-      }
-     }
-    ],
     "responses": {
      "200": {
       "content": {
@@ -12403,16 +12391,6 @@
        }
       },
       "description": "Successful Response"
-     },
-     "422": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/HTTPValidationError"
-        }
-       }
-      },
-      "description": "Validation Error"
      }
     },
     "summary": "Health"

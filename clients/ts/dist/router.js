@@ -87,6 +87,7 @@ export class RouterClient {
  * export interface/type ModelRole
  * export interface/type SpendByDay
  * export interface/type SpendByModel
+ * export interface/type SpendByRun
  * export interface/type SpendErrorDetail
  * export interface/type SpendErrorEnvelope
  * export interface/type SpendSummaryResponse
