@@ -5,15 +5,15 @@
    "completed": 1
   },
   "decisionLatencySeconds": {
-   "max": 14.112864,
-   "median": 7.642983,
+   "max": 16.281806,
+   "median": 9.4945625,
    "n": 2
   }
  },
  "cancelConfirmed": 2,
  "elapsedSeconds": {
-  "max": 23.812583,
-  "median": 14.956467,
+  "max": 25.539166,
+  "median": 19.912611000000002,
   "n": 2
  },
  "note": "Counts and timings only. No baseline of the team's current workflow has been measured, so these numbers support no speed-up or ROI claim.",
