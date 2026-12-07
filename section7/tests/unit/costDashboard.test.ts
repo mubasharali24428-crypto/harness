@@ -13,6 +13,8 @@ import {
   csvFileName,
   downloadSpendCsv,
   fetchSpend,
+  formatUsd,
+  modelLabel,
 } from "../../app/dashboard/cost/costApi";
 
 afterEach(() => {
@@ -80,12 +82,12 @@ describe("buildSpendCsv", () => {
     expect(buildSpendCsv([])).toBe("day,cost_usd\r\n");
   });
 
-  it("serializes day + formatted USD per row with CRLF endings", () => {
+  it("serializes day + raw numeric USD per row with CRLF endings", () => {
     const csv = buildSpendCsv([
       { day: "2026-08-20", costUsd: 0.05 },
       { day: "2026-08-21", costUsd: 1.23456 },
     ]);
-    expect(csv).toBe('day,cost_usd\r\n"2026-08-20","$0.0500"\r\n"2026-08-21","$1.2346"\r\n');
+    expect(csv).toBe('day,cost_usd\r\n"2026-08-20","0.05"\r\n"2026-08-21","1.23456"\r\n');
   });
 
   it("RFC-4180-escapes embedded quotes (e.g. an unknown-day marker)", () => {
@@ -93,9 +95,47 @@ describe("buildSpendCsv", () => {
     expect(csv).toContain('"say ""hi"""');
   });
 
-  it("rounds costs to the dashboard's 4-decimal display format", () => {
+  it("keeps sub-cent precision in the export instead of a display string", () => {
     const csv = buildSpendCsv([{ day: "2026-08-21", costUsd: 0.000012349 }]);
-    expect(csv).toBe('day,cost_usd\r\n"2026-08-21","$0.0000"\r\n');
+    expect(csv).toBe('day,cost_usd\r\n"2026-08-21","0.000012349"\r\n');
+    expect(csv).not.toContain("< $0.01");
+  });
+});
+
+describe("formatUsd (cost page money honesty)", () => {
+  it("shows two decimals from one cent up", () => {
+    expect(formatUsd(0.01)).toBe("$0.01");
+    expect(formatUsd(4.56)).toBe("$4.56");
+    expect(formatUsd(1.23456)).toBe("$1.23");
+  });
+
+  it("says '< $0.01' below one cent instead of rounding down to zero", () => {
+    expect(formatUsd(0.004)).toBe("< $0.01");
+    expect(formatUsd(0.000012349)).toBe("< $0.01");
+  });
+
+  it("renders a true zero as $0.00", () => {
+    expect(formatUsd(0)).toBe("$0.00");
+  });
+
+  it("says 'unknown' for a non-finite value, never $0", () => {
+    expect(formatUsd(Number.NaN)).toBe("unknown");
+    expect(formatUsd(Number.POSITIVE_INFINITY)).toBe("unknown");
+  });
+
+  it("keeps the sign outside the dollar mark for negative values", () => {
+    expect(formatUsd(-1.5)).toBe("-$1.50");
+  });
+});
+
+describe("modelLabel", () => {
+  it("labels the local placeholder model as test data", () => {
+    expect(modelLabel("stub")).toBe("stub (test model)");
+  });
+
+  it("leaves real model names untouched", () => {
+    expect(modelLabel("deepseek-chat")).toBe("deepseek-chat");
+    expect(modelLabel("stub-fast")).toBe("stub-fast");
   });
 });
 
@@ -178,7 +218,7 @@ describe("downloadSpendCsv (DOM side)", () => {
     expect(revoke).toHaveBeenCalledWith("blob:fake-1");
     const blob = createdBlobs[0] as unknown as { parts: string[]; type: string };
     expect(blob.type).toBe("text/csv;charset=utf-8");
-    expect(blob.parts[0]).toBe('day,cost_usd\r\n"2026-08-21","$0.4200"\r\n');
+    expect(blob.parts[0]).toBe('day,cost_usd\r\n"2026-08-21","0.42"\r\n');
   });
 });
 

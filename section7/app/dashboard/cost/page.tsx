@@ -31,6 +31,7 @@ import {
   fetchSpend,
   formatTokens,
   formatUsd,
+  modelLabel,
 } from "./costApi";
 
 const RANGES = [7, 30, 90] as const;
@@ -249,6 +250,7 @@ export default function CostDashboardPage() {
             </Card>
           ) : null}
 
+          {summary.byModel.length > 0 && (
           <Card title="By model" aria-label="Spend by model" style={{ marginTop: 16 }}>
             <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
               {summary.byModel.map((m) => {
@@ -276,7 +278,7 @@ export default function CostDashboardPage() {
                           maxWidth: "70%",
                         }}
                       >
-                        {m.model}
+                        {modelLabel(m.model)}
                       </span>
                       <span style={{ color: "var(--muted)", flexShrink: 0 }}>
                         {formatUsd(m.costUsd)}
@@ -285,7 +287,7 @@ export default function CostDashboardPage() {
                     {/* Pure CSS bar — no chart library. */}
                     <div
                       role="img"
-                      aria-label={`${m.model}: ${formatUsd(m.costUsd)} (${formatTokens(m.tokens)} tokens)`}
+                      aria-label={`${modelLabel(m.model)}: ${formatUsd(m.costUsd)} (${formatTokens(m.tokens)} tokens)`}
                       style={{
                         height: 6,
                         background: cssVar("accent"),
@@ -298,6 +300,7 @@ export default function CostDashboardPage() {
               })}
             </ul>
           </Card>
+          )}
 
           <Card aria-label="Spend by day" style={{ marginTop: 16 }}>
             <div

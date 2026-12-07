@@ -128,10 +128,21 @@ export function classifySpendView(
   return spendIsEmpty(summary) ? "no-recorded-activity" : "data";
 }
 
-/** "$0.0000" formatting per the dashboard spec (ledger rounds to 6 decimals;
- *  the UI shows 4). */
+/** Money on the cost page: two decimals once a value reaches one cent,
+ *  "< $0.01" below that, and "unknown" for a missing/non-finite number
+ *  (never a fabricated $0). */
 export function formatUsd(costUsd: number): string {
-  return `$${(Number.isFinite(costUsd) ? costUsd : 0).toFixed(4)}`;
+  if (!Number.isFinite(costUsd)) return "unknown";
+  if (costUsd === 0) return "$0.00";
+  if (costUsd > 0 && costUsd < 0.01) return "< $0.01";
+  const sign = costUsd < 0 ? "-" : "";
+  return `${sign}$${Math.abs(costUsd).toFixed(2)}`;
+}
+
+/** Display name for a model row: the local placeholder is labeled as test
+ *  data instead of posing as a real product name. */
+export function modelLabel(model: string): string {
+  return model === "stub" ? "stub (test model)" : model;
 }
 
 /** Humanize token counts: 950 → "950", 12_300 → "12.3k", 4_500_000 → "4.5M". */
@@ -155,7 +166,9 @@ function csvField(value: string): string {
 export function buildSpendCsv(byDay: SpendByDayEntry[]): string {
   const lines = ["day,cost_usd"];
   for (const d of byDay) {
-    lines.push(`${csvField(d.day)},${csvField(formatUsd(d.costUsd))}`);
+    // Raw numeric value, not the display formatter: "< $0.01" would corrupt
+    // the cost_usd column for anyone importing the CSV.
+    lines.push(`${csvField(d.day)},${csvField(String(d.costUsd))}`);
   }
   return `${lines.join("\r\n")}\r\n`;
 }
