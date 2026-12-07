@@ -20,7 +20,7 @@ import { getHistory, joinRun, sendRedirect } from "../../../app/projects/[projec
 import { takesEffectText } from "../../../app/projects/[projectId]/runs/[runId]/collabModel";
 import { listTree } from "../../../app/projects/[projectId]/tree/treeApi";
 import {
-  COMMANDS, activeMention, applyMention, composerMode, historyStep, parseDraft, pushHistory, rankMentions,
+  activeSlash, COMMANDS, activeMention, applyMention, composerMode, historyStep, parseDraft, pushHistory, rankMentions,
 } from "./runFlow";
 
 export const COMPOSER_INPUT_ID = "ws-composer-input";
@@ -94,7 +94,7 @@ export function Composer({
   const action = parseDraft(draft, state);
 
   // E4: the slash menu is the commands whose name starts with what was typed.
-  const slash = draft.trimStart().startsWith("/") ? draft.trimStart().slice(1).split(/s+/, 1)[0].toLowerCase() : null;
+  const slash = activeSlash(draft);
   const menu = slash === null ? [] : COMMANDS.filter((c) => c.name.startsWith(slash));
   const mention = mode === "direction" ? activeMention(draft) : null;
   const mentionHits = mention ? rankMentions(paths, mention.partial) : [];

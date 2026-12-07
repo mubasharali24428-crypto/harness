@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { composerMode, linesToList, nextStep, parseDraft } from "@/components/workspace/runFlow";
+import { activeSlash, composerMode, linesToList, nextStep, parseDraft } from "@/components/workspace/runFlow";
 
 describe("composer rules", () => {
   it("picks the mode from the run state", () => {
@@ -12,6 +12,14 @@ describe("composer rules", () => {
     expect(parseDraft("  fix a/b  ", "executing")).toEqual({ kind: "text", text: "fix a/b" });
     expect(parseDraft("/pause", "executing")).toEqual({ kind: "command", name: "pause" });
     expect(parseDraft("/STOP now", "paused")).toEqual({ kind: "command", name: "stop" });
+    // Regression: the slash token splits on whitespace, not on the letter s
+    // ("/stop" once parsed as "" and Enter picked /pause from the full menu).
+    expect(activeSlash("/stop")).toBe("stop");
+    expect(activeSlash("/stop now")).toBe("stop");
+    expect(activeSlash("/PAUSE")).toBe("pause");
+    expect(activeSlash("  /retry x")).toBe("retry");
+    expect(activeSlash("hello")).toBeNull();
+    expect(activeSlash("/")).toBe("");
     expect(parseDraft("   ", "executing")).toEqual({ kind: "empty" });
   });
   it("refuses unknown commands and commands that do nothing in this state", () => {

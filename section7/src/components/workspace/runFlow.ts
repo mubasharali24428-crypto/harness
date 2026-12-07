@@ -33,6 +33,13 @@ export type ComposerAction =
   | { kind: "command"; name: CommandName }
   | { kind: "error"; message: string };
 
+/** The slash token being typed ("/sto" → "sto", "/STOP now" → "stop"), or null
+ *  when the draft is not a command. Splits on whitespace, never on the letter s. */
+export function activeSlash(draft: string): string | null {
+  const text = draft.trimStart();
+  return text.startsWith("/") ? text.slice(1).split(/\s+/, 1)[0].toLowerCase() : null;
+}
+
 /** A draft is a slash command only when it starts with "/"; anything else is text. */
 export function parseDraft(draft: string, state: string | null): ComposerAction {
   const text = draft.trim();
