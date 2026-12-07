@@ -10,8 +10,8 @@ import { useEffect, useState } from "react";
 import { clearSession, loadSession } from "@/lib/auth";
 import { apiFetch, IDENTITY_BASE } from "@/lib/api";
 import { EmptyState, ErrorState, LoadingState } from "@/components/States";
-import { runRowTitle } from "@/components/workspace/runRows";
-import { listRuns, stateLabel, type RunDto } from "../runs/runsApi";
+import { listRuns, type RunDto } from "../runs/runsApi";
+import { PortalRunRow } from "./portalRunRow";
 
 interface PortalProject {
   id: string;
@@ -40,6 +40,8 @@ export default function PortalPage() {
     })().catch((e: unknown) => setError(e instanceof Error ? e.message : "Something went wrong."));
   }, []);
 
+  const now = Date.now();
+
   return (
     <main className="ws-report" data-testid="portal">
       <p className="ws-report-kicker">Read-only client portal · every change, who approved it, its tests and its cost</p>
@@ -59,10 +61,7 @@ export default function PortalPage() {
             ) : (
               <ol>
                 {p.runs.map((r) => (
-                  <li key={r.id}>
-                    <a href={`/projects/${p.id}/runs/${r.id}/report`}>{runRowTitle(r.goal)}</a>
-                    {" · "}{stateLabel(r.status)}{" · "}{new Date(r.createdAt).toLocaleDateString()}
-                  </li>
+                  <PortalRunRow key={r.id} projectId={p.id} run={r} now={now} />
                 ))}
               </ol>
             )}

@@ -272,7 +272,7 @@ export default function Meeting() {
       {!meetingId && (
         <p>
           <Button type="button" variant="primary" disabled={busy || !hasProject()} onClick={startMeeting}>
-            Start a live meeting (creates in S6)
+            Start a live meeting
           </Button>{" "}
           — or just send a message and one is created for you.
         </p>

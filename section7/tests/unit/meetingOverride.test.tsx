@@ -175,6 +175,17 @@ describe("explicit new-meeting override", () => {
     expect(src.match(/onClick=\{startMeeting\}/g)?.length).toBe(2);
   });
 
+  it("idle start copy no longer promises a future-section creation", async () => {
+    // T2 copy sweep: "(creates in S6)" was stale once the meeting room shipped.
+    const fs = await import("node:fs");
+    const src = await fs.promises.readFile(
+      new URL("../../app/meeting/page.tsx", import.meta.url),
+      "utf8",
+    );
+    expect(src).toContain("Start a live meeting");
+    expect(src).not.toContain("creates in S6");
+  });
+
   it("persisted pointer survives a simulated refresh between sessions", async () => {
     const s1 = await import("@/lib/session");
     s1.saveMeeting("t-1", "m-one", "p-1");
